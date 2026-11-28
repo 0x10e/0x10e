@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="200" viewBox="0 0 840 200" role="img" aria-label="Efes — Code, beautifully.">
+  <defs>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" stop-color="#2997FF"/><stop offset="0.3" stop-color="#A66BFF"/><stop offset="0.7" stop-color="#FF4D7D"/><stop offset="1" stop-color="#FF9F0A"/></linearGradient>
+    <linearGradient id="vgrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="840" y2="0"><stop offset="0" stop-color="#2997FF"/><stop offset="0.3" stop-color="#A66BFF"/><stop offset="0.7" stop-color="#FF4D7D"/><stop offset="1" stop-color="#FF9F0A"/></linearGradient>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #F5F5F7; }
+    .eyebrow { fill: #FF9F0A; font-size: 14px; font-weight: 600; }
+    .title { font-size: 16px; font-weight: 600; letter-spacing: -0.1px; }
+    .muted { fill: #A1A1A6; font-size: 14px; }
+    .small { fill: #6E6E73; font-size: 12px; }
+    .grad { fill: url(#grad); }
+    .rise { animation: rise .9s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+    
+    .name { font-size: 76px; font-weight: 700; letter-spacing: -2.8px; }
+    .tagline { font-size: 22px; font-weight: 600; letter-spacing: -0.3px; }
+    .blob { animation: drift 14s ease-in-out infinite alternate; }
+    @keyframes drift { from { transform: translate(-30px, 8px); } to { transform: translate(30px, -16px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <clipPath id="clip"><rect width="840" height="200" rx="18"/></clipPath>
+    <radialGradient id="b0"><stop offset="0" stop-color="#2997FF" stop-opacity="0.42"/><stop offset="1" stop-color="#2997FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b1"><stop offset="0" stop-color="#A66BFF" stop-opacity="0.42"/><stop offset="1" stop-color="#A66BFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b2"><stop offset="0" stop-color="#FF4D7D" stop-opacity="0.42"/><stop offset="1" stop-color="#FF4D7D" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b3"><stop offset="0" stop-color="#FF9F0A" stop-opacity="0.42"/><stop offset="1" stop-color="#FF9F0A" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="839" height="199" rx="18" fill="#161617" stroke="#2C2C2E"/>
+  <g clip-path="url(#clip)">
+    <ellipse class="blob" cx="190" cy="210" rx="220" ry="125" fill="url(#b0)" style="animation-delay:-0s"/>
+    <ellipse class="blob" cx="370" cy="235" rx="220" ry="125" fill="url(#b1)" style="animation-delay:-3s"/>
+    <ellipse class="blob" cx="520" cy="230" rx="220" ry="125" fill="url(#b2)" style="animation-delay:-6s"/>
+    <ellipse class="blob" cx="680" cy="200" rx="220" ry="125" fill="url(#b3)" style="animation-delay:-9s"/>
+  </g>
+  <text class="eyebrow rise" x="420" y="36" text-anchor="middle">@Efesw</text>
+  <text class="name grad rise" x="420" y="108" text-anchor="middle" style="animation-delay:0.100s">Efes.</text>
+  <text class="tagline rise" x="420" y="146" text-anchor="middle" style="animation-delay:0.250s">Code, beautifully.</text>
+  <text class="muted rise" x="420" y="176" text-anchor="middle" style="animation-delay:0.400s">Building with JavaScript, C# and Python · on GitHub since March 2025</text>
+</svg>
