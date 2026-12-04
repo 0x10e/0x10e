@@ -1,5 +1,11 @@
 # Değişiklik Günlüğü
 
+## 2026-12-04
+
+- Örnek portföy Efes’e uyarlandı. GitHub Pages sitesine kişisel bağlantılar, Discord kartı ve özel GIF arka planı eklendi.
+- Müzik oynatıcısı her yenilemede 13 Killoki’nin ANARKYEVENHIGHER albümünden farklı bir parça seçiyor.
+- Profil README’si kişisel siteye ve sosyal hesaplara açılan kısa bir görünüme indirildi.
+
 ## 2026-11-28
 
 ### Eklendi

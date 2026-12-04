@@ -1,11 +1,9 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
-    <img src="assets/hero-dark.svg" alt="Efes — Code, beautifully." width="680" />
-  </picture>
-  <br />
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/bento-light.svg" />
-    <img src="assets/bento-dark.svg" alt="GitHub analytics: languages, commits, repositories and a year of commit activity" width="680" />
-  </picture>
+  <a href="https://efesw.github.io/Efesw/">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
+      <img src="assets/hero-dark.svg" alt="Efes · Kişisel site" width="620" />
+    </picture>
+  </a>
+  <p><a href="https://efesw.github.io/Efesw/">Kişisel site</a> · <a href="https://discord.com/users/558968680160034817">Discord</a> · <a href="https://guns.lol/3fes">guns.lol</a> · <a href="https://www.youtube.com/@Efes57">YouTube</a></p>
 </div>

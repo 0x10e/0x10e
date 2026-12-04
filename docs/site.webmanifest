@@ -1,0 +1,11 @@
+{
+  "name": "E F E S",
+  "short_name": "efesw",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#121318",
+  "theme_color": "#121318",
+  "icons": [
+    { "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
