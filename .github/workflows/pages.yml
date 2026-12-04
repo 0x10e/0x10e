@@ -1,0 +1,47 @@
+name: Siteyi yayımla ve Discord profilini eşitle
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'scripts/sync-discord-profile.mjs'
+      - '.github/workflows/pages.yml'
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Discord profilini indir
+        id: discord
+        continue-on-error: true
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: node scripts/sync-discord-profile.mjs
+      - name: Zamanlanmış eşitlemede API yanıtını kontrol et
+        if: github.event_name == 'schedule' && steps.discord.outcome != 'success'
+        run: exit 1
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v5.0.1
+        id: deploy
