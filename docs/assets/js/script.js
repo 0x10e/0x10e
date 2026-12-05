@@ -509,6 +509,21 @@ function initConstellationDnaCanvas() {
     return parts[parts.length - 1][1](w / 2);
   }
 
+  // Kartın dört köşesine görünmez işaret konur; eğilme, ölçek ve sürükleme aynen izlenir.
+  let marks = null;
+  function cardCorners(card) {
+    if (!marks) {
+      marks = [[0, 0], [100, 0], [100, 100], [0, 100]].map(([x, y]) => {
+        const mark = document.createElement('i');
+        mark.setAttribute('aria-hidden', 'true');
+        mark.style.cssText = `position:absolute;left:${x}%;top:${y}%;width:0;height:0;pointer-events:none`;
+        card.appendChild(mark);
+        return mark;
+      });
+    }
+    return marks.map((mark) => mark.getBoundingClientRect());
+  }
+
   function drawSpectrum(now) {
     if (!profileOpen()) return;
     const analyser = window._musicAnalyser;
@@ -516,7 +531,16 @@ function initConstellationDnaCanvas() {
       spectrum = spectrum || new Uint8Array(analyser.frequencyBinCount);
       analyser.getByteFrequencyData(spectrum);
     }
-    const box = document.getElementById('unifiedCard').getBoundingClientRect();
+    const card = document.getElementById('unifiedCard');
+    const [tl, tr, br, bl] = cardCorners(card);
+    const box = { left: 0, top: 0, width: card.offsetWidth, height: card.offsetHeight, right: card.offsetWidth, bottom: card.offsetHeight };
+    // Kartın kendi ölçüsündeki bir noktayı ekrandaki yerine taşır.
+    const onScreen = (x, y) => {
+      const u = x / box.width, v = y / box.height;
+      const topX = tl.x + (tr.x - tl.x) * u, topY = tl.y + (tr.y - tl.y) * u;
+      const bottomX = bl.x + (br.x - bl.x) * u, bottomY = bl.y + (br.y - bl.y) * u;
+      return [topX + (bottomX - topX) * v, topY + (bottomY - topY) * v];
+    };
     const radius = 24;
     const total = 2 * (box.width + box.height) - 8 * radius + Math.PI * 2 * radius;
     const bars = Math.round(total / 11);
@@ -531,8 +555,8 @@ function initConstellationDnaCanvas() {
       const value = spectrum && isMusicPlaying ? Math.pow(spectrum[bin] / 255, 2) : 0.04 + 0.03 * Math.sin(now * 0.002 + i * 0.3);
       const [x, y, nx, ny] = outline(box, radius, (i + 0.5) / bars * total);
       const length = 5 + value * 70 * (1 + swell * 0.4);
-      ctx.moveTo(x + nx * 7, y + ny * 7);
-      ctx.lineTo(x + nx * (7 + length), y + ny * (7 + length));
+      ctx.moveTo(...onScreen(x + nx * 7, y + ny * 7));
+      ctx.lineTo(...onScreen(x + nx * (7 + length), y + ny * (7 + length)));
     }
     ctx.lineCap = 'round';
     glowStroke(0.55 + swell * 0.4, 3.5);
@@ -540,7 +564,7 @@ function initConstellationDnaCanvas() {
   }
 
   function render() {
-    if (document.hidden || document.body.classList.contains('is-throwing')) {
+    if (document.hidden || (document.body.classList.contains('is-throwing') && window._bgPreset !== 'spektrum')) {
       requestAnimationFrame(render);
       return;
     }
