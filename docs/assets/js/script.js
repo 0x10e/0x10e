@@ -976,9 +976,68 @@ function initInteractiveTerminal() {
       const audio = document.getElementById('localMusic');
       const isTr = currentLang === 'tr';
       if (!audio.hasAttribute('src')) return [isTr ? 'Henüz müzik eklenmedi.' : 'No tracks have been added.'];
-      if (['pause', 'stop'].includes((args[0] || '').toLowerCase())) audio.pause();
-      else playLocalMusic();
-      return [document.getElementById('mpTrackName').textContent + ' · ' + document.querySelector('.mp-track-artist').textContent];
+      const what = (args[0] || '').toLowerCase();
+      const items = [...document.querySelectorAll('#musicList button')];
+      const now = () => [document.getElementById('mpTrackName').textContent + ' · ' + document.querySelector('.mp-track-artist').textContent];
+      if (what === 'list' || what === 'liste') {
+        return items.map((item, i) => `  [${i + 1}] ${item.querySelector('.music-item-text').firstChild.textContent}${item.getAttribute('aria-current') === 'true' ? '  ◄' : ''}`);
+      }
+      if (['pause', 'stop', 'dur'].includes(what)) audio.pause();
+      else if (what === 'next' || what === 'sonraki') document.getElementById('musicNext').click();
+      else if (what === 'prev' || what === 'onceki') document.getElementById('musicPrev').click();
+      else if (/^\d+$/.test(what)) {
+        if (!items[what - 1]) return [isTr ? `1 ile ${items.length} arası bir numara yazın.` : `Pick a number from 1 to ${items.length}.`];
+        items[what - 1].click();
+      } else if (!what || what === 'play' || what === 'cal') playLocalMusic();
+      else return [isTr ? 'Kullanım: music [play|pause|next|prev|list|numara]' : 'Usage: music [play|pause|next|prev|list|number]'];
+      return now();
+    },
+    effect: (args) => {
+      const isTr = currentLang === 'tr';
+      const what = (args[0] || '').toLowerCase();
+      const names = { iskelet: 'iskelet', skeleton: 'iskelet', yildiz: 'yildiz', 'yıldız': 'yildiz', star: 'yildiz', dalga: 'dalga', waves: 'dalga', spektrum: 'spektrum', spectrum: 'spektrum' };
+      if (what === 'next' || what === 'sonraki') setBackgroundFx(FX_STYLES[(FX_STYLES.indexOf(window._bgPreset) + 1) % FX_STYLES.length]);
+      else if (names[what]) setBackgroundFx(names[what]);
+      else return [isTr ? `Aktif efekt: ${window._bgPreset}` : `Current effect: ${window._bgPreset}`,
+        isTr ? 'Kullanım: effect <iskelet|yildiz|dalga|spektrum|next>' : 'Usage: effect <skeleton|star|waves|spectrum|next>'];
+      return [isTr ? `[OK] Efekt: ${window._bgPreset}` : `[OK] Effect: ${window._bgPreset}`];
+    },
+    bg: (args) => {
+      const isTr = currentLang === 'tr';
+      const what = (args[0] || '').toLowerCase();
+      const names = { nolyric: 'bg-3d', anarky: 'anarky' };
+      if (what === 'next' || what === 'sonraki') window.nextBackground();
+      else if (names[what]) window.setBackground(names[what]);
+      else return [isTr ? 'Kullanım: bg <nolyric|anarky|next>' : 'Usage: bg <nolyric|anarky|next>'];
+      return [isTr ? '[OK] Arka plan değişti.' : '[OK] Background changed.'];
+    },
+    player: (args) => {
+      const isTr = currentLang === 'tr';
+      const what = (args[0] || '').toLowerCase();
+      const wrap = document.getElementById('musicPlayerWrap');
+      const tab = document.getElementById('playerTab');
+      const sides = { left: 'left', sol: 'left', right: 'right', sag: 'right', 'sağ': 'right', top: 'top', ust: 'top', 'üst': 'top', bottom: 'bottom', alt: 'bottom' };
+      if (what === 'hide' || what === 'gizle') setThrown(wrap, tab, true);
+      else if (what === 'show' || what === 'goster' || what === 'göster') setThrown(wrap, tab, false);
+      else if (sides[what]) {
+        setThrown(wrap, tab, false);
+        wrap.dataset.dock = tab.dataset.dock = sides[what];
+      } else return [isTr ? 'Kullanım: player <sol|sag|ust|alt|gizle|goster>' : 'Usage: player <left|right|top|bottom|hide|show>'];
+      return [isTr ? '[OK] Oynatıcı güncellendi.' : '[OK] Player updated.'];
+    },
+    profile: (args) => {
+      const isTr = currentLang === 'tr';
+      const what = (args[0] || '').toLowerCase();
+      const scene = document.querySelector('.scene-center');
+      const tab = document.getElementById('profileTab');
+      const sides = { left: 'left', sol: 'left', right: 'right', sag: 'right', 'sağ': 'right', hide: 'left', gizle: 'left' };
+      if (what === 'show' || what === 'goster' || what === 'göster') setThrown(scene, tab, false);
+      else if (sides[what]) {
+        setThrown(scene, tab, false);
+        scene.dataset.side = tab.dataset.side = sides[what];
+        setThrown(scene, tab, true);
+      } else return [isTr ? 'Kullanım: profile <sol|sag|goster>' : 'Usage: profile <left|right|show>'];
+      return [isTr ? '[OK] Profil güncellendi.' : '[OK] Profile updated.'];
     },
     copy: (args) => {
       const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
@@ -2063,6 +2122,11 @@ const I18N = {
       '  stars        - Takımyıldızı projelerini listele',
       '  skills       - Yazılım & teknik yetenekler',
       '  theme [mod]  - Siber temayı değiştir (matrix, bloodmoon, synthwave, ocean, gold, void)',
+      '  music [..]   - Müzik: play, pause, next, prev, list, numara',
+      '  effect [..]  - Efekt: iskelet, yildiz, dalga, spektrum, next',
+      '  bg [..]      - Arka plan: nolyric, anarky, next',
+      '  player [..]  - Oynatıcı: sol, sag, ust, alt, gizle, goster',
+      '  profile [..] - Profil kartı: sol, sag, goster',
       '  clear        - Terminal ekranını temizle',
       '  lang [dil]   - Dili değiştir (en / tr)',
       '  repo         - GitHub kaynak koduna git',
@@ -2102,6 +2166,11 @@ const I18N = {
       '  stars        - List constellation projects',
       '  skills       - Software engineering skills',
       '  theme [mode] - Switch cyber theme (matrix, bloodmoon, synthwave, ocean, gold, void)',
+      '  music [..]   - Music: play, pause, next, prev, list, number',
+      '  effect [..]  - Effect: skeleton, star, waves, spectrum, next',
+      '  bg [..]      - Background: nolyric, anarky, next',
+      '  player [..]  - Player: left, right, top, bottom, hide, show',
+      '  profile [..] - Profile card: left, right, show',
       '  clear        - Clear terminal screen',
       '  lang [code]  - Switch language (en / tr)',
       '  repo         - Open GitHub repository',
