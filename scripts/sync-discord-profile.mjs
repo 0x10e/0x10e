@@ -2,11 +2,11 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const id = '558968680160034817';
-const fallbackBanner = '270c5a074d6065afcce00e4c9fe66dd1';
+const fallbackBanner = 'a_e62f7c6023aed06faa04640b84afc5bc';
 const output = resolve(process.argv[2] || 'docs/assets/discord');
 const token = process.env.DISCORD_BOT_TOKEN;
 const hashPattern = /^(a_)?[a-f0-9]{32}$/i;
-const imageLimit = 4 * 1024 * 1024;
+const imageLimit = 10 * 1024 * 1024;
 
 async function request(url, options) {
   const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(12000), ...options });
@@ -20,7 +20,15 @@ async function getUser() {
     if (!success) throw new Error('Lanyard profil verisi vermedi.');
     return data.discord_user;
   };
-  if (!token) return lanyard();
+  if (!token) {
+    const user = await lanyard();
+    // Lanyard banner vermez; kimliği dcdn.dstn.to'dan alınır, erişilemezse yedek kullanılır.
+    const banner = await request(`https://dcdn.dstn.to/profile/${id}`)
+      .then((response) => response.json())
+      .then((profile) => profile?.user?.id === id && hashPattern.test(profile.user.banner) ? profile.user.banner : null)
+      .catch(() => null);
+    return { ...user, banner };
+  }
 
   const discord = await request(`https://discord.com/api/v10/users/${id}`, {
     headers: { Authorization: `Bot ${token}` },

@@ -14,10 +14,10 @@
   <meta property="og:url" content="https://0x10e.github.io/0x10e/">
   <meta property="og:title" content="0x10e">
   <meta property="og:description" content="Personal space of 0x10e — Discord profile, constellation map and interactive terminal.">
-  <meta property="og:image" content="https://0x10e.github.io/0x10e/assets/img/favicon.svg">
+  <meta property="og:image" content="https://0x10e.github.io/0x10e/assets/img/logo.png">
   <link rel="canonical" href="https://0x10e.github.io/0x10e/">
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="apple-touch-icon" href="assets/img/favicon.svg">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="apple-touch-icon" href="assets/img/logo.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="0x10e">
@@ -26,15 +26,15 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syncopate:wght@700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=18">
 </head>
 
 <body class="site-locked">
-  <video id="siteBackground" class="site-background" data-src="assets/img/0x10e-background.mp4" poster="assets/img/0x10e-background.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video>
+  <video id="siteBackground" class="site-background" data-src="assets/img/bg-3d.mp4" poster="assets/img/bg-3d.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video>
   <div class="entry-curtain" id="entryCurtain" role="button" tabindex="0">
     <div class="entry-minimal-wrap">
       <div class="entry-avatar-wrap">
-        <img id="entryAvatar" class="entry-avatar" src="assets/discord/profile-avatar-69a2ac826850821489a10fd992484eeb.png" alt="Discord profil resmi">
+        <img id="entryAvatar" class="entry-avatar" src="assets/discord/profile-avatar-a_d3a6deb39fcaff69f1ee585699a4eb0f.gif" alt="Discord profil resmi">
         <span class="user-status-dot" id="entryStatusDot"></span>
       </div>
       <span class="entry-prompt">0x10e</span>
@@ -51,9 +51,10 @@
   <canvas id="dna-canvas"></canvas>
 
   <div class="background-backdrop">
-    <div class="mist-layer"></div>
     <div class="vignette"></div>
   </div>
+  <div class="bg-fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <video class="spin-logo" src="assets/img/logo-3d.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
   <div class="bottom-dock">
     <div class="interactive-terminal hidden" id="terminalCard">
       <div class="terminal-header">
@@ -92,7 +93,7 @@
         <div class="mp-info-col">
           <span class="mp-track-name" id="mpTrackName"></span>
           <div class="music-metadata">
-            <span class="mp-track-artist">13 Killoki</span>
+            <span class="mp-track-artist"></span>
             <span class="music-time" id="musicTime" aria-hidden="true">0:00 / 0:00</span>
           </div>
           <input class="music-range" id="musicSeek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Parçada ilerle" disabled>
@@ -115,13 +116,13 @@
   <main class="scene-center">
     <section class="unified-card" id="unifiedCard" aria-label="0x10e Profil Kartı">
       <div class="uc-border-ring" aria-hidden="true"></div>
-      <div class="uc-banner-glow" id="pillBannerSlice" data-banner="assets/discord/profile-banner-270c5a074d6065afcce00e4c9fe66dd1.png" aria-hidden="true"></div>
+      <div class="uc-banner-glow" id="pillBannerSlice" data-banner="assets/discord/profile-banner-a_e62f7c6023aed06faa04640b84afc5bc.gif" aria-hidden="true"></div>
       <div class="uc-specular-glare" id="ucGlare"></div>
 
       <!-- Top Profile Header -->
       <header class="uc-header">
         <div class="uc-avatar-wrap">
-          <img id="discordAvatar" src="assets/discord/profile-avatar-69a2ac826850821489a10fd992484eeb.png" alt="Discord profil resmi">
+          <img id="discordAvatar" src="assets/discord/profile-avatar-a_d3a6deb39fcaff69f1ee585699a4eb0f.gif" alt="Discord profil resmi">
           <span class="user-status-dot" id="userStatusDot"></span>
         </div>
         <div class="uc-header-info">
@@ -151,7 +152,7 @@
         <!-- Left Sub-Card: Discord Mini Profile -->
         <div class="uc-subcard uc-subcard-discord" id="ucDiscordSubcard">
           <div class="uc-mini-avatar-wrap">
-            <img id="ucMiniAvatar" src="assets/discord/profile-avatar-69a2ac826850821489a10fd992484eeb.png" alt="Discord profil resmi">
+            <img id="ucMiniAvatar" src="assets/discord/profile-avatar-a_d3a6deb39fcaff69f1ee585699a4eb0f.gif" alt="Discord profil resmi">
             <span class="user-status-dot" id="ucMiniStatus"></span>
           </div>
           <div class="uc-subcard-text">
@@ -271,18 +272,12 @@
       </span>
       <span id="ctxToggleTerminal">Terminal</span>
     </button>
-    <button class="ctx-item" data-ctx="cycle-bg" role="menuitem">
-      <span class="ctx-icon">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-      </span>
-      <span id="ctxCycleBg">Arka Planı Değiştir</span>
-    </button>
   </div>
 
   <div class="copy-toast" id="copyToast" aria-live="polite">Kopyalandı ✓</div>
 
 
-  <script src="assets/js/script.js?v=3"></script>
+  <script src="assets/js/script.js?v=18"></script>
 </body>
 
 </html>

@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initKonamiEasterEgg();
   initSceneParallax();
   initCardGlare();
+  initCardBeat();
   initExternalLinkConfirm();
   initBottomEqualizerVisualizer();
   initVisitorCounter();
@@ -28,7 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initMusicSwitcher();
   initTabTitleTypewriter();
   initDiscordHandleCopy();
-  initBgPresetSwitcher();
   initCustomContextMenu();
 });
 /* ── Visitor Counter ──────────────────────────────────────────── */
@@ -540,6 +540,13 @@ function extractDominantColor(imgUrl, callback) {
     callback({ r: 88, g: 101, b: 242 });
   };
 }
+const SITE_THEMES = ['matrix', 'bloodmoon', 'synthwave', 'ocean', 'gold'];
+
+function applySiteTheme(mode) {
+  document.body.classList.remove(...SITE_THEMES.map((name) => `theme-${name}`));
+  if (SITE_THEMES.includes(mode)) document.body.classList.add(`theme-${mode}`);
+}
+
 function initInteractiveTerminal() {
   const toggleBtn = document.getElementById('terminalToggleBtn');
   const terminalCard = document.getElementById('terminalCard');
@@ -571,36 +578,23 @@ function initInteractiveTerminal() {
     },
     theme: (args) => {
       const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
-      const mode = (args[0] || '').toLowerCase();
-      const themes = ['matrix', 'bloodmoon', 'synthwave', 'void', 'default'];
-      if (!mode) {
-        return isEn ? [
-          'Available Themes: matrix, bloodmoon, synthwave, void (default)',
-          'Usage: theme <name>  (e.g.: theme matrix)'
-        ] : [
-          'Mevcut Temalar: matrix, bloodmoon, synthwave, void (varsayılan)',
-          'Kullanım: theme <isim>  (Örn: theme matrix)'
-        ];
+      const input = (args[0] || '').toLowerCase();
+      const list = `${SITE_THEMES.join(', ')}, void`;
+      if (!input) {
+        return isEn
+          ? [`Available themes: ${list}`, 'Usage: theme <name>  (e.g.: theme matrix)']
+          : [`Mevcut temalar: ${list}`, 'Kullanım: theme <isim>  (Örn: theme matrix)'];
       }
-      document.body.classList.remove('theme-matrix', 'theme-bloodmoon', 'theme-synthwave');
-      if (mode === 'matrix') {
-        document.body.classList.add('theme-matrix');
-        try { localStorage.setItem('0x10e_theme', 'matrix'); } catch (_) { }
-        return [isEn ? '[OK] Theme set to "matrix" (Emerald Rain).' : '[OK] Tema "matrix" (Emerald Rain) olarak ayarlandı.'];
-      } else if (mode === 'bloodmoon' || mode === 'crimson') {
-        document.body.classList.add('theme-bloodmoon');
-        try { localStorage.setItem('0x10e_theme', 'bloodmoon'); } catch (_) { }
-        return [isEn ? '[OK] Theme set to "bloodmoon" (Crimson Cyber).' : '[OK] Tema "bloodmoon" (Crimson Cyber) olarak ayarlandı.'];
-      } else if (mode === 'synthwave' || mode === 'violet') {
-        document.body.classList.add('theme-synthwave');
-        try { localStorage.setItem('0x10e_theme', 'synthwave'); } catch (_) { }
-        return [isEn ? '[OK] Theme set to "synthwave" (Neon Violet).' : '[OK] Tema "synthwave" (Neon Violet) olarak ayarlandı.'];
-      } else if (mode === 'void' || mode === 'default' || mode === 'reset') {
-        try { localStorage.removeItem('0x10e_theme'); } catch (_) { }
-        return [isEn ? '[OK] Reverted to default Void / Cyber Cyan theme.' : '[OK] Varsayılan Void / Cyber Cyan temasına dönüldü.'];
-      } else {
-        return [isEn ? `Unknown theme: '${mode}'. Valid: matrix, bloodmoon, synthwave, void` : `Bilinmeyen tema: '${mode}'. Geçerli olanlar: matrix, bloodmoon, synthwave, void`];
+      const mode = { crimson: 'bloodmoon', violet: 'synthwave', default: 'void', reset: 'void' }[input] || input;
+      if (mode !== 'void' && !SITE_THEMES.includes(mode)) {
+        return [isEn ? `Unknown theme: '${input}'. Valid: ${list}` : `Bilinmeyen tema: '${input}'. Geçerli olanlar: ${list}`];
       }
+      applySiteTheme(mode);
+      try {
+        if (mode === 'void') localStorage.removeItem('0x10e_theme');
+        else localStorage.setItem('0x10e_theme', mode);
+      } catch (_) { }
+      return [isEn ? `[OK] Theme set to "${mode}".` : `[OK] Tema "${mode}" olarak ayarlandı.`];
     },
     lang: (args) => {
       const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
@@ -700,7 +694,7 @@ function initInteractiveTerminal() {
       if (!audio.hasAttribute('src')) return [isTr ? 'Henüz müzik eklenmedi.' : 'No tracks have been added.'];
       if (['pause', 'stop'].includes((args[0] || '').toLowerCase())) audio.pause();
       else playLocalMusic();
-      return [document.getElementById('mpTrackName').textContent + ' · 13 Killoki'];
+      return [document.getElementById('mpTrackName').textContent + ' · ' + document.querySelector('.mp-track-artist').textContent];
     },
     copy: (args) => {
       const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
@@ -894,73 +888,65 @@ function initKonamiEasterEgg() {
 }
 let isMusicPlaying = false;
 
+// Alttaki dalga: çalan sesin frekanslarını tema renginde, yuvarlak çubuklarla çizer.
 function initBottomEqualizerVisualizer() {
   const canvas = document.getElementById('bottomVisualizerCanvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = 42);
+  const height = 64, step = 9, barWidth = 5;
+  let width = 0, levels = [], bins = null, color = '255, 255, 255', frame = 0;
 
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = 42;
-  });
+  function resize() {
+    const ratio = window.devicePixelRatio || 1;
+    width = window.innerWidth;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    levels = new Array(Math.ceil(width / step)).fill(0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
 
-  const barWidth = 3;
-  const barGap = 3.5;
-  let barHeights = [];
-
-  function draw() {
+  function draw(now) {
     requestAnimationFrame(draw);
     if (document.hidden) return;
+    if (frame++ % 30 === 0) color = getComputedStyle(document.body).getPropertyValue('--theme-rgb').trim() || '255, 255, 255';
+
+    const analyser = window._musicAnalyser;
+    if (analyser && isMusicPlaying) {
+      bins = bins || new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(bins);
+    }
     ctx.clearRect(0, 0, width, height);
-
-    const totalBars = Math.floor(width / (barWidth + barGap));
-    if (barHeights.length !== totalBars) {
-      barHeights = new Array(totalBars).fill(2);
-    }
-
-    const rawBass = isMusicPlaying ? Math.max(0, Math.sin(performance.now() * 0.006)) * 0.45 : 0;
-    window._bassLevel = (window._bassLevel || 0) + (rawBass - (window._bassLevel || 0)) * 0.22;
-
-    const t = performance.now() * 0.0038;
-
-    for (let i = 0; i < totalBars; i++) {
-      let targetH = 2;
-      if (isMusicPlaying) {
-        const w1 = Math.sin(t * 2.3 + i * 0.11);
-        const w2 = Math.cos(t * 1.5 - i * 0.07);
-        const w3 = Math.sin(t * 3.8 + i * 0.22);
-        const dynamicBeats = Math.pow(Math.abs(w1 * w2 * 0.72 + w3 * 0.28), 1.55);
-        targetH = Math.max(2, dynamicBeats * (height - 3));
-      } else {
-        targetH = 1.5;
+    const fill = ctx.createLinearGradient(0, height, 0, 0);
+    fill.addColorStop(0, `rgba(${color}, 0.15)`);
+    fill.addColorStop(1, `rgba(${color}, 0.95)`);
+    ctx.fillStyle = fill;
+    ctx.shadowColor = `rgba(${color}, 0.8)`;
+    ctx.shadowBlur = isMusicPlaying ? 8 : 0;
+    ctx.beginPath();
+    const half = (levels.length - 1) / 2;
+    levels.forEach((level, i) => {
+      // İki kenardan ortaya: bas uçlarda, tiz oynatıcının arkasında.
+      const edge = 1 - Math.abs(i - half) / half;
+      let target = 0.03 + 0.03 * Math.sin(now * 0.0015 + i * 0.25);
+      if (isMusicPlaying && bins) {
+        // Logaritmik ölçek: 40 Hz – 12 kHz. Bas çubukları vuruşta ayrıca sıçrar.
+        const hzPerBin = analyser.context.sampleRate / analyser.fftSize;
+        const from = Math.floor(40 * Math.pow(300, edge) / hzPerBin);
+        const to = Math.max(from + 1, Math.ceil(40 * Math.pow(300, edge + 1 / half) / hzPerBin));
+        let peak = 0;
+        for (let bin = from; bin < to && bin < bins.length; bin++) peak = Math.max(peak, bins[bin]);
+        const kick = edge < 0.25 ? 0.7 + (window._beat || 0) * 0.5 : 1;
+        target = Math.max(target, Math.min(1, Math.pow(peak / 255, 2.2) * kick));
       }
-
-      barHeights[i] += (targetH - barHeights[i]) * 0.28;
-
-      const x = i * (barWidth + barGap);
-      const h = Math.max(1.5, barHeights[i]);
-      const y = height - h;
-
-      const intensity = h / height;
-      const alpha = isMusicPlaying ? (0.22 + intensity * 0.75) : 0.08;
-      ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
-      ctx.shadowBlur = 0;
-      ctx.fillRect(x, y, barWidth, h);
-    }
+      levels[i] += (target - level) * (target > level ? 0.45 : 0.12);
+      const barHeight = Math.max(3, levels[i] * (height - 10));
+      ctx.roundRect(i * step, height - barHeight, barWidth, barHeight, [barWidth / 2, barWidth / 2, 0, 0]);
+    });
+    ctx.fill();
   }
-
-  draw();
-}
-function pickLocalTrack(tracks) {
-  const key = '0x10e_last_local_track';
-  let last;
-  try { last = sessionStorage.getItem(key); } catch (_) { }
-  const choices = tracks.length > 1 ? tracks.filter((track) => track.file !== last) : tracks;
-  const track = choices[Math.floor(Math.random() * choices.length)];
-  try { sessionStorage.setItem(key, track.file); } catch (_) { }
-  return track;
+  requestAnimationFrame(draw);
 }
 
 function playLocalMusic() {
@@ -1045,14 +1031,16 @@ function initMusicControls(audio) {
   updateVolume();
 }
 
-function initTrackList(audio, tracks, start) {
+// Listedeki ilk parça her girişte çalar ve bitince başa döner.
+function initTrackList(audio, tracks) {
   const list = document.getElementById('musicList');
   const listButton = document.getElementById('musicListBtn');
-  let current = start;
+  let current = 0;
 
   function load(index, autoplay) {
     current = (index + tracks.length) % tracks.length;
     document.getElementById('mpTrackName').textContent = tracks[current].title;
+    document.querySelector('.mp-track-artist').textContent = tracks[current].artist || '';
     audio.src = 'assets/audio/' + encodeURIComponent(tracks[current].file);
     [...list.children].forEach((item, i) => item.setAttribute('aria-current', String(i === current)));
     if (autoplay) playLocalMusic();
@@ -1071,10 +1059,11 @@ function initTrackList(audio, tracks, start) {
     return item;
   }));
   listButton.addEventListener('click', () => showList(list.hidden));
+  document.getElementById('mpTrackName').addEventListener('click', () => showList(list.hidden));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') showList(false); });
   document.getElementById('musicPrev').addEventListener('click', () => load(current - 1, true));
   document.getElementById('musicNext').addEventListener('click', () => load(current + 1, true));
-  audio.addEventListener('ended', () => load(current + 1, true));
+  audio.addEventListener('ended', () => load(current === 0 ? 0 : current + 1, true));
   load(current, false);
 }
 
@@ -1091,7 +1080,7 @@ async function initMusicSwitcher() {
     if (!tracks.length) return;
     audio.volume = 0.35;
     initMusicControls(audio);
-    initTrackList(audio, tracks, tracks.indexOf(pickLocalTrack(tracks)));
+    initTrackList(audio, tracks);
     document.getElementById('musicPlayerWrap').hidden = false;
     document.querySelector('[data-ctx="toggle-music"]').hidden = false;
     if (document.body.classList.contains('site-entered')) playLocalMusic();
@@ -1179,11 +1168,102 @@ function initCardGlare() {
   const card = document.getElementById('unifiedCard');
   const glare = document.getElementById('ucGlare');
   if (!card || !glare) return;
+
+  // Kart fareye göre eğilir ve ona doğru kayar; üzerindeyken etki güçlenir.
+  // --mx/--my (-0.5…0.5) kartın içindeki katmanları da oynatır.
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  window.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+    const x = event.clientX / window.innerWidth - 0.5;
+    const y = event.clientY / window.innerHeight - 0.5;
+    const over = card.contains(event.target);
+    const power = over ? 1.5 : 1;
+    card.style.transform = `perspective(900px) translate3d(${(x * 26).toFixed(1)}px, ${(y * 20).toFixed(1)}px, 0) rotateX(${(-y * 14 * power).toFixed(2)}deg) rotateY(${(x * 18 * power).toFixed(2)}deg)`;
+    card.style.setProperty('--mx', x.toFixed(3));
+    card.style.setProperty('--my', y.toFixed(3));
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => {
+    card.style.transform = '';
+    card.style.removeProperty('--mx');
+    card.style.removeProperty('--my');
+  });
+
+  // Tıklanan noktadan halka yayılır.
+  card.addEventListener('pointerdown', (event) => {
+    if (reducedMotion.matches) return;
+    const rect = card.getBoundingClientRect();
+    const zoom = card.currentCSSZoom || 1;
+    const wave = document.createElement('span');
+    wave.className = 'card-wave';
+    wave.style.left = `${(event.clientX - rect.left) / zoom}px`;
+    wave.style.top = `${(event.clientY - rect.top) / zoom}px`;
+    wave.addEventListener('animationend', () => wave.remove());
+    card.appendChild(wave);
+  });
   card.addEventListener('pointermove', (event) => {
     const rect = card.getBoundingClientRect();
-    glare.style.setProperty('--glare-tx', `${event.clientX - rect.left}px`);
-    glare.style.setProperty('--glare-ty', `${event.clientY - rect.top}px`);
+    const zoom = card.currentCSSZoom || 1;
+    card.style.setProperty('--px', `${(event.clientX - rect.left) / zoom}px`);
+    card.style.setProperty('--py', `${(event.clientY - rect.top) / zoom}px`);
+    glare.style.setProperty('--glare-tx', `${(event.clientX - rect.left) / zoom}px`);
+    glare.style.setProperty('--glare-ty', `${(event.clientY - rect.top) / zoom}px`);
   }, { passive: true });
+}
+
+// Kart, çalan şarkının bas sesine göre parlar (--beat: 0–1).
+function initCardBeat() {
+  const card = document.getElementById('unifiedCard');
+  const audio = document.getElementById('localMusic');
+  if (!card || !audio || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let analyser = null, bass = null, samples = null, average = 0, peak = 0, level = 0, frame = 0;
+
+  async function connect() {
+    if (analyser) return true;
+    const ctx = getAudioContext();
+    if (!ctx) return false;
+    if (ctx.state === 'suspended') await ctx.resume().catch(() => { });
+    // Askıdaki bir bağlama yönlendirmek müziği susturur; yalnızca çalışırken bağlan.
+    if (ctx.state !== 'running' || analyser) return Boolean(analyser);
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 2048;
+    analyser.smoothingTimeConstant = 0.5;
+    analyser.maxDecibels = -20;
+    const source = ctx.createMediaElementSource(audio);
+    source.connect(analyser);
+    window._musicAnalyser = analyser;
+    analyser.connect(ctx.destination);
+    // Bas ayrı ölçülür: 140 Hz altı süzülür, dalganın anlık gücüne bakılır (yalnızca ölçüm, sese karışmaz).
+    const lowpass = [ctx.createBiquadFilter(), ctx.createBiquadFilter()];
+    lowpass.forEach((filter) => { filter.type = 'lowpass'; filter.frequency.value = 140; });
+    bass = ctx.createAnalyser();
+    bass.fftSize = 1024;
+    samples = new Float32Array(bass.fftSize);
+    source.connect(lowpass[0]).connect(lowpass[1]).connect(bass);
+    return true;
+  }
+
+  function draw() {
+    let target = 0;
+    if (!audio.paused) {
+      bass.getFloatTimeDomainData(samples);
+      const power = Math.sqrt(samples.reduce((sum, value) => sum + value * value, 0) / samples.length);
+      // Son tepeye göre ölçeklenir; böylece ses seviyesi ve parça farkı tepkiyi değiştirmez.
+      peak = Math.max(power, peak * 0.995, 0.01);
+      average += (power - average) * 0.05;
+      const punch = Math.max(0, power - average) / Math.max(peak - average, peak * 0.25);
+      target = Math.min(1, punch * 0.85 + (power / peak) ** 3 * 0.15);
+    }
+    // Vuruşta anında yüksel, sonra hızlı sön.
+    level += (target - level) * (target > level ? 0.85 : 0.16);
+    window._beat = level;
+    window._bassLevel = level * 0.8;
+    card.style.setProperty('--beat', level.toFixed(3));
+    frame = !audio.paused || level > 0.005 ? requestAnimationFrame(draw) : 0;
+  }
+
+  audio.addEventListener('playing', async () => {
+    if (await connect() && !frame) draw();
+  });
 }
 
 function initExternalLinkConfirm() {
@@ -1288,7 +1368,7 @@ const I18N = {
       '  cat [dosya]  - Dosya içeriğini oku (örn: cat about.txt)',
       '  stars        - Takımyıldızı projelerini listele',
       '  skills       - Yazılım & teknik yetenekler',
-      '  theme [mod]  - Siber temayı değiştir (matrix, bloodmoon, synthwave, void/default)',
+      '  theme [mod]  - Siber temayı değiştir (matrix, bloodmoon, synthwave, ocean, gold, void)',
       '  clear        - Terminal ekranını temizle',
       '  lang [dil]   - Dili değiştir (en / tr)',
       '  repo         - GitHub kaynak koduna git',
@@ -1327,7 +1407,7 @@ const I18N = {
       '  cat [file]   - Display file contents (e.g. cat about.txt)',
       '  stars        - List constellation projects',
       '  skills       - Software engineering skills',
-      '  theme [mode] - Switch cyber theme (matrix, bloodmoon, synthwave, void/default)',
+      '  theme [mode] - Switch cyber theme (matrix, bloodmoon, synthwave, ocean, gold, void)',
       '  clear        - Clear terminal screen',
       '  lang [code]  - Switch language (en / tr)',
       '  repo         - Open GitHub repository',
@@ -1416,12 +1496,10 @@ function applyLanguage(lang) {
     ctxCopyDiscord: 'Discord Kopyala',
     ctxToggleMusic: 'Müziği Durdur / Başlat',
     ctxToggleTerminal: 'Terminal',
-    ctxCycleBg: 'Arka Planı Değiştir'
   } : {
     ctxCopyDiscord: 'Copy Discord',
     ctxToggleMusic: 'Play / Pause Music',
     ctxToggleTerminal: 'Terminal',
-    ctxCycleBg: 'Switch Background'
   };
   Object.entries(ctxMap).forEach(([id, txt]) => {
     const el = document.getElementById(id);
@@ -1446,8 +1524,8 @@ function initLanguageSystem() {
 function initStoredTheme() {
   try {
     const saved = localStorage.getItem('0x10e_theme');
-    if (saved && ['matrix', 'bloodmoon', 'synthwave'].includes(saved)) {
-      document.body.classList.add(`theme-${saved}`);
+    if (SITE_THEMES.includes(saved)) {
+      applySiteTheme(saved);
     }
   } catch (_) { }
 }
@@ -1536,6 +1614,8 @@ function initCursorTrail() {
     if (body.classList.contains('theme-matrix')) return 'rgba(34, 197, 94, 0.75)';
     if (body.classList.contains('theme-bloodmoon')) return 'rgba(220, 38, 38, 0.75)';
     if (body.classList.contains('theme-synthwave')) return 'rgba(168, 85, 247, 0.75)';
+    if (body.classList.contains('theme-ocean')) return 'rgba(56, 189, 248, 0.75)';
+    if (body.classList.contains('theme-gold')) return 'rgba(250, 204, 21, 0.75)';
     return 'rgba(255, 255, 255, 0.5)';
   }
 
@@ -1648,7 +1728,6 @@ function applyDiscordIdentity(user) {
     for (const id of ['discordAvatar', 'ucMiniAvatar', 'entryAvatar']) {
       document.getElementById(id).src = avatar;
     }
-    document.querySelector('link[rel="icon"]').href = avatar;
   }
 
   discordUsername = user.username || discordUsername;
@@ -1730,35 +1809,6 @@ function initTabTitleTypewriter() {
 }
 
 
-/* ── Background Preset Switcher (via Right-Click Menu) ───────── */
-function initBgPresetSwitcher() {
-  const presets = ['dna', 'stars', 'mist'];
-  const labels = {
-    tr: { dna: 'DNA Ağı', stars: 'Yıldız Alanı', mist: 'Koyu Sis' },
-    en: { dna: 'DNA Network', stars: 'Starfield', mist: 'Dark Mist' }
-  };
-
-  let cur = 'dna';
-  try {
-    const saved = localStorage.getItem('0x10e_bg_preset');
-    if (saved && presets.includes(saved)) cur = saved;
-  } catch (_) { }
-
-  window._bgPreset = cur;
-
-  window.cycleBgPreset = () => {
-    const idx = presets.indexOf(cur);
-    cur = presets[(idx + 1) % presets.length];
-    window._bgPreset = cur;
-    try { localStorage.setItem('0x10e_bg_preset', cur); } catch (_) { }
-    const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
-    const label = labels[isEn ? 'en' : 'tr'][cur];
-    showCopyToast(isEn ? `Background: ${label}` : `Arka Plan: ${label}`);
-    playUiClickSound(640, 'sine', 0.04);
-  };
-}
-
-
 /* ── Custom Glassmorphic Right-Click Context Menu ─────────────── */
 function initCustomContextMenu() {
   const menu = document.getElementById('customCtxMenu');
@@ -1801,8 +1851,6 @@ function initCustomContextMenu() {
     } else if (action === 'toggle-terminal') {
       const termBtn = document.getElementById('terminalToggleBtn');
       if (termBtn) termBtn.click();
-    } else if (action === 'cycle-bg') {
-      if (typeof window.cycleBgPreset === 'function') window.cycleBgPreset();
     }
   });
 

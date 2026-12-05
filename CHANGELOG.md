@@ -1,5 +1,60 @@
 # Değişiklik Günlüğü
 
+## 2026-12-05
+
+### Değiştirildi
+- README'deki düz bağlantılar, kartla uyumlu ışıklı düğmelere dönüştü.
+
+### Değiştirildi
+- Alttaki ses dalgası artık çalan şarkının gerçek sesine göre hareket ediyor; yuvarlak, parlak çubuklarla çiziliyor ve tema rengini alıyor.
+
+### Değiştirildi
+- Profil kartı toparlandı: parçacıklar ve tarama ışığı kaldırıldı, sütunlar parlaklaştı, ay adları ve "Diğer" dil payı eklendi, ışık çizgileri kenardan taşmıyor.
+- Sitenin sekme simgesi ve paylaşım görseli NoLyric logosu oldu.
+
+### Düzeltildi
+- Fare hareket edince ekran kenarında kayan açık şerit.
+
+### Eklendi
+- Terminaldeki `theme` komutu artık arka planı, logoyu, kartı ve oynatıcıyı da boyuyor; `ocean` ve `gold` temaları eklendi.
+
+### Kaldırıldı
+- Sağ tık menüsündeki "Arka Planı Değiştir" seçeneği.
+
+### Değiştirildi
+- Site arka planında artık bulanık video yerine dönen 3D yıldız ve görsel videosunun kendi dumanı var.
+
+### Eklendi
+- Sitenin sağ üstüne dönen 3D logo; arka plana kayan yıldızlar, yükselen toz ve nabız gibi atan ışık.
+
+### Düzeltildi
+- Discord bannerı bot anahtarı olmadan güncelleniyor: banner kimliği dcdn.dstn.to servisinden alınıyor.
+
+### Eklendi
+- GÜZEL İDDİALAR I parçası eklendi. Sitede her girişte bu parça çalıyor ve bitince başa dönüyor; kapağa ya da parça adına basınca diğerleri listeleniyor.
+
+### Düzeltildi
+- Hareketli (GIF) Discord bannerı büyük olduğunda eşitleme hata vermesin diye görsel boyutu sınırı 4 MB yerine 10 MB oldu.
+
+### Eklendi
+- Kart fareye doğru kayıyor, üzerindeyken daha çok eğiliyor; içindeki katmanlar derinlik hissiyle oynuyor, imleci izleyen kenar ışığı ve tıklama halkası var.
+- Karta hafif süzülme, bannerda gezen ışık, içeriklerin sırayla gelmesi ve parlayan ad efekti eklendi.
+- Profil kartına şarkının basına göre parlama, profil resmi çevresinde dönen halka, daha belirgin ışık yansıması ve düğme parlaması eklendi.
+- Sitedeki profil kartı açılırken küçükten büyüyor, ardından fare konumuna göre eğiliyor.
+- Commit grafiğine dalga parıltısı, ışık halesi, tarama ışığı, uçuşan parçacıklar ve sis eklendi; dil çubuğu ile ayraç çizgilerinde ışık geziyor.
+
+### Kaldırıldı
+- Sitedeki akan duman (sis) katmanları.
+- Grafik sütunlarının üstündeki commit sayıları.
+- Profil kartındaki "Discord & Otomasyon" yazısı.
+
+### Değiştirildi
+- Sitedeki profil kartı masaüstünde biraz küçültüldü.
+- Profil kartı sadeleştirildi. Durağan yıldız yerine görsel videosundan alınan, şarkı sözü içermeyen ve kesintisiz dönen arka plan kullanılıyor.
+
+### Eklendi
+- Commit grafiğinde her haftanın commit sayısı sütunun üstünde yazıyor.
+
 ## 2026-12-04
 
 ### Eklendi
