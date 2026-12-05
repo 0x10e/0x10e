@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initKonamiEasterEgg();
   initSceneParallax();
   initCardGlare();
+  initCardThrow();
+  initPlayerDock();
   initCardBeat();
   initExternalLinkConfirm();
   initBottomEqualizerVisualizer();
@@ -55,20 +57,76 @@ function initVisitorCounter() {
   numEl.classList.remove('loading');
   numEl.textContent = total.toLocaleString('en-US');
 }
+// Arka plan her açılışta rastgele; sağ tık menüsünden de değiştirilir.
+const BACKGROUNDS = ['bg-3d', 'anarky'];
+
 function initBackgroundVideo() {
   const video = document.getElementById('siteBackground');
+  const symbol = document.getElementById('anarkyBackground');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let chosen = null;
   const syncPlayback = () => {
-    if (reducedMotion.matches || document.hidden) {
+    if (chosen === 'anarky' || reducedMotion.matches || document.hidden) {
       video.pause();
       return;
     }
     if (!video.hasAttribute('src')) video.src = video.dataset.src;
     video.play().catch(() => { });
   };
+  window.setBackground = (name) => {
+    chosen = name;
+    try { localStorage.setItem('0x10e_bg', name); } catch (_) { }
+    const isSymbol = name === 'anarky';
+    video.toggleAttribute('hidden', isSymbol);
+    symbol.toggleAttribute('hidden', !isSymbol);
+    video.dataset.src = isSymbol ? '' : `assets/img/${name}.mp4`;
+    video.removeAttribute('src');
+    if (!isSymbol) video.poster = `assets/img/${name}.jpg`;
+    video.load();
+    syncPlayback();
+  };
+  window.nextBackground = () => window.setBackground(BACKGROUNDS[(BACKGROUNDS.indexOf(chosen) + 1) % BACKGROUNDS.length]);
+  let last = null;
+  try { last = localStorage.getItem('0x10e_bg'); } catch (_) { }
+  const choices = BACKGROUNDS.filter((name) => name !== last);
+  window.setBackground(choices[Math.floor(Math.random() * choices.length)]);
   reducedMotion.addEventListener('change', syncPlayback);
   document.addEventListener('visibilitychange', syncPlayback);
-  syncPlayback();
+  initBeatSpin(symbol, reducedMotion);
+}
+
+// Dönen A hiç dur-kalk yapmaz: tek yöne akar, bass ile yumuşakça hızlanıp yavaşlar.
+// Hız arttıkça arkasında hareket izi (motion blur) belirir; müzik durunca düz konuma oturur.
+function initBeatSpin(symbol, reducedMotion) {
+  const letter = symbol.querySelector('.anarky-letter');
+  const audio = document.getElementById('localMusic');
+  const ghosts = Array.from({ length: 10 }, () => {
+    const ghost = letter.cloneNode();
+    ghost.setAttribute('class', 'anarky-ghost');
+    ghost.setAttribute('opacity', '0');
+    letter.before(ghost);
+    return ghost;
+  });
+  let angle = 0, velocity = 0, before = performance.now();
+  function tick(now) {
+    requestAnimationFrame(tick);
+    // Süreye göre hesaplanır: kare atlasa da dönüş hızı değişmez.
+    const dt = Math.min(0.05, Math.max(0, (now - before) / 1000));
+    before = now;
+    if (symbol.hasAttribute('hidden') || document.hidden || reducedMotion.matches) return;
+    const playing = audio && !audio.paused;
+    const target = playing ? 30 + Math.pow(window._beat || 0, 1.5) * 330 : 0; // derece/saniye
+    velocity += (target - velocity) * (1 - Math.exp(-dt * (target > velocity ? 5 : 1.8)));
+    angle = (angle + velocity * dt) % 360;
+    if (!playing && velocity < 40) angle += ((angle > 180 ? 360 : 0) - angle) * (1 - Math.exp(-dt * 2.5));
+    const speed = velocity * dt;
+    letter.setAttribute('transform', `rotate(${angle.toFixed(2)})`);
+    ghosts.forEach((ghost, i) => {
+      ghost.setAttribute('transform', `rotate(${(angle - speed * (i + 1) * 0.4).toFixed(2)})`);
+      ghost.setAttribute('opacity', (Math.min(0.4, Math.max(0, speed - 1) / 10) * (1 - i / ghosts.length)).toFixed(3));
+    });
+  }
+  requestAnimationFrame(tick);
 }
 
 function initMatrixEntryCurtain() {
@@ -140,6 +198,46 @@ function initConstellationDnaCanvas() {
     initNodes();
   });
   const mouse = { x: null, y: null, radius: 130 };
+
+  // Ana iskeletin şekli ve yeri her açılışta değişir; bir öncekiyle aynısı gelmez.
+  const shapes = ['dikey', 'yatay', 'capraz', 'yanlar'];
+  let lastShape = null;
+  try { lastShape = localStorage.getItem('0x10e_shape'); } catch (_) { }
+  const choices = shapes.filter((name) => name !== lastShape);
+  const baseShape = choices[Math.floor(Math.random() * choices.length)];
+  let shape = baseShape;
+  try { localStorage.setItem('0x10e_shape', shape); } catch (_) { }
+  canvas.dataset.shape = shape;
+  const place = Math.random(), flip = Math.random() < 0.5;
+  let starTurn = 0;
+  let swell = 0; // bas zarfının yumuşatılmış hali (0–1)
+
+  // u (0–1) noktasında iskeletin omurgası ve ona dik yön.
+  function spine(u, side) {
+    if (shape === 'yatay') {
+      return { x: u * width, y: height * (flip ? 0.12 + place * 0.1 : 0.78 + place * 0.1), nx: 0, ny: 1 };
+    }
+    if (shape === 'capraz') {
+      const length = Math.hypot(width, height);
+      return { x: u * width, y: (flip ? 1 - u : u) * height, nx: (flip ? 1 : -1) * height / length, ny: width / length };
+    }
+    if (shape === 'yildiz') {
+      // Beş köşeli yıldız: yavaşça döner, vuruşta büyür.
+      const outer = Math.min(width, height) * (0.46 + swell * 0.04);
+      const edge = Math.min(9, Math.floor(u * 10)), t = u * 10 - edge;
+      const corner = (i) => {
+        const angle = starTurn - Math.PI / 2 + i * Math.PI / 5, radius = outer * (i % 2 ? 0.45 : 1);
+        return [Math.cos(angle) * radius, Math.sin(angle) * radius];
+      };
+      const [ax, ay] = corner(edge), [bx, by] = corner(edge + 1);
+      const length = Math.hypot(bx - ax, by - ay) || 1;
+      return { x: width / 2 + ax + (bx - ax) * t, y: height / 2 + ay + (by - ay) * t, nx: -(by - ay) / length, ny: (bx - ax) / length };
+    }
+    let at = 0.18 + place * 0.64;
+    if (shape === 'dikey' && flip) at = 0.5;
+    if (shape === 'yanlar') at = side ? 0.9 : 0.1;
+    return { x: width * at, y: u * height, nx: 1, ny: 0 };
+  }
   window.addEventListener('mousemove', (e) => {
     mouse.x = e.clientX;
     mouse.y = e.clientY;
@@ -149,19 +247,18 @@ function initConstellationDnaCanvas() {
     mouse.y = null;
   });
   class Node {
-    constructor(x, y, isDna = false, strand = 1, angle = 0, initialY = 0) {
+    constructor(x, y, isDna = false, strand = 1, angle = 0, u = 0, side = 0) {
       this.isDna = isDna;
       this.strand = strand;
       this.angle = angle;
       this.dnaSpeed = 0.0032;
       this.dnaAmplitude = 75;
-      this.initialY = initialY;
+      this.u = u;
+      this.side = side;
       if (this.isDna) {
-        this.y = initialY;
-        const offset = Math.sin(this.angle) * this.dnaAmplitude * (this.strand === 1 ? 1 : -1);
-        this.x = (width / 2) + offset;
-        this.targetX = this.x;
-        this.targetY = this.y;
+        this.aim();
+        this.x = this.targetX;
+        this.y = this.targetY;
       } else {
         this.x = x || Math.random() * width;
         this.y = y || Math.random() * height;
@@ -170,12 +267,17 @@ function initConstellationDnaCanvas() {
       this.vy = 0;
       this.radius = this.isDna ? 2.2 : (Math.random() * 1.5 + 0.8);
     }
+    aim() {
+      const base = spine(this.u, this.side);
+      const amplitude = this.dnaAmplitude * ({ yanlar: 0.7, yildiz: 0.24 }[shape] || 1) * (1 + swell * 0.55);
+      const offset = Math.sin(this.angle) * amplitude * (this.strand === 1 ? 1 : -1);
+      this.targetX = base.x + base.nx * offset;
+      this.targetY = base.y + base.ny * offset;
+    }
     update() {
       if (this.isDna) {
-        this.angle += this.dnaSpeed;
-        const offset = Math.sin(this.angle) * this.dnaAmplitude * (this.strand === 1 ? 1 : -1);
-        this.targetX = (width / 2) + offset;
-        this.targetY = this.initialY;
+        this.angle += this.dnaSpeed + swell * 0.012;
+        this.aim();
         if (mouse.x !== null && mouse.y !== null) {
           const dx = mouse.x - this.x;
           const dy = mouse.y - this.y;
@@ -186,10 +288,11 @@ function initConstellationDnaCanvas() {
             this.vy -= (dy / dist) * force * 3.5;
           }
         }
-        this.vx += (this.targetX - this.x) * 0.045;
-        this.vy += (this.targetY - this.y) * 0.045;
-        this.vx *= 0.88;
-        this.vy *= 0.88;
+        // Sıkı yay: hedefi gecikmeden izler, titremez.
+        this.vx += (this.targetX - this.x) * 0.1;
+        this.vy += (this.targetY - this.y) * 0.1;
+        this.vx *= 0.76;
+        this.vy *= 0.76;
         this.x += this.vx;
         this.y += this.vy;
         const m = 10;
@@ -243,18 +346,23 @@ function initConstellationDnaCanvas() {
     }
   }
   const dnaRipples = [];
-  const meteors = [];
-  let nextMeteorAt = performance.now() + 5000 + Math.random() * 6000;
   let nodes = [];
   function initNodes() {
     nodes = [];
-    const dnaSteps = 28;
-    const stepHeight = height / dnaSteps;
-    for (let i = 0; i <= dnaSteps; i++) {
-      const y = i * stepHeight;
-      const angle = (i / dnaSteps) * Math.PI * 5;
-      nodes.push(new Node(0, y, true, 1, angle, y));
-      nodes.push(new Node(0, y, true, 2, angle + Math.PI, y));
+    // Omurga uzunluğuna göre yaklaşık 32 px'te bir basamak.
+    let length = height;
+    if (shape === 'yatay') length = width;
+    else if (shape === 'capraz') length = Math.hypot(width, height);
+    else if (shape === 'yildiz') length = Math.min(width, height) * 3.2;
+    const steps = Math.max(16, Math.min(shape === 'yildiz' ? 100 : 56, Math.round(length / (shape === 'yildiz' ? 22 : 32))));
+    const turns = shape === 'yildiz' ? 10 : Math.max(2, Math.round(steps / 11));
+    for (let side = 0; side < (shape === 'yanlar' ? 2 : 1); side++) {
+      for (let i = 0; i < (shape === 'yildiz' ? steps : steps + 1); i++) {
+        const u = i / steps;
+        const angle = u * Math.PI * 2 * turns + side * Math.PI / 2;
+        nodes.push(new Node(0, 0, true, 1, angle, u, side));
+        nodes.push(new Node(0, 0, true, 2, angle + Math.PI, u, side));
+      }
     }
     const ambientCount = Math.min(Math.floor((width * height) / 11000), 80);
     for (let i = 0; i < ambientCount; i++) {
@@ -273,28 +381,199 @@ function initConstellationDnaCanvas() {
   initNodes();
   const CONNECTION_DIST = 115;
   const MOUSE_CONNECTION_DIST = 145;
+  // İplikler boyunca ışıklı çizgi ve üzerinde dolaşan parlama.
+  function drawGlow(now) {
+    const strands = new Map();
+    for (const node of nodes) {
+      if (!node.isDna) continue;
+      const key = `${node.side}-${node.strand}`;
+      if (!strands.has(key)) strands.set(key, []);
+      strands.get(key).push(node);
+    }
+    ctx.save();
+    ctx.shadowColor = '#fff';
+    ctx.shadowBlur = 8 + swell * 22;
+    ctx.strokeStyle = `rgba(255, 255, 255, ${(0.28 + swell * 0.5).toFixed(3)})`;
+    ctx.lineWidth = 1.2 + swell * 1.6;
+    ctx.fillStyle = '#fff';
+    for (const strand of strands.values()) {
+      ctx.beginPath();
+      strand.forEach((node, i) => ctx[i ? 'lineTo' : 'moveTo'](node.x, node.y));
+      if (shape === 'yildiz') ctx.closePath();
+      ctx.stroke();
+      const head = Math.floor(now / 45) % strand.length;
+      for (let tail = 0; tail < 5; tail++) {
+        const node = strand[(head - tail + strand.length) % strand.length];
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, (3.6 - tail * 0.6) * (1 + swell), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  // "Dalga" stili: üst üste akan çizgiler, basla yükselir.
+  function drawWaves(now) {
+    ctx.save();
+    ctx.shadowColor = '#fff';
+    ctx.shadowBlur = 6 + swell * 18;
+    for (let line = 0; line < 9; line++) {
+      const base = height * (0.5 + (line - 4) * 0.085);
+      const rise = 18 + swell * 90 * (1 - Math.abs(line - 4) / 6);
+      ctx.beginPath();
+      for (let x = 0; x <= width + 12; x += 12) {
+        const y = base + Math.sin(x * 0.008 + now * 0.0011 + line * 0.7) * rise + Math.sin(x * 0.021 - now * 0.0017 + line) * rise * 0.35;
+        ctx[x ? 'lineTo' : 'moveTo'](x, y);
+      }
+      ctx.strokeStyle = `rgba(255, 255, 255, ${(0.1 + swell * 0.35 + (line === 4 ? 0.2 : 0)).toFixed(3)})`;
+      ctx.lineWidth = 1 + swell * 1.4;
+      ctx.stroke();
+    }
+    ctx.restore();
+    cutOutVideoStar();
+  }
+
+  // Arka plan videosundaki yıldızın silueti dalgalardan oyulur; yıldız önde görünür.
+  // Parlak hatlar sınır sayılır, kenardan ulaşılamayan her yer yıldızın içidir.
+  const MASK_W = 240, MASK_H = 135;
+  const maskSource = document.createElement('canvas'), mask = document.createElement('canvas');
+  maskSource.width = mask.width = MASK_W;
+  maskSource.height = mask.height = MASK_H;
+  const maskReader = maskSource.getContext('2d', { willReadFrequently: true }), maskWriter = mask.getContext('2d');
+  const cells = new Uint8Array(MASK_W * MASK_H), queue = new Int32Array(MASK_W * MASK_H);
+  function cutOutVideoStar() {
+    const video = document.getElementById('siteBackground');
+    if (!video || video.readyState < 2 || !video.dataset.src.includes('bg-3d')) return;
+    maskReader.drawImage(video, 0, 0, MASK_W, MASK_H);
+    const pixels = maskReader.getImageData(0, 0, MASK_W, MASK_H);
+    const data = pixels.data;
+    cells.fill(0);
+    for (let i = 0; i < cells.length; i++) {
+      if (data[i * 4] < 150) continue;
+      // Hattaki küçük boşluklar kapansın diye bir piksel kalınlaştırılır.
+      for (const j of [i, i - 1, i + 1, i - MASK_W, i + MASK_W]) if (j >= 0 && j < cells.length) cells[j] = 1;
+    }
+    let head = 0, tail = 0;
+    const visit = (i) => { if (!cells[i]) { cells[i] = 2; queue[tail++] = i; } };
+    for (let x = 0; x < MASK_W; x++) { visit(x); visit((MASK_H - 1) * MASK_W + x); }
+    for (let y = 0; y < MASK_H; y++) { visit(y * MASK_W); visit(y * MASK_W + MASK_W - 1); }
+    while (head < tail) {
+      const i = queue[head++], x = i % MASK_W;
+      if (x > 0) visit(i - 1);
+      if (x < MASK_W - 1) visit(i + 1);
+      if (i >= MASK_W) visit(i - MASK_W);
+      if (i < cells.length - MASK_W) visit(i + MASK_W);
+    }
+    for (let i = 0; i < cells.length; i++) data[i * 4 + 3] = cells[i] === 2 ? 0 : 255;
+    maskWriter.putImageData(pixels, 0, 0);
+    // Videonun object-fit: cover yerleşimiyle aynı hizada çizilir.
+    const scale = Math.max(width / video.videoWidth, height / video.videoHeight);
+    const w = video.videoWidth * scale, h = video.videoHeight * scale;
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.drawImage(mask, (width - w) / 2, (height - h) / 2, w, h);
+    ctx.restore();
+  }
+
+  function glowStroke(alpha, lineWidth) {
+    ctx.strokeStyle = `rgba(255, 255, 255, ${Math.max(0, Math.min(0.9, alpha)).toFixed(3)})`;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke();
+  }
+
+  // "Spektrum": frekanslar profil kartının kenarlarından dışarı vurur (yalnızca kart açıkken).
+  let spectrum = null;
+  const profileOpen = () => !document.querySelector('.scene-center').classList.contains('is-thrown');
+
+  // Köşeleri yuvarlak kart çevresinde d uzaklığındaki nokta ve dışa bakan yön.
+  function outline(box, radius, d) {
+    const w = box.width - radius * 2, h = box.height - radius * 2, arc = Math.PI * radius / 2;
+    const parts = [
+      [w / 2, (t) => [box.left + box.width / 2 - t, box.bottom, 0, 1]],
+      [arc, (t) => corner(box.left + radius, box.bottom - radius, Math.PI / 2 + t / radius)],
+      [h, (t) => [box.left, box.bottom - radius - t, -1, 0]],
+      [arc, (t) => corner(box.left + radius, box.top + radius, Math.PI + t / radius)],
+      [w, (t) => [box.left + radius + t, box.top, 0, -1]],
+      [arc, (t) => corner(box.right - radius, box.top + radius, Math.PI * 1.5 + t / radius)],
+      [h, (t) => [box.right, box.top + radius + t, 1, 0]],
+      [arc, (t) => corner(box.right - radius, box.bottom - radius, t / radius)],
+      [w / 2, (t) => [box.right - radius - t, box.bottom, 0, 1]],
+    ];
+    function corner(cx, cy, angle) {
+      return [cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius, Math.cos(angle), Math.sin(angle)];
+    }
+    for (const [length, at] of parts) {
+      if (d <= length) return at(d);
+      d -= length;
+    }
+    return parts[parts.length - 1][1](w / 2);
+  }
+
+  function drawSpectrum(now) {
+    if (!profileOpen()) return;
+    const analyser = window._musicAnalyser;
+    if (analyser) {
+      spectrum = spectrum || new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(spectrum);
+    }
+    const box = document.getElementById('unifiedCard').getBoundingClientRect();
+    const radius = 24;
+    const total = 2 * (box.width + box.height) - 8 * radius + Math.PI * 2 * radius;
+    const bars = Math.round(total / 11);
+    ctx.save();
+    ctx.shadowColor = '#fff';
+    ctx.shadowBlur = 6 + swell * 16;
+    ctx.beginPath();
+    for (let i = 0; i < bars; i++) {
+      // İki yarı simetrik; alttan (bas) üste (tiz).
+      const side = i < bars / 2 ? i : bars - 1 - i;
+      const bin = analyser ? Math.floor(2 * Math.pow(150, side / (bars / 2))) : 0;
+      const value = spectrum && isMusicPlaying ? Math.pow(spectrum[bin] / 255, 2) : 0.04 + 0.03 * Math.sin(now * 0.002 + i * 0.3);
+      const [x, y, nx, ny] = outline(box, radius, (i + 0.5) / bars * total);
+      const length = 5 + value * 70 * (1 + swell * 0.4);
+      ctx.moveTo(x + nx * 7, y + ny * 7);
+      ctx.lineTo(x + nx * (7 + length), y + ny * (7 + length));
+    }
+    ctx.lineCap = 'round';
+    glowStroke(0.55 + swell * 0.4, 3.5);
+    ctx.restore();
+  }
+
   function render() {
-    if (document.hidden) {
+    if (document.hidden || document.body.classList.contains('is-throwing')) {
       requestAnimationFrame(render);
       return;
     }
     ctx.clearRect(0, 0, width, height);
-    const preset = window._bgPreset || 'dna';
-    if (preset === 'mist') {
+    const preset = window._bgPreset || 'iskelet';
+    // Kart spektrumu görünürken alttaki dalga gizlenir.
+    document.body.classList.toggle('card-spectrum', preset === 'spektrum' && profileOpen());
+
+    const bass = window._bassLevel || 0;
+
+    // Her vuruşta hızlı açılır, yumuşakça toplanır.
+    const beat = window._beat || 0;
+    swell += (beat - swell) * (beat > swell ? 0.35 : 0.1);
+    const now = performance.now();
+    starTurn += 0.0012 + swell * 0.006;
+    // Yıldız aynı iskelet çizimini kendi şekliyle kullanır.
+    const wanted = preset === 'yildiz' ? 'yildiz' : baseShape;
+    if (shape !== wanted) {
+      shape = canvas.dataset.shape = wanted;
+      initNodes();
+    }
+    if (preset === 'dalga' || preset === 'spektrum') {
+      (preset === 'dalga' ? drawWaves : drawSpectrum)(now);
       requestAnimationFrame(render);
       return;
     }
 
-    const bass = window._bassLevel || 0;
-
     for (let i = 0; i < nodes.length; i++) {
       const nodeA = nodes[i];
-      if (preset === 'stars' && nodeA.isDna) continue;
       nodeA.update();
       nodeA.draw(bass);
       for (let j = i + 1; j < nodes.length; j++) {
         const nodeB = nodes[j];
-        if (preset === 'stars' && nodeB.isDna) continue;
         const dx = nodeA.x - nodeB.x;
         const dy = nodeA.y - nodeB.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
@@ -324,6 +603,8 @@ function initConstellationDnaCanvas() {
       }
     }
 
+    drawGlow(now);
+
     // Draw & update DNA shockwave ripples
     for (let rIdx = dnaRipples.length - 1; rIdx >= 0; rIdx--) {
       const r = dnaRipples[rIdx];
@@ -337,44 +618,6 @@ function initConstellationDnaCanvas() {
       ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
       ctx.strokeStyle = `rgba(255, 255, 255, ${r.alpha.toFixed(3)})`;
       ctx.lineWidth = 1.4;
-      ctx.stroke();
-    }
-
-    // Periodic shooting star / meteor effect (every ~10-15s)
-    const now = performance.now();
-    if (now >= nextMeteorAt) {
-      nextMeteorAt = now + 10000 + Math.random() * 5000;
-      const fromLeft = Math.random() > 0.35;
-      meteors.push({
-        x: fromLeft ? Math.random() * width * 0.65 : width * 0.35 + Math.random() * width * 0.65,
-        y: -20,
-        vx: (fromLeft ? 1 : -1) * (8 + Math.random() * 5),
-        vy: 5 + Math.random() * 3.5,
-        len: 75 + Math.random() * 55,
-        alpha: 0.9
-      });
-    }
-    for (let mIdx = meteors.length - 1; mIdx >= 0; mIdx--) {
-      const m = meteors[mIdx];
-      m.x += m.vx;
-      m.y += m.vy;
-      m.alpha -= 0.014;
-      if (m.alpha <= 0 || m.y > height + 60 || m.x < -120 || m.x > width + 120) {
-        meteors.splice(mIdx, 1);
-        continue;
-      }
-      const mag = Math.hypot(m.vx, m.vy) || 1;
-      const tx = m.x - (m.vx / mag) * m.len;
-      const ty = m.y - (m.vy / mag) * m.len;
-      const grad = ctx.createLinearGradient(m.x, m.y, tx, ty);
-      grad.addColorStop(0, `rgba(255, 255, 255, ${m.alpha.toFixed(2)})`);
-      grad.addColorStop(0.35, `rgba(180, 235, 255, ${(m.alpha * 0.55).toFixed(2)})`);
-      grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.beginPath();
-      ctx.moveTo(m.x, m.y);
-      ctx.lineTo(tx, ty);
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.6;
       ctx.stroke();
     }
 
@@ -435,6 +678,23 @@ function initLanyardActivity() {
       applyDiscordIdentity(discordLiveData?.discord_user || profile.user);
     })
     .catch(() => { });
+
+  // Lanyard banner vermez; güncel kimlik ayrıca alınır, sayfa açıkken 15 dakikada bir yenilenir.
+  // Erişilemezse son bilinen (yoksa depodaki) banner kalır.
+  function refreshBanner() {
+    if (document.hidden) return;
+    fetch(`https://dcdn.dstn.to/profile/${DISCORD_ID}`, { signal: AbortSignal.timeout(6000) })
+      .then((response) => response.json())
+      .then((profile) => {
+        const hash = profile?.user?.id === DISCORD_ID ? profile.user.banner : null;
+        if (hash === liveBannerHash || !discordCdnImage('banners', hash, 1024)) return;
+        liveBannerHash = hash;
+        renderDiscordBanner();
+      })
+      .catch(() => { });
+  }
+  refreshBanner();
+  setInterval(refreshBanner, 15 * 60 * 1000);
 
   fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`, { signal: AbortSignal.timeout(6000) })
     .then((response) => response.json())
@@ -909,7 +1169,7 @@ function initBottomEqualizerVisualizer() {
 
   function draw(now) {
     requestAnimationFrame(draw);
-    if (document.hidden) return;
+    if (document.hidden || document.body.classList.contains('is-throwing')) return;
     if (frame++ % 30 === 0) color = getComputedStyle(document.body).getPropertyValue('--theme-rgb').trim() || '255, 255, 255';
 
     const analyser = window._musicAnalyser;
@@ -917,9 +1177,6 @@ function initBottomEqualizerVisualizer() {
       bins = bins || new Uint8Array(analyser.frequencyBinCount);
       analyser.getByteFrequencyData(bins);
     }
-    const rawBass = isMusicPlaying && bins ? (bins[1] + bins[2] + bins[3] + bins[4]) / 1020 : 0;
-    window._bassLevel = (window._bassLevel || 0) + (rawBass * 0.45 - (window._bassLevel || 0)) * 0.22;
-
     ctx.clearRect(0, 0, width, height);
     const fill = ctx.createLinearGradient(0, height, 0, 0);
     fill.addColorStop(0, `rgba(${color}, 0.15)`);
@@ -933,7 +1190,16 @@ function initBottomEqualizerVisualizer() {
       // İki kenardan ortaya: bas uçlarda, tiz oynatıcının arkasında.
       const edge = 1 - Math.abs(i - half) / half;
       let target = 0.03 + 0.03 * Math.sin(now * 0.0015 + i * 0.25);
-      if (isMusicPlaying && bins) target = Math.max(target, Math.pow(bins[1 + Math.floor(edge * 70)] / 255, 2.2));
+      if (isMusicPlaying && bins) {
+        // Logaritmik ölçek: 40 Hz – 12 kHz. Bas çubukları vuruşta ayrıca sıçrar.
+        const hzPerBin = analyser.context.sampleRate / analyser.fftSize;
+        const from = Math.floor(40 * Math.pow(300, edge) / hzPerBin);
+        const to = Math.max(from + 1, Math.ceil(40 * Math.pow(300, edge + 1 / half) / hzPerBin));
+        let peak = 0;
+        for (let bin = from; bin < to && bin < bins.length; bin++) peak = Math.max(peak, bins[bin]);
+        const kick = edge < 0.25 ? 0.7 + (window._beat || 0) * 0.5 : 1;
+        target = Math.max(target, Math.min(1, Math.pow(peak / 255, 2.2) * kick));
+      }
       levels[i] += (target - level) * (target > level ? 0.45 : 0.12);
       const barHeight = Math.max(3, levels[i] * (height - 10));
       ctx.roundRect(i * step, height - barHeight, barWidth, barHeight, [barWidth / 2, barWidth / 2, 0, 0]);
@@ -954,10 +1220,289 @@ function toggleBackgroundMusic() {
   else audio.pause();
 }
 
+// Tut-sürükle yardımcısı. Sürükleme başladıktan sonra bırakmak tıklama sayılmaz.
+function makeDraggable(handle, { start, move, drop }) {
+  let origin = null, dragging = false;
+
+  // Bırakma her durumda işlenir; yoksa öğe yarı yolda asılı kalır.
+  function finish(x, y, cancelled) {
+    const { x: startX, y: startY, time } = origin;
+    origin = null;
+    if (!dragging) return;
+    dragging = false;
+    document.body.classList.remove('is-throwing');
+    drop(x - startX, y - startY, { clientX: x, clientY: y }, performance.now() - time, cancelled);
+    const swallow = (click) => { click.stopPropagation(); click.preventDefault(); };
+    window.addEventListener('click', swallow, { capture: true, once: true });
+    setTimeout(() => window.removeEventListener('click', swallow, { capture: true }), 0);
+  }
+
+  handle.addEventListener('dragstart', (event) => event.preventDefault());
+  handle.addEventListener('pointerdown', (event) => {
+    const control = event.target.closest('input, button, a, [role="button"]');
+    if (event.button !== 0 || (control && control !== handle)) return;
+    if (origin) finish(origin.lastX, origin.lastY, true);
+    origin = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastY: event.clientY, id: event.pointerId, time: performance.now() };
+  });
+  window.addEventListener('pointermove', (event) => {
+    if (!origin || event.pointerId !== origin.id) return;
+    // Düğme pencere dışında bırakıldıysa pointerup gelmeyebilir.
+    if (event.isTrusted && event.pointerType === 'mouse' && event.buttons === 0) {
+      finish(origin.lastX, origin.lastY, false);
+      return;
+    }
+    origin.lastX = event.clientX;
+    origin.lastY = event.clientY;
+    const dx = event.clientX - origin.x, dy = event.clientY - origin.y;
+    if (!dragging) {
+      if (Math.hypot(dx, dy) < 4) return;
+      dragging = true;
+      try { handle.setPointerCapture(origin.id); } catch (_) { }
+      document.body.classList.add('is-throwing');
+      start();
+    }
+    move(dx, dy, event);
+  }, { passive: true });
+  window.addEventListener('pointerup', (event) => {
+    if (origin && event.pointerId === origin.id) finish(event.clientX, event.clientY, false);
+  });
+  window.addEventListener('pointercancel', (event) => {
+    if (origin && event.pointerId === origin.id) finish(origin.lastX, origin.lastY, true);
+  });
+  window.addEventListener('blur', () => { if (origin) finish(origin.lastX, origin.lastY, false); });
+}
+
+// Sürüklerken imleci yumuşatarak izler; ani olaylar sıçrama yaratmaz.
+function createFollower(element) {
+  let current = [0, 0, 0, 1], target = [0, 0, 0, 1], frame = 0;
+  const paint = () => {
+    element.style.translate = `${current[0]}px ${current[1]}px`;
+    element.style.rotate = `${current[2]}deg`;
+    element.style.scale = current[3].toFixed(3);
+  };
+  const step = () => {
+    current = current.map((value, i) => value + (target[i] - value) * 0.35);
+    paint();
+    frame = requestAnimationFrame(step);
+  };
+  return {
+    start(x = 0, y = 0, scale = 1) {
+      cancelAnimationFrame(frame);
+      current = [x, y, 0, scale];
+      target = [x, y, 0, scale];
+      paint();
+      frame = requestAnimationFrame(step);
+    },
+    to(x, y, turn = 0, scale = 1) { target = [x, y, turn, scale]; },
+    stop() { cancelAnimationFrame(frame); },
+  };
+}
+
+// Öğe nerede duruyorsa oradan yeni yerine süzülür (atış, geri gelme, yarıda bırakma).
+function glide(element, change) {
+  const style = getComputedStyle(element);
+  const from = {
+    translate: style.translate === 'none' ? '0px 0px' : style.translate,
+    rotate: style.rotate === 'none' ? '0deg' : style.rotate,
+    scale: style.scale === 'none' ? '1' : style.scale,
+    opacity: style.opacity,
+  };
+  element.getAnimations().filter((animation) => animation.id === 'glide').forEach((animation) => animation.cancel());
+  change();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  element.animate([{ ...from, offset: 0 }], { id: 'glide', duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+}
+
+const TUCKED = 0.12; // sekmenin içindeki boyut
+
+// Kutu, sekmeye girer ve sekmeden çıkar: yerinden sekmenin ortasına olan uzaklık.
+function tabVector(target, tab) {
+  const animation = tab.style.animation;
+  tab.style.animation = 'none';
+  const home = target.getBoundingClientRect(), spot = tab.getBoundingClientRect();
+  tab.style.animation = animation;
+  return {
+    x: spot.left + spot.width / 2 - home.left - home.width / 2,
+    y: spot.top + spot.height / 2 - home.top - home.height / 2,
+  };
+}
+
+function setThrown(target, tab, thrown) {
+  glide(target, () => {
+    target.classList.remove('is-dragging');
+    target.classList.toggle('is-thrown', thrown);
+    target.style.translate = target.style.rotate = target.style.scale = '';
+    tab.hidden = !thrown;
+    if (!thrown) return;
+    const { x, y } = tabVector(target, tab);
+    target.style.translate = `${x}px ${y}px`;
+    target.style.scale = String(TUCKED);
+  });
+  target.inert = thrown;
+  // Görüntü temiz kalsın: sekme 15 sn sonra yavaşça gizlenir.
+  clearTimeout(tab.fadeTimer);
+  delete tab.dataset.settled;
+  tab.classList.remove('is-faded');
+  if (thrown) {
+    tab.fadeTimer = setTimeout(() => {
+      tab.dataset.settled = 'true';
+      tab.classList.add('is-faded');
+    }, 15000);
+  }
+}
+
+// Gizlenmiş sekme, imleç (ya da parmak) yanına gelince geri görünür.
+for (const type of ['pointermove', 'pointerdown']) {
+  window.addEventListener(type, (event) => {
+    for (const tab of document.querySelectorAll('.dock-tab[data-settled]')) {
+      const box = tab.getBoundingClientRect();
+      const dx = Math.max(box.left - event.clientX, 0, event.clientX - box.right);
+      const dy = Math.max(box.top - event.clientY, 0, event.clientY - box.bottom);
+      tab.classList.toggle('is-faded', Math.hypot(dx, dy) > 120);
+    }
+  }, { passive: true });
+}
+
+// Profil kartı sola ya da sağa atılır; geri çağıran sekme o kenarda çıkar.
+function initCardThrow() {
+  const card = document.getElementById('unifiedCard');
+  const scene = document.querySelector('.scene-center');
+  const tab = document.getElementById('profileTab');
+  if (!card || !scene || !tab) return;
+  const follower = createFollower(scene);
+  makeDraggable(card, {
+    start: () => {
+      scene.classList.add('is-dragging');
+      follower.start();
+    },
+    move: (dx, dy) => follower.to(dx, dy * 0.35, dx * 0.012),
+    drop: (dx, dy, event, elapsed, cancelled) => {
+      follower.stop();
+      const flick = Math.abs(dx) > 30 && Math.abs(dx) / elapsed > 0.5;
+      const away = !cancelled && (Math.abs(dx) > 120 || flick);
+      if (away) scene.dataset.side = tab.dataset.side = dx < 0 ? 'left' : 'right';
+      setThrown(scene, tab, away);
+    },
+  });
+  // Sekme tutulup içeri çekilir; kart sekmenin içinden büyüyerek yerine gelir. (Klavyeyle Enter da açar.)
+  const inward = (dx) => Math.max(0, (tab.dataset.side === 'right' ? -1 : 1) * dx);
+  let from = { x: 0, y: 0 };
+  makeDraggable(tab, {
+    start: () => {
+      tab.classList.add('is-dragging');
+      scene.classList.add('is-dragging');
+      scene.classList.remove('is-thrown');
+      scene.style.translate = scene.style.scale = '';
+      from = tabVector(scene, tab);
+      follower.start(from.x, from.y, TUCKED);
+    },
+    move: (dx) => {
+      const progress = Math.min(1, inward(dx) / 220);
+      follower.to(from.x * (1 - progress), from.y * (1 - progress), 0, TUCKED + (1 - TUCKED) * progress);
+    },
+    drop: (dx, dy, event, elapsed, cancelled) => {
+      follower.stop();
+      tab.classList.remove('is-dragging');
+      setThrown(scene, tab, cancelled || inward(dx) < 60);
+    },
+  });
+  tab.addEventListener('click', (event) => { if (event.detail === 0) setThrown(scene, tab, false); });
+}
+
+// Oynatıcı dört kenara yerleşir (yanlarda dikey); bulunduğu kenardan dışarı itilirse gizlenir.
+function initPlayerDock() {
+  const wrap = document.getElementById('musicPlayerWrap');
+  const pill = document.querySelector('.music-player-pill');
+  const tab = document.getElementById('playerTab');
+  const hint = document.getElementById('dockHint');
+  if (!wrap || !pill || !tab || !hint) return;
+  // Geniş ekranda solda dikey başlar; telefonda karta binmesin diye altta.
+  wrap.dataset.dock = tab.dataset.dock = window.innerWidth >= 700 ? 'left' : 'bottom';
+
+  function zoneAt(x, y) {
+    if (x < window.innerWidth * 0.22) return 'left';
+    if (x > window.innerWidth * 0.78) return 'right';
+    if (y < window.innerHeight * 0.3) return 'top';
+    return y > window.innerHeight * 0.65 ? 'bottom' : null;
+  }
+
+  // Ne olacağını söyler: kenardan dışarı itme gizler, başka bölge oraya taşır.
+  function intent(dx, dy, event) {
+    const dock = wrap.dataset.dock;
+    const outward = { left: -dx, right: dx, top: -dy, bottom: dy }[dock];
+    const sideways = Math.abs(dock === 'left' || dock === 'right' ? dy : dx);
+    const zone = zoneAt(event.clientX, event.clientY);
+    if (outward > 45 && outward > sideways && (!zone || zone === dock)) return { hide: true };
+    return { zone: zone && zone !== dock ? zone : null };
+  }
+
+  function moveTo(dock) {
+    const before = pill.getBoundingClientRect();
+    wrap.dataset.dock = tab.dataset.dock = dock;
+    wrap.style.translate = wrap.style.scale = '';
+    const after = pill.getBoundingClientRect();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    pill.animate([
+      { translate: `${before.left + before.width / 2 - after.left - after.width / 2}px ${before.top + before.height / 2 - after.top - after.height / 2}px`, scale: 0.85, opacity: 0.6 },
+      { translate: '0 0', scale: 1, opacity: 1 },
+    ], { duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+  }
+
+  const follower = createFollower(wrap);
+  makeDraggable(pill, {
+    start: () => {
+      wrap.classList.add('is-dragging');
+      follower.start();
+    },
+    move: (dx, dy, event) => {
+      follower.to(dx, dy);
+      const { zone } = intent(dx, dy, event);
+      hint.hidden = !zone;
+      if (zone) hint.dataset.dock = zone;
+    },
+    drop: (dx, dy, event, elapsed, cancelled) => {
+      hint.hidden = true;
+      follower.stop();
+      for (const name of ['--rx', '--ry', '--press']) pill.style.removeProperty(name);
+      const { hide, zone } = cancelled ? {} : intent(dx, dy, event);
+      if (zone) {
+        moveTo(zone);
+        wrap.classList.remove('is-dragging');
+        wrap.style.rotate = wrap.style.scale = '';
+      } else setThrown(wrap, tab, Boolean(hide));
+    },
+  });
+  // Gizli oynatıcının sekmesi çekilince oynatıcı sekmenin içinden büyüyerek eski yerine gelir.
+  const pulled = (dx, dy) => Math.max(0, { left: dx, right: -dx, top: dy, bottom: -dy }[tab.dataset.dock]);
+  let from = { x: 0, y: 0 };
+  makeDraggable(tab, {
+    start: () => {
+      tab.classList.add('is-dragging');
+      wrap.classList.add('is-dragging');
+      wrap.classList.remove('is-thrown');
+      wrap.style.translate = wrap.style.scale = '';
+      from = tabVector(wrap, tab);
+      follower.start(from.x, from.y, TUCKED);
+    },
+    move: (dx, dy) => {
+      const progress = Math.min(1, pulled(dx, dy) / 160);
+      follower.to(from.x * (1 - progress), from.y * (1 - progress), 0, TUCKED + (1 - TUCKED) * progress);
+    },
+    drop: (dx, dy, event, elapsed, cancelled) => {
+      follower.stop();
+      tab.classList.remove('is-dragging');
+      setThrown(wrap, tab, cancelled || pulled(dx, dy) <= 50);
+    },
+  });
+  tab.addEventListener('click', (event) => { if (event.detail === 0) setThrown(wrap, tab, false); });
+}
+
 function updateMusicLabels() {
   const audio = document.getElementById('localMusic');
   const isTr = currentLang === 'tr';
   const isMuted = audio.muted || audio.volume === 0;
+  document.querySelector('#profileTab .dock-tab-text').textContent = isTr ? 'PROFİL' : 'PROFILE';
+  document.querySelector('#playerTab .dock-tab-text').textContent = isTr ? 'OYNATICI' : 'PLAYER';
   document.getElementById('musicPrev').setAttribute('aria-label', isTr ? 'Önceki parça' : 'Previous track');
   document.getElementById('musicNext').setAttribute('aria-label', isTr ? 'Sonraki parça' : 'Next track');
   document.getElementById('musicListBtn').setAttribute('aria-label', isTr ? 'Parça listesi' : 'Track list');
@@ -986,9 +1531,10 @@ function initMusicControls(audio) {
     seek.max = duration || 1;
     seek.value = elapsed;
     seek.style.setProperty('--music-fill', `${duration ? elapsed / duration * 100 : 0}%`);
-    const label = `${formatTime(elapsed)} / ${formatTime(duration)}`;
-    seek.setAttribute('aria-valuetext', label);
-    time.textContent = label;
+    seek.setAttribute('aria-valuetext', `${formatTime(elapsed)} / ${formatTime(duration)}`);
+    time.textContent = formatTime(elapsed);
+    player.style.setProperty('--progress', duration ? (elapsed / duration).toFixed(4) : '0');
+    document.getElementById('musicDuration').textContent = formatTime(duration);
   }
 
   function updatePlayback() {
@@ -1025,19 +1571,49 @@ function initMusicControls(audio) {
   updateVolume();
 }
 
-// Listedeki ilk parça her girişte çalar ve bitince başa döner.
+// Sıra her açılışta karışır; biten parçanın yerine sıradaki gelir.
 function initTrackList(audio, tracks) {
   const list = document.getElementById('musicList');
   const listButton = document.getElementById('musicListBtn');
-  let current = 0;
+  const info = document.getElementById('mpInfo');
+  let current = 0, pending = 0, tail = false, resume = false;
 
-  function load(index, autoplay) {
+  // Yumuşak geçiş: ses ayarına dokunmadan ayrı bir kazanç düğümü kısılıp açılır.
+  function fade(to, seconds) {
+    const gain = window._musicFade;
+    if (!gain) return;
+    const t = gain.context.currentTime;
+    gain.gain.cancelScheduledValues(t);
+    gain.gain.setValueAtTime(gain.gain.value, t);
+    gain.gain.linearRampToValueAtTime(to, t + seconds);
+  }
+
+  function load(index, autoplay, direction = 1) {
     current = (index + tracks.length) % tracks.length;
     document.getElementById('mpTrackName').textContent = tracks[current].title;
     document.querySelector('.mp-track-artist').textContent = tracks[current].artist || '';
-    audio.src = 'assets/audio/' + encodeURIComponent(tracks[current].file);
     [...list.children].forEach((item, i) => item.setAttribute('aria-current', String(i === current)));
-    if (autoplay) playLocalMusic();
+
+    // Yazı ve plak geçiş animasyonunu baştan başlat.
+    for (const element of [info, listButton]) {
+      element.classList.remove('is-changing');
+      element.style.setProperty('--dir', direction);
+      void element.offsetWidth;
+      element.classList.add('is-changing');
+    }
+
+    clearTimeout(pending);
+    resume = autoplay;
+    const start = () => {
+      pending = 0;
+      tail = false;
+      audio.src = 'assets/audio/' + encodeURIComponent(tracks[current].file);
+      if (resume) playLocalMusic();
+    };
+    if (autoplay && !audio.paused && window._musicFade) {
+      fade(0, 0.3);
+      pending = setTimeout(start, 300);
+    } else start();
   }
 
   function showList(open) {
@@ -1048,17 +1624,110 @@ function initTrackList(audio, tracks) {
   list.replaceChildren(...tracks.map((track, i) => {
     const item = document.createElement('button');
     item.type = 'button';
-    item.textContent = track.title;
-    item.addEventListener('click', () => { load(i, true); showList(false); });
+    item.style.setProperty('--i', i);
+    const title = document.createElement('span');
+    title.className = 'music-item-text';
+    title.textContent = track.title;
+    const artist = document.createElement('small');
+    artist.textContent = track.artist || '';
+    title.append(artist);
+    const bars = document.createElement('span');
+    bars.className = 'music-bars';
+    bars.setAttribute('aria-hidden', 'true');
+    bars.append(document.createElement('i'), document.createElement('i'), document.createElement('i'));
+    item.append(title, bars);
+    item.addEventListener('click', () => { load(i, true, i < current ? -1 : 1); showList(false); });
     return item;
   }));
   listButton.addEventListener('click', () => showList(list.hidden));
   document.getElementById('mpTrackName').addEventListener('click', () => showList(list.hidden));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') showList(false); });
-  document.getElementById('musicPrev').addEventListener('click', () => load(current - 1, true));
-  document.getElementById('musicNext').addEventListener('click', () => load(current + 1, true));
-  audio.addEventListener('ended', () => load(current === 0 ? 0 : current + 1, true));
+  document.getElementById('musicPrev').addEventListener('click', () => load(current - 1, true, -1));
+  document.getElementById('musicNext').addEventListener('click', () => load(current + 1, true, 1));
+  // Geçiş beklerken biten eski parça bir şarkı atlatmasın; duraklatılırsa yeni parça kendiliğinden başlamasın.
+  audio.addEventListener('ended', () => { if (!pending) load(current + 1, true); });
+  audio.addEventListener('pause', () => { if (pending && !audio.ended) resume = false; });
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#musicPlayerWrap')) showList(false); });
+  audio.addEventListener('playing', () => { tail = false; fade(1, 0.6); });
+  audio.addEventListener('timeupdate', () => {
+    const left = audio.duration - audio.currentTime;
+    if (!tail && !audio.paused && left < 1.5) { tail = true; fade(0, Math.max(0.1, left)); }
+    else if (tail && left >= 1.5) { tail = false; fade(1, 0.2); }
+  });
   load(current, false);
+}
+
+// Fare efektleri: eğilme, ışık takibi, tıklama dalgası, süre önizlemesi, tekerlekle ses.
+function initPlayerPointerEffects(audio) {
+  const pill = document.querySelector('.music-player-pill');
+  const seek = document.getElementById('musicSeek');
+  const tip = document.getElementById('musicSeekTip');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Ana kart gibi imlecin olduğu yöne eğilir; basılıyken o nokta içeri gömülür.
+  let pressed = false;
+  function follow(event) {
+    const rect = pill.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+    pill.style.setProperty('--mx', `${x * 100}%`);
+    pill.style.setProperty('--my', `${y * 100}%`);
+    if (still) return;
+    pill.style.setProperty('--rx', `${(0.5 - y) * (pressed ? 34 : 16)}deg`);
+    pill.style.setProperty('--ry', `${(x - 0.5) * (pressed ? 24 : 12)}deg`);
+    pill.style.setProperty('--press', pressed ? '0.97' : '1');
+  }
+  function flatten() {
+    for (const name of ['--rx', '--ry', '--press']) pill.style.removeProperty(name);
+  }
+  pill.addEventListener('pointermove', (event) => {
+    if (document.body.classList.contains('is-throwing')) flatten();
+    else if (event.pointerType === 'mouse' || pressed) follow(event);
+  }, { passive: true });
+  pill.addEventListener('pointerleave', flatten);
+  pill.addEventListener('pointerdown', (event) => {
+    // Sürgüler sürüklenirken oynatıcı yerinden oynamasın.
+    if (event.button !== 0 || event.target.closest('input')) return;
+    pressed = true;
+    follow(event);
+  });
+  for (const type of ['pointerup', 'pointercancel']) {
+    window.addEventListener(type, (event) => {
+      if (!pressed) return;
+      pressed = false;
+      if (event.pointerType === 'mouse' && pill.contains(event.target)) follow(event);
+      else flatten();
+    });
+  }
+
+  pill.addEventListener('pointerdown', (event) => {
+    const button = event.target.closest('.music-control');
+    if (!button || still) return;
+    const rect = button.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    ripple.className = 'music-ripple';
+    ripple.style.left = `${event.clientX - rect.left}px`;
+    ripple.style.top = `${event.clientY - rect.top}px`;
+    ripple.addEventListener('animationend', () => ripple.remove());
+    button.append(ripple);
+  });
+
+  seek.addEventListener('pointermove', (event) => {
+    if (seek.disabled) return;
+    const rect = seek.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    const seconds = Math.floor(ratio * (audio.duration || 0));
+    tip.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+    tip.style.left = `${seek.offsetLeft + ratio * seek.offsetWidth}px`;
+    tip.classList.add('is-visible');
+  });
+  seek.addEventListener('pointerleave', () => tip.classList.remove('is-visible'));
+
+  pill.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    audio.volume = Math.min(1, Math.max(0, audio.volume - Math.sign(event.deltaY) * 0.05));
+    audio.muted = false;
+  }, { passive: false });
 }
 
 async function initMusicSwitcher() {
@@ -1072,9 +1741,14 @@ async function initMusicSwitcher() {
       typeof track.file === 'string' && /^[^/\\?#]+\.(mp3|m4a|ogg|wav)$/i.test(track.file))
       .map((track) => [track.file, track])).values()];
     if (!tracks.length) return;
+    for (let i = tracks.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [tracks[i], tracks[j]] = [tracks[j], tracks[i]];
+    }
     audio.volume = 0.35;
     initMusicControls(audio);
     initTrackList(audio, tracks);
+    initPlayerPointerEffects(audio);
     document.getElementById('musicPlayerWrap').hidden = false;
     document.querySelector('[data-ctx="toggle-music"]').hidden = false;
     if (document.body.classList.contains('site-entered')) playLocalMusic();
@@ -1167,7 +1841,7 @@ function initCardGlare() {
   // --mx/--my (-0.5…0.5) kartın içindeki katmanları da oynatır.
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   window.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+    if (event.pointerType !== 'mouse' || reducedMotion.matches || document.body.classList.contains('is-throwing')) return;
     const x = event.clientX / window.innerWidth - 0.5;
     const y = event.clientY / window.innerHeight - 0.5;
     const over = card.contains(event.target);
@@ -1209,7 +1883,7 @@ function initCardBeat() {
   const card = document.getElementById('unifiedCard');
   const audio = document.getElementById('localMusic');
   if (!card || !audio || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let analyser = null, bins = null, average = 0, level = 0, frame = 0;
+  let analyser = null, bass = null, samples = null, average = 0, peak = 0, level = 0, frame = 0;
 
   async function connect() {
     if (analyser) return true;
@@ -1219,25 +1893,41 @@ function initCardBeat() {
     // Askıdaki bir bağlama yönlendirmek müziği susturur; yalnızca çalışırken bağlan.
     if (ctx.state !== 'running' || analyser) return Boolean(analyser);
     analyser = ctx.createAnalyser();
-    analyser.fftSize = 256;
-    analyser.smoothingTimeConstant = 0.6;
-    bins = new Uint8Array(analyser.frequencyBinCount);
-    ctx.createMediaElementSource(audio).connect(analyser);
+    analyser.fftSize = 2048;
+    analyser.smoothingTimeConstant = 0.5;
+    analyser.maxDecibels = -20;
+    const source = ctx.createMediaElementSource(audio);
+    source.connect(analyser);
     window._musicAnalyser = analyser;
-    analyser.connect(ctx.destination);
+    window._musicFade = ctx.createGain();
+    analyser.connect(window._musicFade).connect(ctx.destination);
+    // Bas ayrı ölçülür: 140 Hz altı süzülür, dalganın anlık gücüne bakılır (yalnızca ölçüm, sese karışmaz).
+    const lowpass = [ctx.createBiquadFilter(), ctx.createBiquadFilter()];
+    lowpass.forEach((filter) => { filter.type = 'lowpass'; filter.frequency.value = 140; });
+    bass = ctx.createAnalyser();
+    bass.fftSize = 1024;
+    samples = new Float32Array(bass.fftSize);
+    source.connect(lowpass[0]).connect(lowpass[1]).connect(bass);
     return true;
   }
 
   function draw() {
     let target = 0;
     if (!audio.paused) {
-      analyser.getByteFrequencyData(bins);
-      const bass = (bins[1] + bins[2] + bins[3] + bins[4]) / 1020;
-      average += (bass - average) * 0.04;
-      target = Math.min(1, Math.max(0, (bass - average) * 4 + bass * 0.25));
+      bass.getFloatTimeDomainData(samples);
+      const power = Math.sqrt(samples.reduce((sum, value) => sum + value * value, 0) / samples.length);
+      // Son tepeye göre ölçeklenir; böylece ses seviyesi ve parça farkı tepkiyi değiştirmez.
+      peak = Math.max(power, peak * 0.995, 0.01);
+      average += (power - average) * 0.05;
+      const punch = Math.max(0, power - average) / Math.max(peak - average, peak * 0.25);
+      target = Math.min(1, punch * 0.85 + (power / peak) ** 3 * 0.15);
     }
-    level += (target - level) * (target > level ? 0.5 : 0.12);
+    // Vuruşta anında yüksel, sonra hızlı sön.
+    level += (target - level) * (target > level ? 0.85 : 0.16);
+    window._beat = level;
+    window._bassLevel = level * 0.8;
     card.style.setProperty('--beat', level.toFixed(3));
+    document.getElementById('musicPlayerWrap').style.setProperty('--beat', level.toFixed(3));
     frame = !audio.paused || level > 0.005 ? requestAnimationFrame(draw) : 0;
   }
 
@@ -1641,11 +2331,14 @@ function cachedDiscordImage(imageName) {
     : '';
 }
 
-function renderDiscordBanner(bannerHash) {
+let liveBannerHash = '';
+
+function renderDiscordBanner(fallbackHash) {
+  const bannerHash = liveBannerHash || fallbackHash;
   const mainBanner = document.getElementById('pillBannerSlice');
   const cached = cachedDiscordImage(discordSnapshot?.bannerImage);
   const live = discordCdnImage('banners', bannerHash, 1024);
-  const bannerUrl = cached && (!live || bannerHash === discordSnapshot.user.banner)
+  const bannerUrl = cached && (!live || bannerHash === discordSnapshot?.user.banner)
     ? cached
     : live || mainBanner.dataset.banner;
   const image = bannerUrl ? `url("${bannerUrl}")` : '';
@@ -1705,7 +2398,7 @@ function applyDiscordIdentity(user) {
   const cached = cachedDiscordImage(discordSnapshot?.avatarImage);
   const avatar = cached && (!liveAvatar || user.avatar === snapshot.avatar) ? cached : liveAvatar;
   if (avatar) {
-    for (const id of ['discordAvatar', 'ucMiniAvatar', 'entryAvatar']) {
+    for (const id of ['discordAvatar', 'ucMiniAvatar', 'entryAvatar', 'profileTabAvatar']) {
       document.getElementById(id).src = avatar;
     }
   }
@@ -1790,7 +2483,31 @@ function initTabTitleTypewriter() {
 
 
 /* ── Custom Glassmorphic Right-Click Context Menu ─────────────── */
+const FX_STYLES = ['iskelet', 'yildiz', 'dalga', 'spektrum'];
+
+function setBackgroundFx(style) {
+  window._bgPreset = FX_STYLES.includes(style) ? style : FX_STYLES[0];
+  try { localStorage.setItem('0x10e_fx', window._bgPreset); } catch (_) { }
+  updateFxLabel();
+}
+
+function updateFxLabel() {
+  const names = currentLang === 'tr'
+    ? { iskelet: 'İskelet', yildiz: 'Yıldız', dalga: 'Dalga', spektrum: 'Spektrum' }
+    : { iskelet: 'Skeleton', yildiz: 'Star', dalga: 'Waves', spektrum: 'Spectrum' };
+  const background = document.getElementById('ctxBg');
+  if (background) background.textContent = currentLang === 'tr' ? 'Arka Planı Değiştir' : 'Change Background';
+  const label = document.getElementById('ctxFx');
+  if (label) label.textContent = `${currentLang === 'tr' ? 'Efekt' : 'Effect'}: ${names[window._bgPreset] || names.iskelet}`;
+}
+
 function initCustomContextMenu() {
+  // Efekt stili her açılışta rastgele gelir; bir öncekiyle aynısı seçilmez.
+  let last = null;
+  try { last = localStorage.getItem('0x10e_fx'); } catch (_) { }
+  const choices = FX_STYLES.filter((style) => style !== last);
+  setBackgroundFx(choices[Math.floor(Math.random() * choices.length)]);
+  document.addEventListener('contextmenu', updateFxLabel);
   const menu = document.getElementById('customCtxMenu');
   if (!menu) return;
 
@@ -1828,6 +2545,10 @@ function initCustomContextMenu() {
       copyDiscordHandle();
     } else if (action === 'toggle-music') {
       toggleBackgroundMusic();
+    } else if (action === 'next-bg') {
+      window.nextBackground();
+    } else if (action === 'next-fx') {
+      setBackgroundFx(FX_STYLES[(FX_STYLES.indexOf(window._bgPreset) + 1) % FX_STYLES.length]);
     } else if (action === 'toggle-terminal') {
       const termBtn = document.getElementById('terminalToggleBtn');
       if (termBtn) termBtn.click();

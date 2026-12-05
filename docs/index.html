@@ -31,6 +31,12 @@
 
 <body class="site-locked">
   <video id="siteBackground" class="site-background" data-src="assets/img/bg-3d.mp4" poster="assets/img/bg-3d.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video>
+  <svg id="anarkyBackground" class="site-background anarky-background" viewBox="-100 -100 200 200" aria-hidden="true" hidden>
+    <g fill="none" stroke="#fff" stroke-width="9">
+      <circle r="58"/>
+      <path class="anarky-letter" d="M0-58-31 49M0-58 31 49M-57 3H57"/>
+    </g>
+  </svg>
   <div class="entry-curtain" id="entryCurtain" role="button" tabindex="0">
     <div class="entry-minimal-wrap">
       <div class="entry-avatar-wrap">
@@ -48,12 +54,13 @@
   <div class="cursor-dot" id="cursorDot"></div>
   <div class="cursor-ring" id="cursorRing"></div>
   <div class="dynamic-ambient" id="dynamicAmbient"></div>
+
   <canvas id="dna-canvas"></canvas>
 
   <div class="background-backdrop">
     <div class="vignette"></div>
   </div>
-  <div class="bg-fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="bg-fx" aria-hidden="true"></div>
   <video class="spin-logo" src="assets/img/logo-3d.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
   <div class="bottom-dock">
     <div class="interactive-terminal hidden" id="terminalCard">
@@ -80,38 +87,55 @@
       <div class="music-list" id="musicList" hidden></div>
       <div class="music-player-pill">
         <button type="button" class="music-cover" id="musicListBtn" aria-label="Parça listesi" aria-expanded="false" aria-controls="musicList">
-          <img src="assets/img/nolyric.jpg" alt="">
+          <span class="vinyl"><img src="assets/img/nolyric.jpg" alt=""></span>
+          <span class="tonearm" aria-hidden="true"></span>
         </button>
-        <button type="button" class="music-control music-skip" id="musicPrev" aria-label="Önceki parça"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zm12 0v14L9 12z"/></svg></button>
-        <button type="button" class="music-control music-play" id="musicPlay" aria-label="Oynat">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <div class="mp-info-col" id="mpInfo">
+          <span class="mp-track-name" id="mpTrackName"></span>
+          <span class="mp-track-artist"></span>
+        </div>
+        <div class="music-buttons">
+          <button type="button" class="music-control music-skip" id="musicPrev" aria-label="Önceki parça"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zm12 0v14L9 12z"/></svg></button>
+          <button type="button" class="music-control music-play" id="musicPlay" aria-label="Oynat">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
             <path class="music-play-icon" d="M8 5.5v13L18.5 12z"/>
             <path class="music-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/>
           </svg>
-        </button>
-        <button type="button" class="music-control music-skip" id="musicNext" aria-label="Sonraki parça"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM6 5l9 7-9 7z"/></svg></button>
-        <div class="mp-info-col">
-          <span class="mp-track-name" id="mpTrackName"></span>
-          <div class="music-metadata">
-            <span class="mp-track-artist"></span>
-            <span class="music-time" id="musicTime" aria-hidden="true">0:00 / 0:00</span>
-          </div>
-          <input class="music-range" id="musicSeek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Parçada ilerle" disabled>
+          </button>
+          <button type="button" class="music-control music-skip" id="musicNext" aria-label="Sonraki parça"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM6 5l9 7-9 7z"/></svg></button>
         </div>
-        <div class="music-volume">
-          <button type="button" class="music-control" id="musicMute" aria-label="Sesi kapat">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="music-timeline">
+          <span class="music-time" id="musicTime" aria-hidden="true">0:00</span>
+          <input class="music-range" id="musicSeek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Parçada ilerle" disabled>
+          <span class="music-seek-tip" id="musicSeekTip" aria-hidden="true"></span>
+          <span class="music-time" id="musicDuration" aria-hidden="true">0:00</span>
+          <div class="music-volume">
+            <button type="button" class="music-control" id="musicMute" aria-label="Sesi kapat">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M11 5 6 9H3v6h3l5 4z"/>
               <path class="music-sound-icon" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
               <path class="music-muted-icon" d="m16 10 4 4m0-4-4 4"/>
             </svg>
-          </button>
-          <input class="music-range" id="musicVolume" type="range" min="0" max="100" step="1" value="35" aria-label="Ses seviyesi">
+            </button>
+            <input class="music-range" id="musicVolume" type="range" min="0" max="100" step="1" value="35" aria-label="Ses seviyesi">
+          </div>
         </div>
         <audio id="localMusic" preload="auto" hidden></audio>
       </div>
     </div>
   </div>
+
+  <button type="button" class="dock-tab" id="profileTab" hidden>
+    <img id="profileTabAvatar" src="assets/discord/profile-avatar-a_d3a6deb39fcaff69f1ee585699a4eb0f.gif" alt="">
+    <span class="dock-tab-text">PROFİL</span>
+  </button>
+  <button type="button" class="dock-tab" id="playerTab" hidden>
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="dock-tab-text">OYNATICI</span>
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </button>
+
+  <div class="dock-hint" id="dockHint" hidden aria-hidden="true"></div>
 
   <main class="scene-center">
     <section class="unified-card" id="unifiedCard" aria-label="0x10e Profil Kartı">
@@ -264,6 +288,18 @@
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
       </span>
       <span id="ctxToggleMusic">Müziği Durdur / Başlat</span>
+    </button>
+    <button class="ctx-item" data-ctx="next-bg" role="menuitem">
+      <span class="ctx-icon">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+      </span>
+      <span id="ctxBg">Arka Planı Değiştir</span>
+    </button>
+    <button class="ctx-item" data-ctx="next-fx" role="menuitem">
+      <span class="ctx-icon">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.8 6.4.7-4.8 4.3 1.3 6.2L12 16.8 6.5 20l1.3-6.2L3 9.5l6.4-.7z"/></svg>
+      </span>
+      <span id="ctxFx">Efekt: İskelet</span>
     </button>
     <div class="ctx-divider"></div>
     <button class="ctx-item" data-ctx="toggle-terminal" role="menuitem">
