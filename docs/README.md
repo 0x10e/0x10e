@@ -1,0 +1,9 @@
+# 0x10e kişisel sitesi
+
+[Canlı site](https://0x10e.github.io/0x10e/)
+
+Yerel müzik kullanmak için yayımlama izni olan ses dosyalarını `assets/audio/` klasörüne ekleyip `tracks.json` listesine `{"title":"Parça adı","file":"parca.mp3"}` biçiminde kaydet. Siteye girişte listeden rastgele bir parça seçilir. Boş listede oynatıcı gizlenir.
+
+GitHub Actions altı saatte bir Discord profil resmini ve herkese açık profil verisini indirir. Lanyard canlı durumu ve etkinliği sağlar. Discord bannerının da otomatik eşitlenebilmesi için isteğe bağlı olarak `DISCORD_BOT_TOKEN` adlı GitHub Actions sırrına bir Discord bot anahtarı eklenebilir. Lanyard banner bilgisi vermediğinde sağlanan görsel kullanılır.
+
+Özgün tasarım ve kaynak kod [Zodi4c (zodi4ctvn)](https://github.com/zodi4ctvn) tarafından oluşturuldu. Bu kişisel uyarlama [kaynak deponun koşulları](./LICENSE) kapsamında yayımlanır.

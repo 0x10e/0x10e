@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="46" viewBox="0 0 160 46" role="img" aria-label="guns.lol">
+  <defs>
+    <clipPath id="c"><rect width="160" height="46" rx="12"/></clipPath>
+    <linearGradient id="b"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <style>
+    text { font: 600 14px 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; fill: #f4f4f7; }
+    .s { animation: s 5s ease-in-out 0.70s infinite; transform: translateX(-80px); }
+    @keyframes s { 0% { transform: translateX(-80px); } 35%, 100% { transform: translateX(180px); } }
+    @media (prefers-reduced-motion: reduce) { .s { animation: none; } }
+  </style>
+  <g clip-path="url(#c)">
+    <rect width="160" height="46" fill="#000"/>
+    <rect class="s" width="60" height="46" fill="url(#b)"/>
+  </g>
+  <rect x=".5" y=".5" width="159" height="45" rx="12" fill="none" stroke="#fff" stroke-opacity=".22"/>
+  <text x="80" y="28" text-anchor="middle">guns.lol ↗</text>
+</svg>

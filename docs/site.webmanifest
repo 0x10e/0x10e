@@ -1,0 +1,11 @@
+{
+  "name": "0x10e",
+  "short_name": "0x10e",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#121318",
+  "theme_color": "#121318",
+  "icons": [
+    { "src": "assets/img/logo.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
