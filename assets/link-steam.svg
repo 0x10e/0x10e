@@ -1,18 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="46" viewBox="0 0 160 46" role="img" aria-label="Steam">
-  <defs>
-    <clipPath id="c"><rect width="160" height="46" rx="12"/></clipPath>
-    <linearGradient id="b"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="46" viewBox="0 0 168 46" role="img" aria-label="Steam">
   <style>
-    text { font: 600 14px 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; fill: #f4f4f7; }
-    .s { animation: s 5s ease-in-out 1.40s infinite; transform: translateX(-80px); }
-    @keyframes s { 0% { transform: translateX(-80px); } 35%, 100% { transform: translateX(180px); } }
-    @media (prefers-reduced-motion: reduce) { .s { animation: none; } }
+    text { font: 600 14px -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI', Helvetica, Arial, sans-serif; fill: #eef0f5; letter-spacing: .2px; }
+    .run { fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 46 388.5; stroke-dashoffset: 0; animation: run 4.5s linear 0s infinite; opacity: .85; }
+    @keyframes run { to { stroke-dashoffset: -434.5; } }
+    .dot { animation: pulse 2.4s ease-in-out 0s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .run, .dot { animation: none; } .run { display: none; } }
   </style>
-  <g clip-path="url(#c)">
-    <rect width="160" height="46" fill="#000"/>
-    <rect class="s" width="60" height="46" fill="url(#b)"/>
-  </g>
-  <rect x=".5" y=".5" width="159" height="45" rx="12" fill="none" stroke="#fff" stroke-opacity=".22"/>
-  <text x="80" y="28" text-anchor="middle">Steam ↗</text>
+  <rect x=".5" y=".5" width="167" height="45" rx="22.5" fill="#0b0d14" stroke="#fff" stroke-opacity=".14"/>
+  <rect class="run" x=".75" y=".75" width="166.5" height="44.5" rx="22.25"/>
+  <circle class="dot" cx="26" cy="23" r="3" fill="#eef0f5"/>
+  <text x="44" y="28">Steam</text>
+  <text x="142" y="28" text-anchor="end" style="fill:#7a8296">↗</text>
 </svg>

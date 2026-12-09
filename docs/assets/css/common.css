@@ -1,0 +1,300 @@
+/*
+ * Shared styles for both layouts (mode-page.css and mode-card.css).
+ * Loaded after style.css and wins over it.
+ * Applied with the unslop guidelines by Damir Sokolovsky (@heydamir), CC BY 4.0.
+ *
+ * Direction
+ *   Product    Personal page of 0x10e: live Discord status, links, music and a terminal.
+ *   Character  Precise, dry, nocturnal.
+ *   World      Terminals and hex dumps, at night.
+ *   Signature  The live status dot, the only place the accent shows.
+ * Glass is used for floating controls only (music player, language switch, menus).
+ */
+
+:root {
+  /* Ink ramp */
+  --c-deep: #07080d;
+  --c-page: #0b0d14;
+  --c-card: #11141c;
+  --c-raised: #1a1e28;
+  --c-line: rgb(238 240 245 / 0.08);
+  --c-text: #eef0f5;
+  --c-text-2: #a3a9b8;
+  --c-text-3: #7a8296;
+  --c-accent: #e5484d;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --glass-bg: rgb(255 255 255 / 0.06);
+  --glass-line: rgb(255 255 255 / 0.14);
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(255 255 255 / 0.05), 0 8px 24px rgb(0 0 0 / 0.4);
+  --font-display: 'Bricolage Grotesque', 'Geist', system-ui, sans-serif;
+}
+
+html { background: var(--c-page); }
+body { background: var(--c-page); color: var(--c-text); font-family: 'Geist', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+/* Layers that only decorate */
+.bg-fx, .dynamic-ambient, .background-backdrop,
+.bottom-visualizer-container, .uc-specular-glare, .uc-border-ring,
+.scene-center .unified-card::after, .unified-card > .card-wave, .cursor-dot, .cursor-ring,
+.ctx-item[data-ctx="next-bg"], .ctx-item[data-ctx="next-fx"] { display: none !important; }
+body, body * { cursor: auto; }
+a, button, [role="button"], input[type="range"], .music-cover, .uc-handle { cursor: pointer; }
+
+/* ── Top bar ── */
+.language-control { top: 24px; left: 24px; padding: 8px 12px; border-radius: 12px; color: var(--c-text-2); font: 500 12px/16px 'Geist Mono', monospace; letter-spacing: 0; }
+.language-control .active { color: var(--c-text); }
+.language-control:hover { background: rgb(255 255 255 / 0.1); }
+
+/* The A mark: flat 2D glyph; audio-react.js turns it and speeds it up with the bass */
+.spin-logo {
+  position: fixed; top: 20px; right: 24px; z-index: 55;
+  width: 40px; height: 40px; padding: 0;
+  color: var(--c-text);
+  mix-blend-mode: normal; -webkit-mask: none; mask: none;
+  background: none; border: 0; box-shadow: none; backdrop-filter: none;
+  opacity: 0.9;
+  transition: filter 80ms linear;
+  filter: drop-shadow(0 0 calc(var(--beat, 0) * 14px) rgb(255 255 255 / calc(var(--beat, 0) * 0.85)));
+}
+.spin-logo { overflow: visible; }
+body.site-locked .spin-logo { visibility: hidden; }
+
+/* ── Name, server tag ── */
+.uc-brand-title, .brand-title { font-family: var(--font-display) !important; font-weight: 700 !important; font-variation-settings: 'opsz' 96; text-shadow: none !important; color: var(--c-text) !important; text-align: left; }
+body.site-entered .scene-center .uc-brand-title { animation: none; }
+.uc-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.dc-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px 3px 6px; border-radius: 6px;
+  background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.12);
+  font: 600 12px/16px 'Geist', sans-serif; letter-spacing: 0.02em; color: var(--c-text);
+}
+.dc-tag[hidden], .dc-tag img[hidden] { display: none; }
+button.dc-tag { cursor: pointer; font-family: inherit; transition: background-color 160ms var(--ease), border-color 160ms var(--ease); }
+button.dc-tag:hover, button.dc-tag[aria-expanded="true"] { background: rgb(255 255 255 / 0.16); border-color: rgb(255 255 255 / 0.24); }
+.uc-title-row { position: relative; }
+.dc-tag-card {
+  position: absolute; left: 0; top: calc(100% + 8px); z-index: 20;
+  display: flex; align-items: center; gap: 12px; min-width: 240px; max-width: 300px; padding: 12px 14px;
+  border-radius: 14px; background: rgb(17 20 28 / 0.96); border: 1px solid var(--glass-line);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+  animation: tag-in 180ms var(--ease) both;
+}
+@keyframes tag-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.dc-tag-card img { width: 44px; height: 44px; border-radius: 10px; flex: none; object-fit: cover; }
+.dc-tag-card div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dc-tag-card strong { font: 700 16px/20px 'Geist', sans-serif; color: var(--c-text); letter-spacing: 0.02em; }
+.dc-tag-card span { font: 500 12px/16px 'Geist', sans-serif; color: var(--c-text-2); }
+.dc-tag-card small { font: 400 12px/16px 'Geist', sans-serif; color: var(--c-text-3); margin-top: 4px; }
+.dc-tag img { width: 14px; height: 14px; border-radius: 3px; object-fit: cover; }
+
+/* ── Entry ── */
+.entry-curtain {
+  background: radial-gradient(ellipse 80% 70% at 50% 46%, rgb(11 13 20 / 0.3), rgb(7 8 13 / 0.9));
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+}
+.entry-minimal-wrap { gap: 0; align-items: center; }
+.entry-minimal-wrap > * { animation: entry-in 640ms var(--ease) both; }
+.entry-minimal-wrap > :nth-child(2) { animation-delay: 80ms; }
+.entry-minimal-wrap > :nth-child(3) { animation-delay: 160ms; }
+.entry-minimal-wrap > :nth-child(4) { animation-delay: 260ms; }
+.entry-minimal-wrap > :nth-child(5) { animation-delay: 340ms; }
+@keyframes entry-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* The name and the avatar stay in the DOM (script.js writes to them) but are not shown here. */
+.entry-avatar-wrap, .entry-prompt, .entry-status { display: none; }
+.entry-welcome {
+  font: 700 clamp(56px, 11vw, 132px)/0.98 var(--font-display); font-variation-settings: 'opsz' 96;
+  letter-spacing: -0.04em; text-align: center; white-space: pre-line; color: rgb(var(--accent-rgb, 238, 240, 245));
+}
+.entry-count {
+  margin-top: 20px; min-height: 20px; font: 400 13px/20px 'Geist Mono', monospace; color: var(--c-text-2); letter-spacing: 0;
+  opacity: 0; transition: opacity 400ms var(--ease);
+}
+.entry-count.is-ready { opacity: 1; }
+/* Custom cursor while the entry screen is up */
+.entry-curtain.has-cursor, .entry-curtain.has-cursor * { cursor: none; }
+.entry-ring, .entry-dot { position: fixed; left: 0; top: 0; z-index: 10001; pointer-events: none; opacity: 0; transition: opacity 200ms var(--ease); }
+.entry-ring { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.55); mix-blend-mode: difference; transition: opacity 200ms var(--ease), background-color 200ms var(--ease); will-change: transform; }
+.entry-ring.over { background: rgb(255 255 255 / 0.9); border-color: transparent; }
+.entry-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; mix-blend-mode: difference; }
+.entry-ring.on, .entry-dot.on { opacity: 1; }
+.entry-hint {
+  margin-top: 28px; padding: 14px 28px; border-radius: 999px;
+  font: 500 15px/20px 'Geist', sans-serif; letter-spacing: 0; text-indent: 0; text-transform: none;
+  color: var(--c-page); background: rgb(var(--accent-rgb, 238, 240, 245));
+  transition: transform 160ms var(--ease), background-color 160ms var(--ease);
+}
+.entry-hint::after { content: '  →'; white-space: pre; }
+.entry-curtain:hover .entry-hint { transform: translateY(-1px); background: #fff; }
+.entry-curtain:active .entry-hint { transform: scale(0.98); }
+.entry-key { margin-top: 14px; font: 400 11px/16px 'Geist Mono', monospace; color: var(--c-text-3); }
+.entry-key kbd { padding: 2px 7px; border: 1px solid var(--c-line); border-radius: 4px; background: rgb(255 255 255 / 0.04); font: inherit; }
+.entry-key::before { content: 'ya da '; }
+.entry-curtain:focus-visible .entry-hint { outline: 2px solid var(--c-text); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .entry-minimal-wrap > * { animation: none; } }
+
+/* ── Bio line and meta ── */
+.uc-typewriter-bio { font: 400 14px/20px 'Geist Mono', monospace; color: var(--c-text-2); min-height: 20px; }
+.uc-typewriter-bio .tw-prefix { color: var(--c-text-3); }
+.uc-visitor-meta { font: 400 12px/16px 'Geist Mono', monospace; color: var(--c-text-3); letter-spacing: 0; text-transform: none; }
+.uc-visitor-meta .visitor-counter-num { font-variant-numeric: tabular-nums; }
+.uc-handle { font: 400 14px/20px 'Geist Mono', monospace; color: var(--c-text-2); transition: color 160ms var(--ease); }
+.uc-handle:hover { color: var(--c-text); }
+.pill-activity, #actState { font: 400 14px/20px 'Geist', sans-serif; color: var(--c-text-2); }
+.discord-activity-detail { font: 400 13px/20px 'Geist', sans-serif; color: var(--c-text-3); }
+#actState[data-status="dnd"] { --presence-color: var(--c-accent); }
+.user-status-dot { box-shadow: none; animation: none; }
+
+/* ── Liquid glass: floating controls only ── */
+.glass, .language-control, .dock-tab, .music-player-wrap .music-player-pill, .music-list {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(14px) saturate(1.5) brightness(1.05);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5) brightness(1.05);
+}
+@supports (backdrop-filter: url(#liquidGlass)) {
+  .music-player-wrap .music-player-pill, .language-control {
+    backdrop-filter: url(#liquidGlass) blur(8px) saturate(1.5) brightness(1.05);
+  }
+}
+.music-player-wrap .music-player-pill { transform: none !important; border-radius: 20px; background: rgb(17 20 28 / 0.55); }
+.music-player-pill::before, .music-player-pill::after { display: none; }
+.mp-track-name { font: 500 14px/20px 'Geist', sans-serif; letter-spacing: 0; color: var(--c-text); }
+.mp-track-artist, .music-time { font: 400 12px/16px 'Geist Mono', monospace; color: var(--c-text-2); letter-spacing: 0; }
+.music-play { background: var(--c-text); color: var(--c-page); box-shadow: none; }
+.music-list { border-radius: 16px; background: rgb(11 13 20 / 0.85); }
+.dock-tab { border-radius: 12px; color: var(--c-text); font: 500 12px/16px 'Geist Mono', monospace; letter-spacing: 0; text-transform: none; }
+.dock-tab .dock-tab-text { letter-spacing: 0; }
+.dock-tab:hover { background: rgb(255 255 255 / 0.1); }
+.uc-social-row .icon-nav-btn:focus-visible, .music-control:focus-visible, .dock-tab:focus-visible, .entry-curtain:focus-visible .entry-hint { outline: 2px solid var(--c-text); outline-offset: 2px; }
+
+/* ── Cursor halo ── */
+.cursor-halo { position: fixed; left: 0; top: 0; z-index: 3; width: 320px; height: 320px; border-radius: 50%; pointer-events: none; opacity: 0; mix-blend-mode: screen; background: radial-gradient(closest-side, rgb(255 255 255 / 0.07), transparent); transition: opacity 300ms var(--ease), width 200ms var(--ease), height 200ms var(--ease); will-change: transform; }
+.cursor-halo.on { opacity: 1; }
+.cursor-halo.tight { opacity: 0.6; }
+
+/* ── Menus, toast ── */
+.custom-ctx-menu, .confirm-modal-box { background: rgb(17 20 28 / 0.96); border: 1px solid var(--c-line); box-shadow: 0 8px 24px rgb(0 0 0 / 0.45); }
+
+/* ── Terminal ── */
+.interactive-terminal {
+  width: 100%; max-height: min(56vh, 420px); display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 20px; background: rgb(11 13 20 / 0.92); border: 1px solid var(--glass-line);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  font: 400 13px/20px 'Geist Mono', monospace; color: var(--c-text);
+}
+.interactive-terminal.hidden { display: none; }
+.terminal-header { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--c-line); background: rgb(255 255 255 / 0.03); }
+.terminal-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 12px/16px 'Geist Mono', monospace; color: var(--c-text-2); }
+.terminal-hint { font: 400 11px/16px 'Geist Mono', monospace; color: var(--c-text-3); white-space: nowrap; }
+.term-x { width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--c-text-3); font-size: 18px; line-height: 1; cursor: pointer; transition: color 160ms var(--ease), background-color 160ms var(--ease); }
+.term-x:hover { color: var(--c-text); background: rgb(255 255 255 / 0.1); }
+.terminal-body { flex: 1; min-height: 96px; overflow-y: auto; padding: 12px 16px; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.2) transparent; }
+.term-line { white-space: pre-wrap; word-break: break-word; color: var(--c-text-2); }
+.term-line.cmd { color: var(--c-text); margin-top: 6px; }
+.term-line.head { color: var(--c-text); font-weight: 500; margin-top: 4px; }
+.term-line.dim, .term-line .dim, .term-line.text-dim { color: var(--c-text-3); }
+.term-line.ok { color: #4cc38a; }
+.term-line.err, .term-line.error { color: var(--c-accent); }
+.term-line a { color: var(--c-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(255 255 255 / 0.3); }
+.term-line a:hover { text-decoration-color: var(--c-text); }
+.terminal-input-row { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--c-line); }
+.prompt-sign { color: var(--c-text-3); font-size: 12px; }
+.term-input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--c-text); font: 400 13px/20px 'Geist Mono', monospace; caret-color: var(--c-text); }
+.term-input::placeholder { color: var(--c-text-3); }
+.copy-toast { background: var(--c-raised); border: 1px solid var(--c-line); color: var(--c-text); font-family: 'Geist', sans-serif; }
+
+/* ── Music player: one slim bar. Cover, title, controls; the progress runs along the bottom edge. ──
+   The same layout is used on every dock, so there is nothing that can drift. */
+.bottom-dock { width: min(25rem, calc(100vw - 1.5rem)); }
+.music-player-wrap .music-player-pill {
+  position: relative; width: 100%; display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-areas: 'cover info buttons';
+  align-items: center; gap: 12px; padding: 10px 12px 18px 10px; border-radius: 18px; overflow: hidden;
+  background: rgb(17 20 28 / 0.78); border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.1), 0 0 calc(var(--beat, 0) * 24px) rgb(255 255 255 / calc(var(--beat, 0) * 0.16));
+  backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+.music-player-pill::before, .music-player-pill::after { display: none !important; }
+
+/* Cover: a plain square, no turntable */
+.music-player-wrap .music-cover { grid-area: cover; width: 44px; height: 44px; padding: 0; border-radius: 10px; overflow: hidden; background: #0b0d14; transform: scale(calc(1 + var(--beat, 0) * 0.07)); transition: transform 90ms linear; }
+.music-player-wrap .vinyl { position: absolute; inset: 0; left: 0; top: 0; width: 100%; height: 100%; border-radius: 0; background: none; box-shadow: none; animation: none; }
+.music-player-wrap .vinyl img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; object-fit: cover; }
+.music-player-wrap .music-cover::before, .music-player-wrap .music-cover::after, .music-player-wrap .tonearm { display: none; }
+
+/* Title */
+.music-player-wrap .mp-info-col { grid-area: info; gap: 1px; min-width: 0; }
+.music-player-wrap .mp-track-name { font: 600 14px/18px 'Geist', sans-serif; letter-spacing: -0.01em; color: var(--c-text); }
+.music-player-wrap .mp-info-col .mp-track-artist { font: 400 11px/14px 'Geist Mono', monospace; color: var(--c-text-3); }
+
+/* Controls */
+.music-player-wrap .music-buttons { grid-area: buttons; display: flex; align-items: center; gap: 2px; }
+.music-player-wrap .music-control { width: 30px; height: 30px; color: var(--c-text-2); transition: color 160ms var(--ease), background-color 160ms var(--ease), transform 160ms var(--ease); }
+.music-player-wrap .music-control:hover { color: var(--c-text); background: rgb(255 255 255 / 0.1); scale: 1; }
+.music-player-wrap .music-control:active { transform: scale(0.94); scale: 1; }
+.music-player-wrap .music-play { width: 38px; height: 38px; margin: 0 2px; color: var(--c-page); background: var(--c-text); animation: none !important; box-shadow: none; }
+.music-player-wrap .music-play:hover { background: #fff; color: var(--c-page); }
+
+/* Volume: the speaker button sits next to the controls, the slider opens on hover */
+.music-player-wrap .music-volume { position: absolute; right: 12px; top: 8px; display: none; }
+.music-player-wrap .music-buttons .music-volume { display: flex; position: static; }
+
+.music-player-wrap .music-volume .music-range { width: 0; opacity: 0; margin: 0; transition: width 200ms var(--ease), opacity 200ms var(--ease); }
+.music-player-wrap .music-volume:hover .music-range, .music-player-wrap .music-volume:focus-within .music-range { width: 52px; opacity: 1; }
+.music-player-wrap .music-volume .music-control { width: 28px; height: 28px; }
+
+/* Progress along the bottom edge; the times appear on hover */
+.music-player-wrap .music-timeline { position: absolute; left: 12px; right: 12px; bottom: 5px; height: 12px; display: flex; align-items: center; gap: 8px; padding: 0; }
+.music-player-wrap .music-time { min-width: 28px; font: 400 10px/12px 'Geist Mono', monospace; color: var(--c-text-3); text-align: center; opacity: 0; transition: opacity 160ms var(--ease); }
+.music-player-wrap .music-player-pill:hover .music-time { opacity: 1; }
+.music-player-wrap .music-range { flex: 1; min-width: 0; height: 12px; margin: 0; appearance: none; -webkit-appearance: none; background: none; }
+.music-player-wrap .music-range::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(to right, var(--c-text) var(--music-fill, 0%), rgb(255 255 255 / 0.16) var(--music-fill, 0%)); }
+.music-player-wrap .music-range::-moz-range-track { height: 3px; border-radius: 2px; background: rgb(255 255 255 / 0.16); }
+.music-player-wrap .music-range::-moz-range-progress { height: 3px; border-radius: 2px; background: var(--c-text); }
+.music-player-wrap .music-range::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; margin-top: -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgb(255 255 255 / 0.14); transform: scale(0); transition: transform 160ms var(--ease); }
+.music-player-wrap .music-range::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: 50%; background: #fff; }
+.music-player-wrap .music-range:hover::-webkit-slider-thumb, .music-player-wrap .music-range:focus-visible::-webkit-slider-thumb { transform: scale(1); scale: 1; }
+
+/* Themes (terminal: theme matrix | bloodmoon | synthwave | ocean | gold) colour the accents.
+   Without a theme everything stays neutral. */
+body { --accent-rgb: 238, 240, 245; }
+body[class*="theme-"] { --accent-rgb: var(--theme-rgb); }
+body .music-player-wrap .music-play { background: rgb(var(--accent-rgb)); color: var(--c-page); }
+body .music-player-wrap .music-player-pill { border-color: rgb(var(--accent-rgb) / 0.14); }
+body[class*="theme-"] .music-player-wrap .music-player-pill { border-color: rgba(var(--theme-rgb), 0.5); }
+body .music-player-wrap .music-range::-webkit-slider-runnable-track { background: linear-gradient(to right, rgb(var(--accent-rgb)) var(--music-fill, 0%), rgb(255 255 255 / 0.16) var(--music-fill, 0%)); }
+body .music-player-wrap .music-range::-moz-range-progress { background: rgb(var(--accent-rgb)); }
+body .spin-logo { color: rgb(var(--accent-rgb)); }
+body .uc-brand-title { color: rgb(var(--accent-rgb)) !important; }
+body[class*="theme-"] .uc-social-row .icon-nav-btn:hover { color: rgb(var(--theme-rgb)); }
+body[class*="theme-"] .nav-arrow { color: rgb(var(--theme-rgb)); }
+
+/* Queue */
+.music-list { padding: 8px; border-radius: 20px; background: rgb(11 13 20 / 0.88); }
+.music-list button { font: 500 13px/20px 'Geist', sans-serif; border-radius: 12px; }
+.music-list button[aria-current="true"] { background: rgb(255 255 255 / 0.1); color: #fff; }
+
+/* ── Fog: a light haze that drifts and swells with the bass ── */
+.fog { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.fog i {
+  position: absolute; width: 70vmax; height: 46vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(200 208 224 / 0.045), rgb(200 208 224 / 0.015) 60%, transparent 100%);
+  filter: blur(60px); will-change: transform, opacity;
+  opacity: calc(0.8 + var(--bass, 0) * 0.6);
+}
+.fog i:nth-child(1) { left: -18vmax; top: -8vmax; animation: fog-a 38s ease-in-out infinite alternate; }
+.fog i:nth-child(2) { right: -22vmax; top: 22vh; animation: fog-b 46s ease-in-out infinite alternate; }
+.fog i:nth-child(3) { left: 12vw; bottom: -20vmax; animation: fog-c 52s ease-in-out infinite alternate; }
+@keyframes fog-a { to { transform: translate(24vw, 10vh) scale(1.15); } }
+@keyframes fog-b { to { transform: translate(-26vw, -8vh) scale(1.1); } }
+@keyframes fog-c { to { transform: translate(18vw, -12vh) scale(0.9); } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .fog i { animation: none; }
+}

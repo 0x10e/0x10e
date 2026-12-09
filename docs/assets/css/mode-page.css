@@ -1,0 +1,85 @@
+/* Layout "page": one left column, hex glyph art on the right. */
+
+#dna-canvas, .anarky-background { display: none !important; }
+
+/* Background art (drawn by glyph-art.js) */
+.glyph-art {
+  position: fixed; top: 0; right: 0; z-index: 0;
+  width: min(68vw, 1100px); height: 100vh;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+}
+
+/* Page: left column */
+.scene-center {
+  display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important;
+  min-height: 100vh; box-sizing: border-box;
+  padding: 96px max(32px, 7vw) 144px;
+  position: relative; z-index: 2;
+}
+.scene-center .unified-card {
+  zoom: 1;
+  width: min(520px, 100%);
+  padding: 0; gap: 24px;
+  display: flex; flex-direction: column;
+  background: none; border: 0; border-radius: 0;
+  box-shadow: none !important;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  transform: none !important; overflow: visible;
+}
+body.site-entered .scene-center .unified-card { animation: rise 420ms var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Header */
+/* Banner: the profile banner as a rounded image, no card behind it */
+.unified-card > .uc-banner-glow {
+  position: relative; inset: auto; flex: 0 0 auto; width: 100%; height: 160px; margin: 0;
+  border-radius: 20px; border: 1px solid var(--c-line); overflow: hidden;
+  background-size: cover; background-position: center; opacity: 1; mask-image: none;
+}
+.unified-card > .uc-header { margin: -68px 0 0; padding: 0 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; position: relative; }
+.uc-header .uc-avatar-wrap { width: 96px; height: 96px; border: 5px solid var(--c-page); background: var(--c-card); box-shadow: none; translate: none !important; }
+.uc-header .uc-avatar-wrap::before { display: none; }
+.uc-header .uc-header-info { padding: 0; gap: 12px; align-items: flex-start; }
+.uc-brand-title { font-size: clamp(64px, 9vw, 104px) !important; line-height: 1 !important; letter-spacing: -0.04em !important; }
+.uc-title-row { align-items: flex-end; }
+.uc-title-row .dc-tag { margin-bottom: 14px; }
+
+/* Status: handle (click to copy) and live presence, as quiet lines */
+.uc-subcards { display: flex; flex-direction: column; gap: 8px; padding: 0 16px; translate: none !important; }
+.uc-subcard { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; min-width: 0; }
+.uc-mini-avatar-wrap, .pill-user-row { display: none; }
+.uc-subcard-text { display: block; }
+.uc-subcard-activity.discord-activity-pill {
+  width: auto !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  background: none !important; box-shadow: none !important; cursor: default;
+}
+.uc-subcard-activity.discord-activity-pill:hover { background: none !important; border: 0 !important; }
+.uc-subcard-discord, .uc-subcard-discord[class*="status-"] { background: none !important; border: 0 !important; }
+
+/* Links: a list of rows */
+.uc-social-row.horizontal-nav { display: flex; flex-direction: column; gap: 0 !important; align-items: stretch; width: 100%; translate: none !important; border-top: 1px solid var(--c-line); }
+.uc-social-row .icon-nav-btn {
+  display: grid !important; grid-template-columns: 20px 1fr auto 16px; align-items: center; justify-content: stretch !important; column-gap: 12px;
+  flex: 0 0 auto !important; width: 100% !important; height: 48px !important; padding: 0 4px; margin: 0;
+  background: none !important; border: 0 !important; border-bottom: 1px solid var(--c-line) !important; border-radius: 0 !important;
+  color: var(--c-text-2); box-shadow: none; text-align: left; text-decoration: none;
+  transform: none !important;
+  transition: color 160ms var(--ease), background-color 160ms var(--ease), padding 160ms var(--ease) !important;
+}
+.uc-social-row .icon-nav-btn .nav-svg { width: 18px; height: 18px; color: inherit; fill: currentColor; }
+.uc-social-row .icon-nav-btn .nav-svg[fill="none"] { fill: none; stroke: currentColor; }
+.nav-label { justify-self: start; font: 500 15px/20px 'Geist', sans-serif; color: var(--c-text); }
+.nav-meta { justify-self: end; font: 400 13px/16px 'Geist Mono', monospace; color: var(--c-text-3); }
+.nav-arrow { color: var(--c-text-3); transition: transform 160ms var(--ease), color 160ms var(--ease); }
+.nav-key { justify-self: end; padding: 2px 6px; border: 1px solid var(--c-line); border-radius: 4px; background: var(--c-card); color: var(--c-text-3); font: 400 11px/14px 'Geist Mono', monospace; }
+.uc-social-row .icon-nav-btn:hover, .uc-social-row .icon-nav-btn.is-hover { color: var(--c-text); background: radial-gradient(220px circle at var(--rx, 50%) 50%, rgb(255 255 255 / 0.07), transparent 70%) !important; box-shadow: none !important; padding-left: 12px; transform: none !important; }
+.uc-social-row .icon-nav-btn:hover .nav-arrow { color: var(--c-text); transform: translate(2px, -2px); }
+
+/* Small screens: art becomes a header band, one column */
+@media (max-width: 899px) {
+  .glyph-art { width: 100vw; height: 52vh; opacity: 0.55; -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 100%); mask-image: linear-gradient(to bottom, #000 30%, transparent 100%); }
+  .scene-center { align-items: flex-start !important; padding: 96px 20px 168px; }
+  .uc-brand-title { font-size: 72px !important; }
+}
