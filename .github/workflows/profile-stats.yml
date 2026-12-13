@@ -1,0 +1,43 @@
+name: Profil istatistiklerini güncelle
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '47 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: GitHub verilerinden kartı oluştur
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+          PROFILE_OWNER: ${{ github.repository_owner }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo '::error::Özel depoları okuyabilen PROFILE_STATS_TOKEN depo sırrını ekleyin. Kurulum: scripts/README.md'
+            exit 1
+          fi
+          node scripts/generate.mjs
+      - name: Güncel kartı kaydet
+        run: |
+          git config user.name "Efes"
+          git config user.email "202378287+0x10e@users.noreply.github.com"
+          git add assets/card-data.json assets/profile-card.svg assets/link-*.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "chore: update profile statistics"
+          git pull --rebase origin main
+          git push origin HEAD:main

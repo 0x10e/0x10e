@@ -20,13 +20,21 @@ function gql(query, vars = {}) {
 }
 
 // ---- veri ---------------------------------------------------------------
-const { viewer } = gql(`{ viewer {
-  repositories(first:100, ownerAffiliations:OWNER, isFork:false) { nodes {
-    name isPrivate owner { login }
-    languages(first:20, orderBy:{field:SIZE,direction:DESC}) { edges { size node { name } } }
-    defaultBranchRef { name } } } } }`);
-
-const repos = viewer.repositories.nodes;
+const owner = process.env.PROFILE_OWNER || "0x10e";
+const repos = [];
+let repoCursor = null;
+do {
+  const { user } = gql(`query($owner:String!,$cursor:String){ user(login:$owner) {
+    repositories(first:100, after:$cursor, ownerAffiliations:OWNER, isFork:false) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        name isPrivate owner { login }
+        languages(first:20, orderBy:{field:SIZE,direction:DESC}) { edges { size node { name } } }
+        defaultBranchRef { name } } } } }`, { owner, cursor: repoCursor });
+  if (!user) throw new Error(`GitHub kullanıcısı bulunamadı: ${owner}`);
+  repos.push(...user.repositories.nodes);
+  repoCursor = user.repositories.pageInfo.hasNextPage ? user.repositories.pageInfo.endCursor : null;
+} while (repoCursor);
 const langBytes = {};
 const commitDates = [];
 for (const r of repos) {
