@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
       - name: GitHub verilerinden kartı oluştur
         env:
           GH_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
@@ -29,6 +31,7 @@ jobs:
             echo '::error::Özel depoları okuyabilen PROFILE_STATS_TOKEN depo sırrını ekleyin. Kurulum: scripts/README.md'
             exit 1
           fi
+          git pull --ff-only origin main
           node scripts/generate.mjs
       - name: Güncel kartı kaydet
         run: |
@@ -39,5 +42,4 @@ jobs:
             exit 0
           fi
           git commit -m "chore: update profile statistics"
-          git pull --rebase origin main
           git push origin HEAD:main
