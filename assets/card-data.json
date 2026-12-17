@@ -1,6 +1,6 @@
 {
-  "commits": 508,
-  "recent": 215,
+  "commits": 509,
+  "recent": 210,
   "repos": 30,
   "privateRepos": 27,
   "languageCount": 14,
@@ -48,15 +48,15 @@
     2,
     3,
     0,
-    70,
-    93,
+    84,
+    79,
     26,
     9,
     62,
     9,
     20,
-    33,
-    124
+    46,
+    112
   ],
   "languages": [
     {
@@ -81,5 +81,5 @@
     }
   ],
   "updated": "17 Aralık 2026",
-  "updatedAt": "2026-12-17T06:42:05.384Z"
+  "updatedAt": "2026-12-17T13:50:33.867Z"
 }
