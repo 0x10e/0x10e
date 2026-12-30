@@ -53,10 +53,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-onyxdpi-dark.svg">
-  <img src="assets/stats-onyxdpi-light.svg" width="100%" alt="OnyxDPI v1.0.13: 31 downloads, 22 commits, last release 12 Dec">
+  <img src="assets/stats-onyxdpi-light.svg" width="100%" alt="OnyxDPI v1.0.14: 31 downloads, 22 commits, last release 30 Dec">
 </picture>
 
-<a href="https://github.com/0x10e/OnyxDPI/releases/latest"><img src="assets/button-onyxdpi.svg" height="44" align="middle" alt="Download v1.0.13"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/OnyxDPI)
+<a href="https://github.com/0x10e/OnyxDPI/releases/latest"><img src="assets/button-onyxdpi.svg" height="44" align="middle" alt="Download v1.0.14"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/OnyxDPI)
 
 <!-- /projeler -->
 
