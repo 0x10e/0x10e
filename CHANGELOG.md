@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- Removed the colour game and the name rings from the site.
 - Every section of the site opens with its own effect: hexagon with fisheye, filling plate, building blocks, colour bands, torn packets, blind, honeycomb, three lights, water ripple and a spinning triangle. An effect left in the middle finishes by itself (`docs/assets/js/effects.js`, `deck.js`).
 - The site plays by itself after 40 seconds without input, or with the button at the top; any input ends it. Music never starts by itself.
 - The colour game has ten rounds and a result. New sections: Rustproof's animated exercises, the latest releases with their notes, and a name turned into coloured rings that can be downloaded. Sections can be reached from the lines at the left edge and with the arrow keys.

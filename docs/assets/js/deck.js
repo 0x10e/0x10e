@@ -11,7 +11,7 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
   const deck = $('deck');
   const stage = $('stage');
   const hero = stage.querySelector('.hero');
-  const EFFECT = { rustproof: 'hexagon', moves: 'plate', 'android-lab': 'tiles', onyxcolor: 'bands', onyxdpi: 'packets', releases: 'slats', year: 'honeycomb', guess: 'lights', letters: 'ripple', contact: 'swirl' };
+  const EFFECT = { rustproof: 'hexagon', moves: 'plate', 'android-lab': 'tiles', onyxcolor: 'bands', onyxdpi: 'packets', releases: 'slats', year: 'honeycomb', contact: 'swirl' };
   const items = [...stage.querySelectorAll(':scope > .panel, :scope > .sheet:not([hidden])')].map((section, k) => {
     const id = section.dataset.project ?? section.id;
     return { id, section, layer: section.querySelector('.layer'), effect: EFFECT[id] ?? site.effects.names[k % site.effects.names.length] };
@@ -121,7 +121,7 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
   // ── the list of sections at the edge, and the keyboard ──
   const rail = $('rail');
   const nameOf = (item) => (item ? projects.find((p) => p.section === item.section)?.section.querySelector('h2').textContent ?? {
-    moves: site.t('Hareketler', 'Exercises'), releases: site.t('Son sürümler', 'Latest releases'), year: site.t('Commitler', 'Commits'), guess: site.t('Renk oyunu', 'Colour game'), letters: site.t('Adın', 'Your name'), contact: site.t('Bana ulaş', 'Find me'),
+    moves: site.t('Hareketler', 'Exercises'), releases: site.t('Son sürümler', 'Latest releases'), year: site.t('Commitler', 'Commits'), contact: site.t('Bana ulaş', 'Find me'),
   }[item.id] ?? item.id : site.t('Başlangıç', 'Start'));
   rail.append(...[null, ...items].map((item, i) => {
     const button = document.createElement('button');
