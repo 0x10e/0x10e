@@ -16,22 +16,22 @@
       "text": "#ffffff"
     },
     "icon": "rustproof.svg",
-    "version": "v1.4",
+    "version": "v1.5",
     "downloads": 21,
-    "commits": 11,
-    "released": "2026-12-30T06:51:28Z",
+    "commits": 14,
+    "released": "2026-12-30T07:13:55Z",
     "releases": [
+      {
+        "tag_name": "v1.5",
+        "published_at": "2026-12-30T07:13:55Z",
+        "html_url": "https://github.com/0x10e/Rustproof/releases/tag/v1.5",
+        "body": "- **Güç ve kas takibi geldi.** Gelişim'deki yeni sekme son hafta ya da ayda kaç kilo fark attığını gösterir.\n- **Hareket hareket ve kas kas.** Her hareketin eski ve yeni kilosu, her kasın güç farkı ve set sayısı.\n- **Eski antrenmanların da sayılır.** Son altı haftanın ya da ayın farkı yan yana durur.\n- Vücut kilon da hesaba katılır. Ay görünümünde kilon ile gücünün birlikte ne anlama gelebileceği yazar.\n- Küçük ekranda büyük yazı kullanınca sekme adları ortadan bölünmüyor.\n\nKas kütlesi antrenmandan ölçülemez. Kas yüzdeleri, o kası çalıştıran hareketlerdeki güç farkıdır.\n\n**Kurulum:** `Rustproof.apk` dosyasını indirip aç. Eski sürümün üstüne kurulur, kayıtların kalır.\n\n**English**\n\n- **Strength and muscle tracking.** A new Gains tab in Progress shows how many kilos you gained or lost in the last week or month.\n- **By exercise and by muscle.** The old and new weight for each exercise, and the strength change and sets for each muscle.\n- **Older workouts count too.** The last six weeks or months are shown side by side.\n- Body weight is included. The month view says what your weight and strength may mean together.\n- Tab names no longer break in the middle on small screens with large text.\n\nMuscle mass can't be measured from workouts. The muscle percentages are the strength change in the exercises for that muscle.\n"
+      },
       {
         "tag_name": "v1.4",
         "published_at": "2026-12-30T06:51:28Z",
         "html_url": "https://github.com/0x10e/Rustproof/releases/tag/v1.4",
         "body": "- **İngilizce geldi.** Ekranlar, bildirimler ve 679 hareketin anlatımı iki dilde. Ayarlardan seçebilirsin.\n- **Karakter yenilendi.** Bembeyaz ve saçsız. Eklemler bükülürken yamulmuyor, ağırlıklar bedenin içine girmiyor.\n- **Açılış plakaya iniyor.** Logo, Bugün ekranındaki set plakasına dönüşüp kayboluyor.\n- Hammer curl, dambıl skull crusher ve ağırlıklı şınav dahil 16 harekette yamuk duran dambıl ve plakalar düzeldi.\n- Hareket incelemede karakter dönerken büyüyüp küçülmüyor. 2B çizim modu kaldırıldı.\n\n**Kurulum:** `Rustproof.apk` dosyasını indirip aç. Eski sürümün üstüne kurulur, kayıtların kalır.\n\n**English**\n\n- **Now in English.** Screens, notifications and the steps for all 679 exercises, in two languages. Choose in the settings.\n- **New character.** Plain white and bald. Joints bend cleanly and weights stay out of the body.\n- **The opening lands on your plate.** The logo turns into the set plate on the Today screen and disappears.\n- Crooked dumbbells and plates fixed in 16 exercises, including hammer curls, dumbbell skull crushers and the weighted push-up.\n- The character keeps its size while you turn it. The 2D drawing mode is gone.\n"
-      },
-      {
-        "tag_name": "v1.3.2",
-        "published_at": "2026-12-30T04:55:59Z",
-        "html_url": "https://github.com/0x10e/Rustproof/releases/tag/v1.3.2",
-        "body": "- Karakterin saçı artık kıvırcık değil: kısa, düz ve yana taranmış\n- Listedeki bütün küçük resimler yeni saçla yeniden çizildi\n- Hareketler, kayıtların ve programların aynen kalır\n\n**Kurulum:** `Rustproof.apk` dosyasını telefona indirip dokun. Android 12 ve üstü, 64 bit ARM. Eski sürümün üstüne kurulur, kayıtların kalır.\n"
       }
     ]
   },
