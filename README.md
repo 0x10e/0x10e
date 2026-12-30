@@ -14,7 +14,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-rustproof-dark.svg">
-  <img src="assets/stats-rustproof-light.svg" width="100%" alt="Rustproof v1.4: 21 downloads, 10 commits, last release 30 Dec">
+  <img src="assets/stats-rustproof-light.svg" width="100%" alt="Rustproof v1.4: 21 downloads, 11 commits, last release 30 Dec">
 </picture>
 
 <a href="https://github.com/0x10e/Rustproof/releases/latest"><img src="assets/button-rustproof.svg" height="44" align="middle" alt="Download v1.4"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/Rustproof)
@@ -27,7 +27,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-android-lab-dark.svg">
-  <img src="assets/stats-android-lab-light.svg" width="100%" alt="android-lab v3.4.0: 5 downloads, 26 commits, last release 30 Dec">
+  <img src="assets/stats-android-lab-light.svg" width="100%" alt="android-lab v3.4.0: 5 downloads, 27 commits, last release 30 Dec">
 </picture>
 
 <a href="https://github.com/0x10e/android-lab/releases/latest"><img src="assets/button-android-lab.svg" height="44" align="middle" alt="Download v3.4.0"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/android-lab)
@@ -40,7 +40,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-onyxcolor-dark.svg">
-  <img src="assets/stats-onyxcolor-light.svg" width="100%" alt="OnyxColor v1.5.5: 27 downloads, 14 commits, last release 11 Dec">
+  <img src="assets/stats-onyxcolor-light.svg" width="100%" alt="OnyxColor v1.5.5: 27 downloads, 15 commits, last release 11 Dec">
 </picture>
 
 <a href="https://github.com/0x10e/OnyxColor/releases/latest"><img src="assets/button-onyxcolor.svg" height="44" align="middle" alt="Download v1.5.5"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/OnyxColor)
@@ -53,7 +53,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-onyxdpi-dark.svg">
-  <img src="assets/stats-onyxdpi-light.svg" width="100%" alt="OnyxDPI v1.0.13: 31 downloads, 18 commits, last release 12 Dec">
+  <img src="assets/stats-onyxdpi-light.svg" width="100%" alt="OnyxDPI v1.0.13: 31 downloads, 19 commits, last release 12 Dec">
 </picture>
 
 <a href="https://github.com/0x10e/OnyxDPI/releases/latest"><img src="assets/button-onyxdpi.svg" height="44" align="middle" alt="Download v1.0.13"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/OnyxDPI)
