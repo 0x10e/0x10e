@@ -3,6 +3,7 @@
  * through a fisheye lens that flattens as the hexagon fills the screen, while the section behind it
  * moves toward the viewer. With reduced motion, or on very low windows where a section would not fit,
  * they are ordinary sections below each other.
+ * Loads after projects.js and year.js, because it waits for their promises.
  */
 Promise.all([site.panels, site.year]).then(([projects]) => {
   document.documentElement.classList.add('is-ready');
