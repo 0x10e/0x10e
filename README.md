@@ -14,10 +14,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-rustproof-dark.svg">
-  <img src="assets/stats-rustproof-light.svg" width="100%" alt="Rustproof v1.3.1: 14 downloads, 6 commits, last release 30 Dec">
+  <img src="assets/stats-rustproof-light.svg" width="100%" alt="Rustproof v1.3.2: 14 downloads, 8 commits, last release 30 Dec">
 </picture>
 
-<a href="https://github.com/0x10e/Rustproof/releases/latest"><img src="assets/button-rustproof.svg" height="44" align="middle" alt="Download v1.3.1"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/Rustproof)
+<a href="https://github.com/0x10e/Rustproof/releases/latest"><img src="assets/button-rustproof.svg" height="44" align="middle" alt="Download v1.3.2"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/Rustproof)
 
 <br>
 
@@ -27,7 +27,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-android-lab-dark.svg">
-  <img src="assets/stats-android-lab-light.svg" width="100%" alt="android-lab v3.4.0: 2 downloads, 26 commits, last release 30 Dec">
+  <img src="assets/stats-android-lab-light.svg" width="100%" alt="android-lab v3.4.0: 4 downloads, 26 commits, last release 30 Dec">
 </picture>
 
 <a href="https://github.com/0x10e/android-lab/releases/latest"><img src="assets/button-android-lab.svg" height="44" align="middle" alt="Download v3.4.0"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/android-lab)

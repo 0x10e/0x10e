@@ -16,10 +16,10 @@
       "text": "#ffffff"
     },
     "icon": "rustproof.svg",
-    "version": "v1.3.1",
+    "version": "v1.3.2",
     "downloads": 14,
-    "commits": 6,
-    "released": "2026-12-30T02:12:08Z"
+    "commits": 8,
+    "released": "2026-12-30T04:55:59Z"
   },
   {
     "id": "android-lab",
@@ -39,7 +39,7 @@
     },
     "icon": "android-lab.webp",
     "version": "v3.4.0",
-    "downloads": 2,
+    "downloads": 4,
     "commits": 26,
     "released": "2026-12-30T04:44:34Z"
   },
