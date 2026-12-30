@@ -55,11 +55,11 @@
     "version": "v3.5.0",
     "downloads": 5,
     "commits": 34,
-    "released": "2026-12-30T10:53:44Z",
+    "released": "2026-12-30T10:54:19Z",
     "releases": [
       {
         "tag_name": "v3.5.0",
-        "published_at": "2026-12-30T10:53:44Z",
+        "published_at": "2026-12-30T10:54:19Z",
         "html_url": "https://github.com/0x10e/android-lab/releases/tag/v3.5.0",
         "body": "The virtual phone now runs the parts most lessons and real apps need, and it runs real Android libraries.\n\n**New on the virtual phone**\n\n- **Screens:** fragments, bottom navigation, tabs, side menu, ViewPager2.\n- **Drawing and motion:** your own views with `Canvas`, `Bitmap`, touch, and `ObjectAnimator` and the other animations.\n- **Background work:** notifications with buttons and replies, services, `BroadcastReceiver`, `AlarmManager`. *Send a system event* tries low battery, airplane mode and similar.\n- **Data:** JSON, Gson, Volley, Retrofit, `ViewModel`, `LiveData` and Room.\n- **Themes:** Material 3, MaterialComponents, AppCompat and your own styles look the way they do on a phone, also in dark mode.\n\n**Libraries window** (`Alt+Shift+L` in the browser, *Android Lab: Libraries* in VS Code)\n\n- Pick a common library from a list, search Google Maven and Maven Central, or paste an `implementation '…'` line. Change versions or remove libraries there. Gradle projects work too.\n- Gson, Volley, Retrofit, Room, Glide, Picasso, Lottie, MPAndroidChart and others run on the virtual phone and go into the APK.\n\n**Also new:** a Bottom Menu App template.\n\n**Install or update the VS Code extension**\n\n1. Download `android-lab.vsix` below.\n2. In VS Code open Extensions (`Ctrl+Shift+X`), click `…` and choose **Install from VSIX…**\n\nYou need JDK 17 or newer. Building APKs needs the Android SDK, and the internet the first time a library is used.\n\n**In the browser:** download the source code belo"
       },
