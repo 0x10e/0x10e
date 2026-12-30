@@ -5,6 +5,7 @@
 window.site = {
   reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
   lang: 'tr',
+  demos: {}, // what a section does by itself during autoplay, see autoplay.js
   t: (tr, en) => (site.lang === 'en' ? en : tr),
   number: (v) => Number(v).toLocaleString(site.lang === 'en' ? 'en-US' : 'tr-TR'),
   setLanguage(lang) {

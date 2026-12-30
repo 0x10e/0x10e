@@ -11,6 +11,7 @@
   --green: #0a6b4b;
   --font: 'Bricolage Grotesque', system-ui, sans-serif;
   --mono: 'Geist Mono', ui-monospace, Consolas, monospace;
+  --yellow: #f2b705;
   --hexagon: polygon(50% 0, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%);
   --out: cubic-bezier(.22, 1, .36, 1);
 }
@@ -39,6 +40,18 @@ svg { display: block; fill: currentColor; }
 .top { position: fixed; inset: 20px 20px auto; z-index: 20; display: flex; justify-content: space-between; pointer-events: none; }
 .top > * { pointer-events: auto; }
 .top .cut { font-size: 16px; padding-block: 10px; }
+.top-left { display: flex; gap: 2px; }
+#autoButton[aria-pressed=true] { background: var(--red); }
+.auto-note { position: fixed; left: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 20; padding: 8px 18px; background: var(--ink); color: var(--paper); font-size: 16px; }
+.spark { position: fixed; z-index: 30; pointer-events: none; }
+
+/* The sections as short lines at the left edge; difference keeps them visible on every colour */
+.rail { position: fixed; left: 0; top: 50%; translate: 0 -50%; z-index: 15; display: flex; flex-direction: column; mix-blend-mode: difference; color: #fff; }
+.rail button { position: relative; display: flex; align-items: center; width: 44px; height: 26px; }
+.rail button::before { content: ''; width: 14px; height: 3px; background: currentColor; transition: width .35s var(--out); }
+.rail button:hover::before { width: 26px; } .rail button[aria-current]::before { width: 38px; }
+.rail span { position: absolute; left: 48px; font-size: 16px; font-weight: 600; white-space: nowrap; opacity: 0; translate: -8px 0; transition: opacity .2s, translate .35s var(--out); pointer-events: none; }
+.rail button:hover span, .rail button:focus-visible span { opacity: 1; translate: 0 0; }
 
 /* ── First screen ── */
 /* Until deck.js knows every section there is only the first screen, so nothing jumps while loading. */
@@ -95,10 +108,10 @@ html:not(.is-ready) .stage > :not(.hero) { display: none; }
 
 /* Deck: the stage stays, the sections open on top of each other */
 .sheet { position: relative; z-index: 2; }
-.is-deck .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
-.is-deck .hero, .is-deck .panel, .is-deck .sheet { position: absolute; inset: 0; min-height: 0; height: auto; will-change: clip-path; }
+.is-deck .stage { isolation: isolate; position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.is-deck .hero, .is-deck .panel, .is-deck .sheet { z-index: auto; position: absolute; inset: 0; min-height: 0; height: auto; will-change: clip-path; }
 .is-deck .layer { height: 100%; will-change: transform, filter; }
-.is-deck .sheet .layer { height: 100vh; height: 100svh; min-height: 0; overflow: hidden auto; scrollbar-width: none; }
+.is-deck .sheet .layer { position: relative; height: 100vh; height: 100svh; min-height: 0; overflow: hidden auto; scrollbar-width: none; }
 /* Closed panels stay reachable with the Tab key; deck.js opens the one that gets the focus. */
 .is-deck [data-off] { opacity: 0; pointer-events: none; }
 
@@ -159,6 +172,40 @@ footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 40px; fon
 .queue button:hover { background: #dfe3ea; } .queue button[aria-current=true] { background: var(--ink); color: var(--paper); } .queue button[aria-current=true] span { color: #c3c8d1; }
 .queue button:focus-visible { outline-offset: -3px; }
 
+/* ── Rustproof's exercises ── */
+.moves { overflow: hidden; background: var(--ink); }
+.moves .layer { display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; min-height: 100svh; padding: clamp(84px, 13vh, 150px) 0 clamp(20px, 6vh, 80px); }
+.moves h2, .moves p { padding-inline: clamp(24px, 6vw, 112px); }
+.moves h2 { font-size: clamp(48px, 9.4vw, 176px); line-height: .88; font-weight: 800; letter-spacing: -.055em; font-variation-settings: 'opsz' 96; text-wrap: balance; }
+.moves p { margin-top: 20px; font-size: clamp(18px, 1.5vw, 24px); }
+.stripe { margin-top: auto; } .stripe img { display: block; width: 100%; height: auto; }
+
+/* ── Latest releases ── */
+.releases { background: var(--yellow); color: var(--ink); }
+.releases .layer { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding-top: clamp(76px, 11vh, 120px); }
+.releases h2 { padding: 0 clamp(24px, 6vw, 112px) clamp(16px, 3vh, 32px); font-size: clamp(44px, 6.6vw, 116px); line-height: .92; font-weight: 800; letter-spacing: -.05em; font-variation-settings: 'opsz' 96; }
+.release-list { flex: 1; display: flex; flex-direction: column; }
+.release { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; background: var(--bg); color: var(--fg); transition: flex-grow .5s var(--out); }
+.release.is-open { flex-grow: 3; }
+.release button { display: grid; grid-template-columns: 2fr 1fr 1fr; align-items: baseline; gap: 16px; width: 100%; padding: 8px clamp(24px, 6vw, 112px); text-align: left; font-size: clamp(17px, 1.4vw, 22px); }
+.release button span:first-child { font-size: clamp(24px, 2.7vw, 44px); line-height: 1.1; font-weight: 800; letter-spacing: -.035em; } .release button span:last-child { text-align: right; }
+.release button:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
+.notes { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .5s var(--out), visibility .5s; } .is-open .notes { grid-template-rows: 1fr; visibility: visible; }
+.notes > div { overflow: hidden; padding: 0 clamp(24px, 6vw, 112px); }
+.notes ul { margin: 0 0 8px; padding-left: 1.1em; max-width: 62em; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.4; }
+.notes a { display: inline-block; margin-bottom: 12px; font-weight: 600; text-underline-offset: 4px; }
+
+/* ── A name as rings ── */
+.letters { overflow: hidden; background: var(--bg, #14243a); transition: background-color .6s; }
+#rings { position: absolute; inset: 0; width: 100%; height: 100%; }
+.letters .layer { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 100vh; min-height: 100svh; padding: 88px clamp(24px, 6vw, 112px) 48px; pointer-events: none; }
+.letters .layer > * { pointer-events: auto; max-width: min(100%, 42vw); }
+.letters h2 { font-size: clamp(42px, 5.4vw, 96px); line-height: .92; font-weight: 800; letter-spacing: -.05em; font-variation-settings: 'opsz' 96; text-wrap: balance; }
+.letters p { margin-top: 18px; font-size: clamp(17px, 1.3vw, 21px); }
+.letters input { width: 100%; margin-top: 28px; padding: 4px 0; border: 0; border-bottom: 4px solid currentColor; border-radius: 0; background: none; font-size: clamp(36px, 4.4vw, 76px); line-height: 1.1; font-weight: 700; letter-spacing: -.03em; outline-offset: 8px; }
+.codes { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; min-height: 58px; margin: 16px 0 24px; padding: 0; font-size: 15px; }
+.codes li { display: flex; flex-direction: column; border-top: 6px solid var(--c); } .codes b { font-size: 20px; line-height: 1.3; }
+
 /* ── A year of commits ── */
 .year { background: var(--paper); color: var(--ink); }
 .year .layer { display: grid; grid-template: auto minmax(160px, 1fr) auto auto / 1fr auto; align-items: end; gap: 20px 48px; padding: clamp(76px, 11vh, 130px) clamp(24px, 6vw, 112px) clamp(28px, 5vh, 64px); }
@@ -178,12 +225,16 @@ footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 40px; fon
 .guess .layer { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; min-height: 100svh; padding: 88px 24px 48px; text-align: center; }
 .guess h2 b { font-weight: inherit; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .guess p { margin-top: 16px; max-width: 36em; text-wrap: balance; }
-.flood { position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: 260vmax; height: 260vmax; translate: -50% -50%; clip-path: var(--hexagon); scale: 0; }
+.flood { position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: 260vmax; height: 260vmax; translate: -50% -50%; border-radius: 50%; scale: 0; }
 .flood.is-on { scale: 1; transition: scale .7s cubic-bezier(.5, 0, .3, 1); }
-.choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: clamp(24px, 5vh, 56px) 0 clamp(8px, 2vh, 24px); }
-.choices button { display: grid; place-items: center; width: clamp(104px, 15vw, 230px); aspect-ratio: .9; clip-path: var(--hexagon); background: var(--c); color: var(--t); font-weight: 700; font-size: clamp(16px, 1.5vw, 22px); transition: scale .35s var(--out); }
-.choices button:hover { scale: 1.07; } .choices button:disabled { scale: .72; cursor: default; }
-.choices button:focus-visible { outline: none; scale: 1.12; box-shadow: inset 0 0 0 10px var(--t); }
+.choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: clamp(24px, 5vh, 56px) 0 clamp(8px, 2vh, 24px); }
+.choices button:not(.cut) { display: grid; place-items: center; width: clamp(96px, 13vw, 200px); aspect-ratio: 1; border-radius: 50%; background: var(--c); color: var(--t); font-weight: 700; font-size: clamp(16px, 1.5vw, 22px); transition: scale .35s var(--out); }
+.choices button:not(.cut):hover { scale: 1.07; } .choices button:disabled { scale: .72; cursor: default; }
+.choices button:not(.cut):focus-visible { outline: 5px solid currentColor; outline-offset: 4px; outline-color: var(--on, #fff); }
+.choices ul { list-style: none; display: grid; grid-template-columns: repeat(10, 1fr); width: 100%; margin-bottom: 28px; }
+.is-over .choices { width: min(1100px, 100%); }
+.choices li { display: flex; align-items: flex-end; justify-content: center; height: clamp(110px, 24vh, 240px); padding-bottom: 12px; background: var(--c); color: var(--t); font-size: 15px; font-weight: 600; }
+.choices li:not(.is-right) { height: clamp(60px, 12vh, 120px); align-self: end; }
 .guess .score { font-size: 20px; font-weight: 600; min-height: 1.5em; }
 
 /* ── Terminal ── */
@@ -215,6 +266,11 @@ footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 40px; fon
   .links span { display: none; } .links { align-self: start; } .links a { padding-block: 4px 8px; } .links b { font-size: min(16vw, 8.6svh); }
   .player { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); } .hexbutton { width: 60px; height: 67px; } .cover { height: 190px; }
   .year .layer { grid-template: auto auto minmax(150px, 1fr) auto auto / 1fr; padding-top: 80px; gap: 12px; } .languages li { padding: 6px 20px; font-size: 14px; } .legend { display: flex; flex-wrap: wrap; gap: 0 18px; } 
-  .choices button { width: 27vw; }
+  .choices button:not(.cut) { width: 26vw; } .choices ul { grid-template-columns: repeat(5, 1fr); gap: 6px 0; } .choices li { height: 92px; font-size: 13px; } .choices li:not(.is-right) { height: 50px; }
+  .top .cut { padding-inline: 20px; font-size: 15px; } .top .cut:hover { padding-inline: 20px; } .top { inset-inline: 12px; } .rail { display: none; } .auto-note { left: 12px; right: 84px; font-size: 14px; }
+  .stripe img { width: 250%; max-width: none; animation: pan 16s ease-in-out infinite alternate; }
+  .release button { grid-template-columns: 1fr auto; gap: 4px 12px; padding-block: 6px; font-size: 15px; } .release button span:last-child { display: none; } .notes ul { font-size: 14px; line-height: 1.35; }
+  .letters .layer { justify-content: flex-start; padding-top: 80px; } .letters .layer > * { max-width: 100%; } .letters input { margin-top: 14px; } .codes { margin: 10px 0 12px; gap: 4px 10px; font-size: 13px; } .codes b { font-size: 16px; }
 }
+@keyframes pan { to { transform: translateX(-60%); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

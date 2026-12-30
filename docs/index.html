@@ -19,13 +19,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/site.css?v=3">
+  <link rel="stylesheet" href="assets/css/site.css?v=4">
 </head>
 <body>
   <header class="top">
-    <button class="cut" id="terminalButton" type="button">Terminal</button>
+    <div class="top-left">
+      <button class="cut" id="terminalButton" type="button">Terminal</button>
+      <button class="cut" id="autoButton" type="button" aria-pressed="false" data-tr="Oynat" data-en="Autoplay">Oynat</button>
+    </div>
     <button class="cut" id="languageButton" type="button" lang="en" aria-label="Switch to English">English</button>
   </header>
+
+  <nav class="rail" id="rail"></nav>
 
   <main>
     <!-- Scrolling opens every section out of a hexagon, through a fisheye lens (deck.js). -->
@@ -41,6 +46,21 @@
         </section>
         <!-- projects.js adds the project panels here -->
 
+        <section class="sheet moves" id="moves" aria-labelledby="movesTitle" hidden>
+          <div class="layer">
+            <h2 id="movesTitle" data-tr="679 hareket. Hepsi canlı." data-en="679 exercises. All moving.">679 hareket. Hepsi canlı.</h2>
+            <p data-tr="Rustproof’un karakteri. Kırmızı yerler o anda çalışan kaslar." data-en="The Rustproof character. The red parts are the muscles at work.">Rustproof’un karakteri. Kırmızı yerler o anda çalışan kaslar.</p>
+            <div class="stripe"><img id="movesImage" alt="" width="1300" height="360"></div>
+          </div>
+        </section>
+
+        <section class="sheet releases" id="releases" aria-labelledby="releasesTitle">
+          <div class="layer">
+            <h2 id="releasesTitle" data-tr="Son sürümler" data-en="Latest releases">Son sürümler</h2>
+            <div class="release-list" id="releaseList"></div>
+          </div>
+        </section>
+
         <section class="sheet year" id="year" aria-labelledby="yearTitle" hidden>
           <div class="layer">
             <h2 id="yearTitle"></h2>
@@ -54,10 +74,21 @@
         <section class="sheet guess" id="guess" aria-labelledby="guessTitle">
           <div class="flood" id="flood" aria-hidden="true"></div>
           <div class="layer">
-            <h2 id="guessTitle"><span data-tr="Hangisi" data-en="Which one is">Hangisi</span> <b id="guessCode"></b></h2>
-            <p data-tr="İlk iki hane kırmızı, sonraki ikisi yeşil, son ikisi mavi. 00 hiç yok, FF tamamı demek." data-en="The first two digits are red, the next two green, the last two blue. 00 means none, FF means full.">İlk iki hane kırmızı, sonraki ikisi yeşil, son ikisi mavi. 00 hiç yok, FF tamamı demek.</p>
+            <h2 id="guessTitle"></h2>
+            <p id="guessText"></p>
             <div class="choices" id="choices"></div>
             <p class="score" id="score" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="sheet letters" id="letters" aria-labelledby="lettersTitle">
+          <canvas id="rings" aria-hidden="true"></canvas>
+          <div class="layer">
+            <h2 id="lettersTitle" data-tr="Adın nasıl görünüyor?" data-en="What does your name look like?">Adın nasıl görünüyor?</h2>
+            <p data-tr="Bilgisayarda her harf bir sayıdır. Burada her sayı bir halka ve bir renk." data-en="To a computer every letter is a number. Here every number is a ring and a colour.">Bilgisayarda her harf bir sayıdır. Burada her sayı bir halka ve bir renk.</p>
+            <input id="lettersInput" type="text" maxlength="14" value="0x10e" autocomplete="off" spellcheck="false">
+            <ol class="codes" id="codes"></ol>
+            <button class="cut solid" id="lettersSave" type="button" data-tr="Resmi indir" data-en="Download the picture">Resmi indir</button>
           </div>
         </section>
 
@@ -83,6 +114,8 @@
     </div>
 
   </main>
+
+  <p class="auto-note" id="autoNote" role="status" hidden></p>
 
   <aside class="player" id="player" hidden>
     <div class="player-panel" id="playerPanel" hidden>
@@ -114,15 +147,19 @@
     <label class="terminal-in"><span aria-hidden="true">$</span><input id="terminalInput" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Komut"></label>
   </dialog>
 
-  <script src="assets/js/language.js?v=1" defer></script>
+  <script src="assets/js/language.js?v=2" defer></script>
   <script src="assets/js/music.js?v=3" defer></script>
   <script src="assets/js/tunnel.js?v=1" defer></script>
-  <script src="assets/js/projects.js?v=4" defer></script>
-  <script src="assets/js/year.js?v=1" defer></script>
-  <script src="assets/js/deck.js?v=3" defer></script>
-  <script src="assets/js/guess.js?v=1" defer></script>
+  <script src="assets/js/projects.js?v=5" defer></script>
+  <script src="assets/js/year.js?v=2" defer></script>
+  <script src="assets/js/releases.js?v=1" defer></script>
+  <script src="assets/js/guess.js?v=2" defer></script>
+  <script src="assets/js/letters.js?v=1" defer></script>
+  <script src="assets/js/effects.js?v=1" defer></script>
+  <script src="assets/js/deck.js?v=4" defer></script>
+  <script src="assets/js/autoplay.js?v=1" defer></script>
   <script src="assets/js/discord.js?v=2" defer></script>
   <script src="assets/js/visitors.js?v=2" defer></script>
-  <script src="assets/js/terminal.js?v=3" defer></script>
+  <script src="assets/js/terminal.js?v=4" defer></script>
 </body>
 </html>

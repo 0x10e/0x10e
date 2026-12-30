@@ -14,18 +14,22 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
     return node;
   };
   // Animated images load only when their panel is close, and stay still with reduced motion.
-  const image = (className, file, still, w, h) => {
+  // A recording that also lives in the repository of its app comes from there, so it is always the newest;
+  // the copy next to this page is the fallback.
+  const image = (className, file, still, w, h, live) => {
     const img = el('img', className);
     img.alt = '';
     img.width = w;
     img.height = h;
-    img.dataset.src = `assets/scenes/${site.reduced && still ? still : file}`;
+    const local = `assets/scenes/${site.reduced && still ? still : file}`;
+    img.dataset.src = live && !site.reduced ? `https://raw.githubusercontent.com/0x10e/${live}` : local;
+    if (live) img.addEventListener('error', () => { img.src = local; }, { once: true });
     return img;
   };
 
   const SCENES = {
     rustproof(scene) {
-      for (const i of [1, 2, 3]) scene.append(image('phone', `rustproof-${i}.webp`, `rustproof-${i}-still.webp`, 440, 903));
+      ['antrenman', 'hareket', 'kutuphane'].forEach((name, i) => scene.append(image('phone', `rustproof-${i + 1}.webp`, `rustproof-${i + 1}-still.webp`, 440, 903, `Rustproof/HEAD/docs/${name}.webp`)));
     },
 
     'android-lab'(scene) {
@@ -109,6 +113,20 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
     },
   };
 
+  // GitHub answers 60 questions per hour and address, so an answer is kept for ten minutes.
+  async function releasesOf(project) {
+    const key = `0x10e_releases_${project.id}`;
+    try {
+      const kept = JSON.parse(sessionStorage.getItem(key));
+      if (kept && Date.now() - kept.at < 6e5) return kept.all;
+    } catch { /* storage can be blocked */ }
+    const response = await fetch(project.url.replace('https://github.com/', 'https://api.github.com/repos/') + '/releases?per_page=100');
+    if (!response.ok) throw new Error(String(response.status));
+    const all = (await response.json()).map(({ tag_name, published_at, html_url, body, draft, prerelease, assets }) => ({ tag_name, published_at, html_url, body, draft, prerelease, assets: assets.map(({ download_count }) => ({ download_count })) }));
+    try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), all })); } catch { /* storage can be full */ }
+    return all;
+  }
+
   function panel(project, index) {
     const section = el('section', 'panel');
     if (!index) section.id = 'projects';
@@ -150,16 +168,17 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
     };
     document.addEventListener('language', translate);
     translate();
-    fetch(project.url.replace('https://github.com/', 'https://api.github.com/repos/') + '/releases?per_page=100')
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    releasesOf(project)
       .then((all) => {
         const releases = all.filter((r) => !r.draft);
         const latest = releases.find((r) => !r.prerelease);
         if (!latest) return;
+        project.releases = releases;
         project.version = latest.tag_name;
         project.released = latest.published_at;
         project.downloads = Math.max(project.downloads, releases.flatMap((r) => r.assets).reduce((sum, a) => sum + a.download_count, 0));
         translate();
+        document.dispatchEvent(new Event('releases'));
       }).catch(() => { });
     layer.append(scene, copy);
     section.append(layer);
@@ -169,6 +188,12 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
   site.panels = site.projects.then((list) => {
     const panels = list.map(panel);
     document.querySelector('.hero').after(...panels.map((p) => p.section));
+    // The exercise strip follows its app.
+    const rustproof = panels.find((p) => p.section.dataset.project === 'rustproof');
+    const moves = document.getElementById('moves');
+    moves.hidden = !rustproof;
+    rustproof?.section.after(moves);
+    document.getElementById('movesImage').dataset.src = `assets/scenes/moves${site.reduced ? '-still' : ''}.webp`;
     if (!panels.length) document.getElementById('toProjects').hidden = true;
 
     addEventListener('pointermove', (e) => {
@@ -181,7 +206,7 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
     }, { passive: true });
     return panels;
   });
-  site.loadScene = (panelItem) => {
-    for (const img of panelItem.scene.querySelectorAll('img[data-src]')) { img.src = img.dataset.src; delete img.dataset.src; }
+  site.loadScene = (section) => {
+    for (const img of section.querySelectorAll('img[data-src]')) { img.src = img.dataset.src; delete img.dataset.src; }
   };
 })();

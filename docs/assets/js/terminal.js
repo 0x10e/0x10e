@@ -52,6 +52,7 @@
       else return print(t(`1 ile ${m.tracks.length} arası bir numara yaz.`, `Type a number from 1 to ${m.tracks.length}.`), 'err');
       print(`${m.tracks[m.current].title}, ${m.tracks[m.current].artist}`);
     }],
+    auto: [['siteyi kendi kendine oynatır', 'lets the site play by itself'], () => { dialog.close(); site.autoplay?.(true); }],
     lang: [['lang tr ya da lang en', 'lang tr or lang en'], ([code]) => {
       if (code !== 'tr' && code !== 'en') return print(t('lang tr ya da lang en yaz.', 'Type lang tr or lang en.'), 'err');
       site.setLanguage(code);

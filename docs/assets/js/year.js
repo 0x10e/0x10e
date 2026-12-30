@@ -151,6 +151,9 @@ site.year = (async () => {
     describe();
     draw(performance.now());
   }
+  // Autoplay shows the projects one after the other.
+  site.demos.year = (step) => { $('legend').querySelectorAll('button')[step % series.length].click(); };
+  site.demos.year.stop = () => { if (picked !== null) $('legend').querySelectorAll('button')[picked].click(); };
   document.addEventListener('language', translate);
   new ResizeObserver(layout).observe(canvas);
   translate();

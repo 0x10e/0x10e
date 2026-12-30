@@ -2,6 +2,10 @@
 
 ## 2026-12-30
 
+- Every section of the site opens with its own effect: hexagon with fisheye, filling plate, building blocks, colour bands, torn packets, blind, honeycomb, three lights, water ripple and a spinning triangle. An effect left in the middle finishes by itself (`docs/assets/js/effects.js`, `deck.js`).
+- The site plays by itself after 40 seconds without input, or with the button at the top; any input ends it. Music never starts by itself.
+- The colour game has ten rounds and a result. New sections: Rustproof's animated exercises, the latest releases with their notes, and a name turned into coloured rings that can be downloaded. Sections can be reached from the lines at the left edge and with the arrow keys.
+- New Rustproof recordings (1.3.2) in the README cover and on the site; the site now loads them from the Rustproof repository, so they stay current.
 - New app versions show up faster: the README refresh runs every 15 minutes instead of every hour, and the site reads version, downloads and release date live from GitHub.
 - Every section of the site now comes out of a hexagon through a fisheye lens that flattens as it opens (not in Safari, which only gets the hexagon). The scrollbar is hidden.
 - New sections: a year of commits as a honeycomb with one hexagon per commit (`docs/assets/activity.json`, written by the hourly refresh), and a game about guessing hex colours.

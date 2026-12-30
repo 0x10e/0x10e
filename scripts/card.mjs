@@ -293,6 +293,7 @@ export function writeAll(data) {
     downloads: p.downloads,
     commits: p.commits,
     released: p.released,
+    releases: p.releases, // named like in GitHub's REST API, which the site asks for newer ones
   })), null, 2) + "\n");
 
   // Private repositories only appear as the difference between all commits and those of the projects.

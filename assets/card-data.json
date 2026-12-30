@@ -61,23 +61,23 @@
   "languages": [
     {
       "name": "JavaScript",
-      "share": 0.389232040118887
+      "share": 0.39407628112457777
     },
     {
       "name": "C#",
-      "share": 0.2196072207033851
+      "share": 0.2178654294282105
     },
     {
       "name": "Python",
-      "share": 0.1124271801229355
+      "share": 0.11153547592120933
     },
     {
       "name": "Java",
-      "share": 0.07231774523859147
+      "share": 0.07174416474659566
     },
     {
       "name": "Other",
-      "share": 0.2064158138162009
+      "share": 0.20477864877940688
     }
   ],
   "projects": [
@@ -86,7 +86,21 @@
       "description": "Yaptığın her set plakanı doldurur, kaçırdığın gün paslanır. Android için açık kaynak antrenman takibi. 644 canlandırmalı hareket.",
       "version": "v1.3.2",
       "released": "2026-12-30T04:55:59Z",
-      "downloads": 15,
+      "releases": [
+        {
+          "tag_name": "v1.3.2",
+          "published_at": "2026-12-30T04:55:59Z",
+          "html_url": "https://github.com/0x10e/Rustproof/releases/tag/v1.3.2",
+          "body": "- Karakterin saçı artık kıvırcık değil: kısa, düz ve yana taranmış\n- Listedeki bütün küçük resimler yeni saçla yeniden çizildi\n- Hareketler, kayıtların ve programların aynen kalır\n\n**Kurulum:** `Rustproof.apk` dosyasını telefona indirip dokun. Android 12 ve üstü, 64 bit ARM. Eski sürümün üstüne kurulur, kayıtların kalır.\n"
+        },
+        {
+          "tag_name": "v1.3.1",
+          "published_at": "2026-12-30T02:12:08Z",
+          "html_url": "https://github.com/0x10e/Rustproof/releases/tag/v1.3.1",
+          "body": "- Tek taraflı hareketlerde artık yalnızca çalışan taraf kırmızı: iten kol, basan bacak, yana eğilmede karşı yan karın\n- Yaklaşık 90 hareket, çalışan kasın göründüğü açıdan açılıyor; eğimli preslerde göğsün tamamı boyanıyor\n- Uygulamayı açtıktan sonra ilk harekette kısa süre görünen boş ekran düzeltildi\n\nBu değişiklikler hem 3B karakterde hem 2B çizimde geçerli. Kayıtların ve programların aynen kalır.\n\n**Kurulum:** `Rustproof.apk` dosyasını telefona indirip dokun. Android 12 ve üstü, 64 bit ARM. Eski sürümün üstüne kurulur, kayıtların kalır.\n"
+        }
+      ],
+      "downloads": 18,
       "commits": 8,
       "weeks": [
         0,
@@ -180,7 +194,21 @@
       "description": "Build Android apps in Java without Android Studio: layout designer, virtual phone, debugger, SQLite viewer and signed APKs, in your browser or VS Code.",
       "version": "v3.4.0",
       "released": "2026-12-30T04:44:34Z",
-      "downloads": 4,
+      "releases": [
+        {
+          "tag_name": "v3.4.0",
+          "published_at": "2026-12-30T04:44:34Z",
+          "html_url": "https://github.com/0x10e/android-lab/releases/tag/v3.4.0",
+          "body": "Apps built with **Android Lab** now install and run like normal Android apps on current Android versions.\n\n**New**\n\n- **Real libraries without Gradle:** AppCompat, Material 3, ConstraintLayout, RecyclerView, Room, Gson, Glide, Retrofit and more are found from your code, downloaded once and added to the APK. Others go into `\"dependencies\"` in `android-project.json`, or as `.jar` / `.aar` files into `libs/`.\n- **Material Activity template:** Material 3 with dark mode, a list, and notes that survive turning the phone.\n- The virtual phone says when an app needs a real device and offers to build the APK.\n- Clear reasons when a phone refuses an installation.\n\n**Fixed**\n\n- On Android 15 and later the title bar covered the first rows of the screen and the gesture bar the last ones.\n- An `AppCompatActivity` or Material view with a plain Android theme stopped the app at the start.\n\n**Install or update the VS Code extension**\n\n1. Download `android-lab.vsix` below.\n2. In VS Code open Extensions (`Ctrl+Shift+X`), click `…` and choose **Install from VSIX…**\n\nYou need JDK 17 or newer. Building APKs needs the Android SDK, and the internet the first time a library is used.\n\n**In the browser:** download the source code below, run `START.bat` (or `node server.js`) and open http://localhost:3456.\n\n**Good to know:** APKs were tested on an Android 17 emulator, not on a physical phone or older versions. They are signed with a debug key, which Google Play does not accept. Kotlin and Compose are not "
+        },
+        {
+          "tag_name": "v3.3.0",
+          "published_at": "2026-12-30T02:58:02Z",
+          "html_url": "https://github.com/0x10e/android-lab/releases/tag/v3.3.0",
+          "body": "The first public release of **Android Lab**: build Android apps in Java without Android Studio, in your browser or in VS Code.\n\n**Install the VS Code extension**\n\n1. Download `android-lab.vsix` below.\n2. In VS Code open Extensions (`Ctrl+Shift+X`), click `…` and choose **Install from VSIX…**\n3. Click the Android Lab icon on the left and create a project.\n\nYou need JDK 17 or newer. The Android SDK is only needed to build APKs.\n\n**In the extension**\n\n- Layout designer, virtual phone, breakpoint debugger, SQLite window and code help from the real `android.jar`\n- Signed APKs without Gradle\n- English and Turkish, following the language of VS Code\n\n**In the browser:** download the source code below, run `START.bat` (or `node server.js`) and open http://localhost:3456.\n\nIf you had the older \"Mobil Uygulamalar Lab\" extension, uninstall it first. The new one has a different id.\n"
+        }
+      ],
+      "downloads": 5,
       "commits": 26,
       "weeks": [
         0,
@@ -274,6 +302,20 @@
       "description": "Android için minimalist saf siyah OLED, sunucusuz yerel DPI aşım uygulaması",
       "version": "v1.0.13",
       "released": "2026-12-12T06:56:24Z",
+      "releases": [
+        {
+          "tag_name": "v1.0.13",
+          "published_at": "2026-12-12T06:56:24Z",
+          "html_url": "https://github.com/0x10e/OnyxDPI/releases/tag/v1.0.13",
+          "body": "Android Özel DNS bağlantıları artık tünele girdiklerinde paket işleme profili uygulanmadan seçilen sunucuya iletiliyor.\r\n\r\nİmzalı APK önceki sürümle aynı sertifikayı kullanıyor. Birim testleri ve sürüm derlemesi başarılı. Gerçek mobil veri hattında cihaz testi henüz yapılmadı.\r\n"
+        },
+        {
+          "tag_name": "v1.0.12",
+          "published_at": "2026-12-11T09:56:46Z",
+          "html_url": "https://github.com/0x10e/OnyxDPI/releases/tag/v1.0.12",
+          "body": "## OnyxDPI v1.0.12\r\n\r\n### Ultra Pil Koruması & Akıllı Güncelleme Kontrolü\r\n- **Sıfır Arka Plan Güncelleme Kontrolü**: Uygulama kapalıyken veya ekran kilitliyken kesinlikle güncelleme kontrolü yapmaz (`WorkManager` / `AlarmManager` / `WakeLock` yoktur). Yalnızca uygulamayı açtığında, günlük **12:00** penceresi başına en fazla **1 kez** kontrol eder. Ayarlar'dan tamamen kapatılıp yalnızca manuel kontrole alınabilir.\r\n- **Ekran Kapalıyken 0 CPU Uyanması**:\r\n  - `OnyxTunnelService` istatistik döngüsündeki 15 saniyelik arka plan uyanması tamamen kaldırıldı; arayüz kapalıyken `uiVisibleFlow` üzerinde **0 uyanmayla** uyur.\r\n  - `MainScreen` içindeki 1 saniyelik süre sayacı uygulama arka plana alındığında tamamen durur.\r\n  - Yerel C motorları (`ByeDPI` `epoll_wait(-1)`, `hev-socks5-tunnel`, `LocalDohProxy`) paket gelmediğinde çekirdek düzeyinde `%0` CPU ile uyur.\r\n\r\n### Kurulum ve Doğrulama\r\n- **Android Desteği**: Android 8.0 / 9.0+ (API 26–37), `arm64-v8a`, `armeabi-v7a`, `x86_64` (Universal APK)\r\n- **SHA-256**: `f4824961fd94a4017456aaff32f6f9df8929173fd873e3ce959387ea2f9db3c3`\r\n"
+        }
+      ],
       "downloads": 31,
       "commits": 18,
       "weeks": [
@@ -368,6 +410,20 @@
       "description": "Universal Digital Vibrance (0-300%) setter & display color calibration engine for Windows — VibranceGUI alternative for NVIDIA, AMD & Intel with per-monitor/game-window isolation, 16-bit LUT & DDC/CI.",
       "version": "v1.5.5",
       "released": "2026-12-11T03:35:13Z",
+      "releases": [
+        {
+          "tag_name": "v1.5.5",
+          "published_at": "2026-12-11T03:35:13Z",
+          "html_url": "https://github.com/0x10e/OnyxColor/releases/tag/v1.5.5",
+          "body": "﻿## OnyxColor v1.5.5 — Zero-FPS-Loss Hardware Per-Monitor Color Engine (Critical Performance Fix)\n\n### Critical Fix\n- **Fixed 15–25 FPS Desktop & Game Lag on Multi-Monitor Setups**: Removed the `WC_MAGNIFIER` (`WindowMagnifierOverlay`) layered overlay window that polled `MagSetWindowSource` on a 33ms timer over the primary monitor or game window — eliminating high-refresh-rate throttling (144Hz/180Hz/240Hz/360Hz), DWM VRAM bloat, and input latency completely.\n- **Zero-Overhead Neutral Profiles**: When no color matrix adjustment is needed (neutral/default profile or fully hardware-handled profile), DWM color effects are left completely untouched instead of activating an overlay or redundant compositor pass.\n\n### New Zero-FPS-Loss Hardware Engine\n- **Per-Monitor GPU Hardware Display Color (`AMD ADL` & `NVIDIA NVAPI`)**:\n  - **AMD Radeon (`atiadlxx.dll`)**: Native per-monitor hardware Saturation (0–200%), Contrast (0–200%), Brightness, and Hue (-30° to +30°) directly in the GPU display controller with **0% GPU/CPU usage**, **0 FPS drop**, and **Exclusive Fullscreen game support**.\n  - **NVIDIA GeForce (`nvapi64.dll`)**: Native per-monitor hardware Digital Vibrance (DVC) directly in the GPU display engine with **0 FPS drop** and **Exclusive Fullscreen support**.\n  - **Exact Pre-Launch Restoration**: Captures each monitor's pre-launch GPU driver settings (e.g., custom AMD Adrenalin saturation/contrast or NVIDIA DVC) and faithfully restores them on neutral profile, bypass, or exit."
+        },
+        {
+          "tag_name": "v1.5.4",
+          "published_at": "2026-12-10T13:26:19Z",
+          "html_url": "https://github.com/0x10e/OnyxColor/releases/tag/v1.5.4",
+          "body": "## OnyxColor v1.5.4 — Stability & Hardening Release\n\n- **Unified Engine State Sync**: All profile edits, game-profile editing, vibrance hotkeys, and resets route cleanly through ApplyEngineState() + SyncAdaptiveDarkEngine(), preserving window-only game scoping and desktop color filters consistently.\n- **Safe Exit While In-Game**: Exiting OnyxColor while a game profile is active now restores your saved desktop profile before saving settings so desktop defaults are never overwritten.\n- **UI-Thread Marshaling for Per-Monitor / Per-Window Overlay**: WindowMagnifierOverlay safely marshals Win32 window calls onto the WPF UI thread.\n- **Instant Hotkey Activation**: Binding a hotkey in the Hotkeys tab automatically enables global hotkeys so newly bound shortcuts work immediately.\n- **Header Drag Safety, Startup Guard & Updater Reliability**: Guarded DragMove() near the header monitor picker, prevented registering dotnet.exe in Windows Startup, switched single-instance mutex to per-user Local\\ with auto-update restart retry, and increased binary download timeout to 90s."
+        }
+      ],
       "downloads": 27,
       "commits": 14,
       "weeks": [

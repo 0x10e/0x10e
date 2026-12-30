@@ -47,6 +47,7 @@ do {
       nodes {
         name description isPrivate owner { login }
         releases(first:100, orderBy:{field:CREATED_AT,direction:DESC}) { nodes { isDraft isPrerelease tagName publishedAt releaseAssets(first:20) { nodes { downloadCount } } } }
+        newest: releases(first:4, orderBy:{field:CREATED_AT,direction:DESC}) { nodes { isDraft tagName publishedAt url description } }
         languages(first:20, orderBy:{field:SIZE,direction:DESC}) { edges { size node { name } } }
         defaultBranchRef { name } } } } }`, { owner, cursor: repoCursor });
   if (!user) throw new Error(`GitHub kullanıcısı bulunamadı: ${owner}`);
@@ -79,6 +80,7 @@ async function readRepo(r) {
     description: r.description || "",
     version: latest.tagName,
     released: latest.publishedAt,
+    releases: r.newest.nodes.filter((x) => !x.isDraft).slice(0, 2).map((x) => ({ tag_name: x.tagName, published_at: x.publishedAt, html_url: x.url, body: x.description?.slice(0, 1500) ?? "" })),
     downloads: r.releases.nodes.flatMap((x) => x.releaseAssets.nodes).reduce((sum, a) => sum + a.downloadCount, 0),
     commits: dates.length,
     weeks: perWeek(dates),
