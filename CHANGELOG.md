@@ -4,6 +4,7 @@
 
 - Rebuilt the profile README: a transparent header, a cover with real screenshots and a download link for Rustproof, OnyxColor and OnyxDPI, and a compact activity chart. Header and chart follow GitHub's light and dark themes.
 - The statistics scripts and workflow now produce `header-*.svg` and `activity-*.svg` instead of the single profile card and link buttons.
+- Removed the images the README no longer uses: the old profile card, link buttons, `bento-*`, `hero-*` and `background.webp`.
 
 ## 2026-12-13
 
