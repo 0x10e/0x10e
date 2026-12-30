@@ -1,5 +1,5 @@
 // Draws the README images as SVG and writes the project
-// list into README.md and docs/assets/projects.json.
+// list into README.md and docs/assets/projects.json and the year of commits into docs/assets/activity.json.
 //
 //   header.svg  the first screen of the site: a hexagon tunnel (0x = hex) that keeps coming closer,
 //               with the name decoding from random hex digits in the middle
@@ -294,4 +294,12 @@ export function writeAll(data) {
     commits: p.commits,
     released: p.released,
   })), null, 2) + "\n");
+
+  // Private repositories only appear as the difference between all commits and those of the projects.
+  writeFileSync(join(root, "docs/assets/activity.json"), JSON.stringify({
+    until: data.updatedAt,
+    weeks: data.weeks,
+    projects: projects.map((p) => ({ name: config[p.name]?.name ?? p.name, color: config[p.name]?.button ?? config[p.name]?.panel?.background ?? null, weeks: p.weeks })),
+    languages: data.languages,
+  }) + "\n");
 }

@@ -1,5 +1,5 @@
 /*
- * Discord name, picture and live status. The picture comes from assets/discord/profile.json, which
+ * Discord name, picture and live status: the status text if one is set, then the music or game. The picture comes from assets/discord/profile.json, which
  * the publishing workflow refreshes; the live status comes from Lanyard (api.lanyard.rest).
  */
 (() => {
@@ -17,10 +17,30 @@
     const names = { online: ['Çevrimiçi', 'Online'], idle: ['Boşta', 'Idle'], dnd: ['Rahatsız etmeyin', 'Do not disturb'], offline: ['Çevrimdışı', 'Offline'] };
     const game = live?.activities?.find((a) => a.type === 0);
     presence.dataset.status = status;
-    presence.textContent = live?.listening_to_spotify && live.spotify
+    const own = live?.activities?.find((a) => a.type === 4);
+    const now = live?.listening_to_spotify && live.spotify
       ? site.t(`${live.spotify.artist}, ${live.spotify.song} dinliyor`, `Listening to ${live.spotify.song} by ${live.spotify.artist}`)
       : game ? site.t(`${game.name} oynuyor`, `Playing ${game.name}`)
-        : `${site.t('Discord’da', 'On Discord:')} ${site.t(...(names[status] ?? names.offline)).toLocaleLowerCase(site.lang)}`;
+        : '';
+    const lines = [];
+    if (own?.state || own?.emoji) {
+      const line = document.createElement('b');
+      if (own.emoji?.id) {
+        const img = document.createElement('img');
+        img.src = `https://cdn.discordapp.com/emojis/${own.emoji.id}.webp?size=48${own.emoji.animated ? '&animated=true' : ''}`;
+        img.alt = own.emoji.name;
+        line.append(img, ' ');
+      } else if (own.emoji) line.append(`${own.emoji.name} `);
+      line.append(own.state ?? '');
+      lines.push(line);
+    }
+    if (now) lines.push(now);
+    lines.push(site.t(...(names[status] ?? names.offline)));
+    presence.replaceChildren(...lines.map((text) => {
+      const line = document.createElement('span');
+      line.append(text);
+      return line;
+    }));
   }
 
   let retry = 2000;

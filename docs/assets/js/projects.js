@@ -1,6 +1,7 @@
 /*
  * One full-screen panel per project, from assets/projects.json. That file is written by
- * scripts/card.mjs, so versions and downloads follow the releases on GitHub.
+ * scripts/card.mjs. Version, downloads and date are then read live from GitHub's public API, so a new
+ * release shows at once; if that fails the numbers from the file stay.
  * SCENES holds the moving part of each project; a project without one gets turning hexagons.
  */
 site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
@@ -149,6 +150,17 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
     };
     document.addEventListener('language', translate);
     translate();
+    fetch(project.url.replace('https://github.com/', 'https://api.github.com/repos/') + '/releases?per_page=100')
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((all) => {
+        const releases = all.filter((r) => !r.draft);
+        const latest = releases.find((r) => !r.prerelease);
+        if (!latest) return;
+        project.version = latest.tag_name;
+        project.released = latest.published_at;
+        project.downloads = Math.max(project.downloads, releases.flatMap((r) => r.assets).reduce((sum, a) => sum + a.download_count, 0));
+        translate();
+      }).catch(() => { });
     layer.append(scene, copy);
     section.append(layer);
     return { section, scene, animate };
@@ -156,7 +168,7 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
 
   site.panels = site.projects.then((list) => {
     const panels = list.map(panel);
-    document.getElementById('stage').append(...panels.map((p) => p.section));
+    document.querySelector('.hero').after(...panels.map((p) => p.section));
     if (!panels.length) document.getElementById('toProjects').hidden = true;
 
     addEventListener('pointermove', (e) => {

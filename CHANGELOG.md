@@ -2,6 +2,11 @@
 
 ## 2026-12-30
 
+- New app versions show up faster: the README refresh runs every 15 minutes instead of every hour, and the site reads version, downloads and release date live from GitHub.
+- Every section of the site now comes out of a hexagon through a fisheye lens that flattens as it opens (not in Safari, which only gets the hexagon). The scrollbar is hidden.
+- New sections: a year of commits as a honeycomb with one hexagon per commit (`docs/assets/activity.json`, written by the hourly refresh), and a game about guessing hex colours.
+- The music player starts closed. The hexagon opens and minimises it, the cross stops the music and closes it; the panel shows the sound around a play button, the time and the track list.
+- The contact section shows the Discord status text with its emoji. Removed the design credit from the page; it stays in `docs/README.md` and `docs/LICENSE`.
 - The profile README is in English, including the labels in the charts. Its header is now the filled hexagon tunnel of the site, and links and downloads are hexagon buttons in the project colours (`button-*.svg`).
 - Redesigned the whole site. The first screen is a moving hexagon tunnel that follows the pointer and the bass of the music. Scrolling opens every project full screen out of a hexagon, with moving screens: Rustproof and Android Lab play their recordings, OnyxColor has a saturation slider that recolours the panel, OnyxDPI splits passing packets.
 - One layout replaces the two random ones and the entry curtain; music starts only from the play button. The previous site is kept in the git tag `backup-2026-12-30-hexagon-site`.

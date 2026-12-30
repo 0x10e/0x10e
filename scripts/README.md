@@ -2,7 +2,7 @@
 
 `generate.mjs`, GitHub'dan güncel verileri alır; `assets/card-data.json`,
 README görsellerini (`assets/header.svg`, `assets/button-*.svg`, açık ve koyu temalı `assets/stats-*.svg` ile `assets/activity-*.svg`),
-README'deki proje listesini ve sitenin kullandığı `docs/assets/projects.json` dosyasını üretir.
+README'deki proje listesini ve sitenin kullandığı `docs/assets/projects.json` ile `docs/assets/activity.json` dosyalarını üretir.
 `build-card.mjs` yalnızca kayıtlı veriyi yeniden çizer; GitHub verilerini yenilemez.
 
 ## Projeler
@@ -19,7 +19,7 @@ sitedeki hareketli sahne için `docs/assets/js/projects.js` içindeki `SCENES` l
 
 `.github/workflows/profile-stats.yml`, profil deposunun `main` dalına commit
 geldiğinde veya başka bir depodan tetiklendiğinde çalışır ve güncel kartı
-`main` dalına commit olarak kaydeder. Her saat ek kontrol yapılır; sayılar değişmediyse commit oluşmaz.
+`main` dalına commit olarak kaydeder. Her 15 dakikada bir ek kontrol yapılır; sayılar değişmediyse commit oluşmaz.
 Actions sayfasındaki **Profil istatistiklerini güncelle → Run workflow**
 ile elle başlatılabilir. GitHub zamanlanmış işleri yoğunlukta geciktirebilir.
 

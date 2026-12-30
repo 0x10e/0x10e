@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/site.css?v=1">
+  <link rel="stylesheet" href="assets/css/site.css?v=3">
 </head>
 <body>
   <header class="top">
@@ -28,7 +28,7 @@
   </header>
 
   <main>
-    <!-- Scrolling through the deck opens every project as the next hexagon of the tunnel (deck.js). -->
+    <!-- Scrolling opens every section out of a hexagon, through a fisheye lens (deck.js). -->
     <div class="deck" id="deck">
       <div class="stage" id="stage">
         <section class="hero" aria-labelledby="name">
@@ -39,41 +39,72 @@
             <a class="cut solid" id="toProjects" href="#projects" data-tr="Projelere geç" data-en="See the projects">Projelere geç</a>
           </div>
         </section>
-        <!-- project panels are added here by projects.js -->
+        <!-- projects.js adds the project panels here -->
+
+        <section class="sheet year" id="year" aria-labelledby="yearTitle" hidden>
+          <div class="layer">
+            <h2 id="yearTitle"></h2>
+            <ul class="legend" id="legend"></ul>
+            <canvas id="comb" aria-hidden="true"></canvas>
+            <p id="combText" class="comb-text"></p>
+            <ul class="languages" id="languages"></ul>
+          </div>
+        </section>
+
+        <section class="sheet guess" id="guess" aria-labelledby="guessTitle">
+          <div class="flood" id="flood" aria-hidden="true"></div>
+          <div class="layer">
+            <h2 id="guessTitle"><span data-tr="Hangisi" data-en="Which one is">Hangisi</span> <b id="guessCode"></b></h2>
+            <p data-tr="İlk iki hane kırmızı, sonraki ikisi yeşil, son ikisi mavi. 00 hiç yok, FF tamamı demek." data-en="The first two digits are red, the next two green, the last two blue. 00 means none, FF means full.">İlk iki hane kırmızı, sonraki ikisi yeşil, son ikisi mavi. 00 hiç yok, FF tamamı demek.</p>
+            <div class="choices" id="choices"></div>
+            <p class="score" id="score" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="sheet contact" id="contact" aria-labelledby="contactTitle">
+          <div class="layer">
+            <div class="who">
+              <img class="avatar" id="avatar" src="assets/img/logo.png" alt="" width="256" height="256" loading="lazy">
+              <h2 id="contactTitle" data-tr="Bana ulaş" data-en="Find me">Bana ulaş</h2>
+              <p class="presence" id="presence" data-status="offline" aria-live="polite"></p>
+            </div>
+            <ul class="links">
+              <li><a style="--c:#5865f2" href="https://discord.com/users/558968680160034817" target="_blank" rel="noopener noreferrer"><b>Discord</b><span id="handle">0x10e_</span></a></li>
+              <li><a style="--c:#c4201a" href="https://www.youtube.com/@Efes57" target="_blank" rel="noopener noreferrer"><b>YouTube</b><span>@Efes57</span></a></li>
+              <li><a style="--c:#0a6b4b" href="https://github.com/0x10e" target="_blank" rel="noopener noreferrer"><b>GitHub</b><span>0x10e</span></a></li>
+              <li><a style="--c:#2f5fca" href="https://steamcommunity.com/profiles/76561199049609011/" target="_blank" rel="noopener noreferrer"><b>Steam</b><span data-tr="Profil" data-en="Profile">Profil</span></a></li>
+            </ul>
+            <footer>
+              <p><span id="visitorCount">…</span> <span data-tr="ziyaretçi" data-en="visitors">ziyaretçi</span></p>
+            </footer>
+          </div>
+        </section>
       </div>
     </div>
 
-    <section class="contact" id="contact" aria-labelledby="contactTitle">
-      <div class="who">
-        <img class="avatar" id="avatar" src="assets/img/logo.png" alt="" width="256" height="256" loading="lazy">
-        <h2 id="contactTitle" data-tr="Bana ulaş" data-en="Find me">Bana ulaş</h2>
-        <p class="presence" id="presence" data-status="offline" aria-live="polite"></p>
-      </div>
-      <ul class="links">
-        <li><a style="--c:#5865f2" href="https://discord.com/users/558968680160034817" target="_blank" rel="noopener noreferrer"><b>Discord</b><span id="handle">0x10e_</span></a></li>
-        <li><a style="--c:#c4201a" href="https://www.youtube.com/@Efes57" target="_blank" rel="noopener noreferrer"><b>YouTube</b><span>@Efes57</span></a></li>
-        <li><a style="--c:#0a6b4b" href="https://github.com/0x10e" target="_blank" rel="noopener noreferrer"><b>GitHub</b><span>0x10e</span></a></li>
-        <li><a style="--c:#2f5fca" href="https://steamcommunity.com/profiles/76561199049609011/" target="_blank" rel="noopener noreferrer"><b>Steam</b><span data-tr="Profil" data-en="Profile">Profil</span></a></li>
-      </ul>
-      <footer>
-        <p><span id="visitorCount">…</span> <span data-tr="ziyaretçi" data-en="visitors">ziyaretçi</span></p>
-        <p><span data-tr="İlk sürümün tasarımı:" data-en="First version designed by">İlk sürümün tasarımı:</span> <a href="https://github.com/zodi4ctvn" target="_blank" rel="noopener noreferrer">Zodi4c</a></p>
-      </footer>
-    </section>
   </main>
 
   <aside class="player" id="player" hidden>
-    <div class="queue" id="queue" hidden></div>
-    <div class="bar">
-      <button class="hexbutton" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
-      <div class="more">
-        <button class="track" id="track" type="button" aria-expanded="false" aria-controls="queue"><b id="trackTitle"></b><span id="trackArtist"></span></button>
-        <button class="icon" id="previous" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm12 0v14L9 12z"/></svg></button>
-        <button class="icon" id="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM6 5l9 7-9 7z"/></svg></button>
-        <input id="volume" type="range" min="0" max="100" value="35">
+    <div class="player-panel" id="playerPanel" hidden>
+      <div class="cover" id="cover">
+        <canvas id="spectrum" aria-hidden="true"></canvas>
+        <button class="play" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+        <button class="icon" id="playerClose" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+      </div>
+      <div class="player-body">
+        <p class="track"><b id="trackTitle"></b><span id="trackArtist"></span></p>
         <input id="seek" type="range" min="0" max="1" step="0.1" value="0">
+        <p class="times"><span id="elapsed">0:00</span><span id="length"></span></p>
+        <div class="controls">
+          <button class="icon" id="previous" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm12 0v14L9 12z"/></svg></button>
+          <button class="icon" id="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM6 5l9 7-9 7z"/></svg></button>
+          <input id="volume" type="range" min="0" max="100" value="35">
+          <button class="icon" id="queueButton" type="button" aria-expanded="false" aria-controls="queue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg></button>
+        </div>
+        <div class="queue" id="queue" hidden></div>
       </div>
     </div>
+    <button class="hexbutton" id="playerToggle" type="button" aria-expanded="false" aria-controls="playerPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v9.4A3.6 3.6 0 1 0 11.4 16.800V8.400H18V4z"/></svg></button>
     <audio id="audio" preload="none"></audio>
   </aside>
 
@@ -84,12 +115,14 @@
   </dialog>
 
   <script src="assets/js/language.js?v=1" defer></script>
-  <script src="assets/js/music.js?v=1" defer></script>
+  <script src="assets/js/music.js?v=3" defer></script>
   <script src="assets/js/tunnel.js?v=1" defer></script>
-  <script src="assets/js/projects.js?v=2" defer></script>
-  <script src="assets/js/deck.js?v=1" defer></script>
-  <script src="assets/js/discord.js?v=1" defer></script>
-  <script src="assets/js/visitors.js?v=1" defer></script>
+  <script src="assets/js/projects.js?v=4" defer></script>
+  <script src="assets/js/deck.js?v=2" defer></script>
+  <script src="assets/js/year.js?v=1" defer></script>
+  <script src="assets/js/guess.js?v=1" defer></script>
+  <script src="assets/js/discord.js?v=2" defer></script>
+  <script src="assets/js/visitors.js?v=2" defer></script>
   <script src="assets/js/terminal.js?v=3" defer></script>
 </body>
 </html>
