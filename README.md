@@ -14,10 +14,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-rustproof-dark.svg">
-  <img src="assets/stats-rustproof-light.svg" width="100%" alt="Rustproof v1.5: 21 downloads, 14 commits, last release 30 Dec">
+  <img src="assets/stats-rustproof-light.svg" width="100%" alt="Rustproof v1.6: 23 downloads, 16 commits, last release 30 Dec">
 </picture>
 
-<a href="https://github.com/0x10e/Rustproof/releases/latest"><img src="assets/button-rustproof.svg" height="44" align="middle" alt="Download v1.5"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/Rustproof)
+<a href="https://github.com/0x10e/Rustproof/releases/latest"><img src="assets/button-rustproof.svg" height="44" align="middle" alt="Download v1.6"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/Rustproof)
 
 <br>
 
