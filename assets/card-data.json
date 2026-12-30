@@ -1,6 +1,6 @@
 {
-  "commits": 522,
-  "recent": 183,
+  "commits": 523,
+  "recent": 184,
   "repos": 32,
   "privateRepos": 27,
   "languageCount": 15,
@@ -56,7 +56,7 @@
     33,
     76,
     29,
-    33
+    34
   ],
   "languages": [
     {
@@ -84,10 +84,10 @@
     {
       "name": "android-lab",
       "description": "Build Android apps in Java without Android Studio: layout designer, virtual phone, debugger, SQLite viewer and signed APKs, in your browser or VS Code.",
-      "version": "v3.3.0",
-      "released": "2026-12-30T02:58:02Z",
+      "version": "v3.4.0",
+      "released": "2026-12-30T04:44:34Z",
       "downloads": 2,
-      "commits": 25,
+      "commits": 26,
       "weeks": [
         0,
         0,
@@ -140,7 +140,7 @@
         0,
         0,
         0,
-        25
+        26
       ],
       "days": [
         0,
@@ -172,7 +172,7 @@
         2,
         8,
         9,
-        6
+        7
       ]
     },
     {

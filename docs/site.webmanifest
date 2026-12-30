@@ -3,8 +3,8 @@
   "short_name": "0x10e",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#121318",
-  "theme_color": "#121318",
+  "background_color": "#111215",
+  "theme_color": "#111215",
   "icons": [
     { "src": "assets/img/logo.png", "sizes": "180x180", "type": "image/png" }
   ]

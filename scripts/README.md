@@ -13,7 +13,7 @@ son 30 gün grafiği GitHub'dan okunur. README'de `<!-- projeler: ... -->` ile `
 
 Sıra, renk, kapak, simge ve metinler `scripts/projects.json` içindedir. Orada olmayan bir proje ad, GitHub
 açıklaması ve sayılarla gösterilir. Kapak için `assets/<cover>-anim.webp` ve hareketsiz `assets/<cover>.webp`,
-site simgesi için `docs/assets/img/projects/` klasörüne dosya ekleyin.
+sitedeki hareketli sahne için `docs/assets/js/projects.js` içindeki `SCENES` listesine kayıt ekleyin.
 
 ## Otomatik yenileme
 

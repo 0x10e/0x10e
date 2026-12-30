@@ -2,6 +2,10 @@
 
 ## 2026-12-30
 
+- Redesigned the whole site. The first screen is a moving hexagon tunnel that follows the pointer and the bass of the music. Scrolling opens every project full screen out of a hexagon, with moving screens: Rustproof and Android Lab play their recordings, OnyxColor has a saturation slider that recolours the panel, OnyxDPI splits passing packets.
+- One layout replaces the two random ones and the entry curtain; music starts only from the play button. The previous site is kept in the git tag `backup-2026-12-30-hexagon-site`.
+- Projects on the site have Turkish and English texts and colours in `scripts/projects.json`. New projects appear by themselves with a default scene.
+- The 404 page matches the new design, and local copies of the site no longer count as visitors.
 - Replaced the Anarky logo everywhere: the README header has twisting nested hexagons and a name that decodes from hex digits, the site has a 0x mark (an x inside a hexagon). The previous state is kept in the git tag `backup-2026-12-30`.
 - README covers are now animated from the real app recordings, with a still version for reduced motion. Added Android Lab.
 - Project statistics update themselves: every public repository with a release is listed with its version, downloads, commits and last 30 days. The yearly chart is coloured by project.

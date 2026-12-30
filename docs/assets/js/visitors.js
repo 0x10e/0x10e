@@ -16,7 +16,7 @@
   const today = new Date().toISOString().slice(0, 10);
   let counted = '';
   try { counted = localStorage.getItem(DAY_KEY) || ''; } catch (_) { }
-  const hit = counted !== today;
+  const hit = counted !== today && location.hostname === '0x10e.github.io'; // local copies only read the number
 
   const local = () => {
     try { return parseInt(localStorage.getItem('0x10e_local_visits') || '1', 10) || 1; } catch (_) { return 1; }
@@ -35,6 +35,6 @@
   // The counter in the profile shows the same number.
   window.siteVisitors.then(({ count }) => {
     const el = document.getElementById('visitorCount');
-    if (el) el.textContent = count.toLocaleString('en-US');
+    if (el) el.textContent = site.number(count);
   });
 })();

@@ -208,7 +208,7 @@ function readmeSection(project, config) {
   const top = config && image(`assets/${config.cover}-anim.webp`)
     ? `<a href="${link}"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/${config.cover}.webp"><img src="assets/${config.cover}-anim.webp" width="100%" alt="${esc(config.alt)}"></picture></a>`
     : `### [${project.name}](${link})`;
-  const text = config ? `**${config.title.tr}** ${config.text}` : project.description;
+  const text = config ? `**${config.title.tr}** ${config.text.tr}` : project.description;
   const stats = `assets/stats-${slug(project.name)}`;
   return `${top}
 
@@ -243,9 +243,12 @@ export function writeAll(data) {
   writeFileSync(path, readme.replace(marked, (_, start, end) => `${start}\n${sections}${end}`));
 
   writeFileSync(join(root, "docs/assets/projects.json"), JSON.stringify(projects.map((p) => ({
+    id: slug(p.name),
     name: config[p.name]?.name ?? p.name,
     url: `https://github.com/0x10e/${p.name}`,
     title: config[p.name]?.title ?? { tr: p.description, en: p.description },
+    text: config[p.name]?.text ?? null,
+    panel: config[p.name]?.panel ?? null,
     icon: config[p.name]?.icon ?? null,
     version: p.version,
     downloads: p.downloads,

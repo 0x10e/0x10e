@@ -30,10 +30,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-android-lab-dark.svg">
-  <img src="assets/stats-android-lab-light.svg" width="100%" alt="android-lab v3.3.0: 2 indirme, 25 commit, son sürüm 30 Ara">
+  <img src="assets/stats-android-lab-light.svg" width="100%" alt="android-lab v3.4.0: 2 indirme, 26 commit, son sürüm 30 Ara">
 </picture>
 
-[v3.3.0 sürümünü indir](https://github.com/0x10e/android-lab/releases/latest) &nbsp;&nbsp; [Kaynak kodu](https://github.com/0x10e/android-lab)
+[v3.4.0 sürümünü indir](https://github.com/0x10e/android-lab/releases/latest) &nbsp;&nbsp; [Kaynak kodu](https://github.com/0x10e/android-lab)
 
 <br>
 
