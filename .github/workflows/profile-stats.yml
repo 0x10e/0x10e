@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name "Efes"
           git config user.email "202378287+0x10e@users.noreply.github.com"
-          git add assets/card-data.json assets/profile-card.svg assets/link-*.svg
+          git add assets/card-data.json assets/header-*.svg assets/activity-*.svg
           if git diff --cached --quiet; then
             exit 0
           fi

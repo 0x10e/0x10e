@@ -1,7 +1,7 @@
 # Profil istatistikleri
 
 `generate.mjs`, GitHub'dan güncel verileri alır; `assets/card-data.json`,
-`assets/profile-card.svg` ve bağlantı düğmelerini üretir. README bu SVG kartını gösterir.
+README'nin açık ve koyu temalı görsellerini (`assets/header-*.svg`, `assets/activity-*.svg`) üretir.
 `build-card.mjs` yalnızca kayıtlı veriyi yeniden çizer; GitHub verilerini yenilemez.
 
 ## Otomatik yenileme

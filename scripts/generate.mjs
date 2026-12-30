@@ -1,13 +1,13 @@
-// Profil kartını (assets/profile-card.svg) canlı GitHub verisinden üretir.
+// README görsellerini (assets/header-*.svg, assets/activity-*.svg) canlı GitHub verisinden üretir.
 // Çizim scripts/card.mjs içinde; veri assets/card-data.json olarak da kaydedilir, böylece
-// `node scripts/build-card.mjs` GitHub'a bağlanmadan kartı yeniden çizebilir.
+// `node scripts/build-card.mjs` GitHub'a bağlanmadan görselleri yeniden çizebilir.
 // Kullanım: node scripts/generate.mjs   (GitHub CLI ile giriş gerekir: `gh auth login`)
-// Karta yalnızca toplam sayılar yazılır; özel depo adı veya commit mesajı yazılmaz.
+// Görsellere yalnızca toplam sayılar yazılır; özel depo adı veya commit mesajı yazılmaz.
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { renderButton, renderCard } from "./card.mjs";
+import { writeImages } from "./card.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const WEEKS = 52;
@@ -85,8 +85,5 @@ const data = {
 };
 
 writeFileSync(join(root, "assets/card-data.json"), JSON.stringify(data, null, 2) + "\n");
-writeFileSync(join(root, "assets/profile-card.svg"), renderCard(data));
-[["site", "Site"], ["discord", "Discord"], ["youtube", "YouTube"], ["steam", "Steam"]].forEach(([file, label]) => {
-  writeFileSync(join(root, `assets/link-${file}.svg`), renderButton(label, 0));
-});
+writeImages(data);
 console.log(`depo ${repos.length} (${priv} özel) · commit ${commitDates.length} · 30 gün ${recent} · dil ${sorted.length}`);
