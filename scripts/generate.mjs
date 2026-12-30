@@ -100,7 +100,7 @@ const priv = repos.filter((r) => r.isPrivate).length;
 // ---- çizim --------------------------------------------------------------
 const languages = top.map((l) => ({ name: l.name, share: l.share }));
 const rest = 1 - top.reduce((sum, l) => sum + l.share, 0);
-if (rest > 0.005) languages.push({ name: "Diğer", share: rest });
+if (rest > 0.005) languages.push({ name: "Other", share: rest });
 
 const data = {
   commits: commitDates.length,
