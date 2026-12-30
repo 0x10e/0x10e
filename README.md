@@ -40,7 +40,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-onyxcolor-dark.svg">
-  <img src="assets/stats-onyxcolor-light.svg" width="100%" alt="OnyxColor v1.5.5: 28 downloads, 15 commits, last release 11 Dec">
+  <img src="assets/stats-onyxcolor-light.svg" width="100%" alt="OnyxColor v1.5.5: 29 downloads, 15 commits, last release 11 Dec">
 </picture>
 
 <a href="https://github.com/0x10e/OnyxColor/releases/latest"><img src="assets/button-onyxcolor.svg" height="44" align="middle" alt="Download v1.5.5"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/OnyxColor)
@@ -53,7 +53,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-onyxdpi-dark.svg">
-  <img src="assets/stats-onyxdpi-light.svg" width="100%" alt="OnyxDPI v1.0.14: 31 downloads, 22 commits, last release 30 Dec">
+  <img src="assets/stats-onyxdpi-light.svg" width="100%" alt="OnyxDPI v1.0.14: 35 downloads, 22 commits, last release 30 Dec">
 </picture>
 
 <a href="https://github.com/0x10e/OnyxDPI/releases/latest"><img src="assets/button-onyxdpi.svg" height="44" align="middle" alt="Download v1.0.14"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/OnyxDPI)
