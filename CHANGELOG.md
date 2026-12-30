@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- The site shows a new release within a minute; an older kept answer is only used when GitHub does not answer. Open pages look again by themselves.
 - The commit chart in the README no longer lists the projects, so new projects cannot overflow it.
 - Removed the colour game and the name rings from the site.
 - Every section of the site opens with its own effect: hexagon with fisheye, filling plate, building blocks, colour bands, torn packets, blind, honeycomb, three lights, water ripple and a spinning triangle. An effect left in the middle finishes by itself (`docs/assets/js/effects.js`, `deck.js`).

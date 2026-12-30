@@ -113,15 +113,18 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
     },
   };
 
-  // GitHub answers 60 questions per hour and address, so an answer is kept for ten minutes.
+  // GitHub answers 60 questions per hour and address. An answer counts as new for one minute; after that
+  // it is only used when GitHub does not answer.
   async function releasesOf(project) {
     const key = `0x10e_releases_${project.id}`;
-    try {
-      const kept = JSON.parse(sessionStorage.getItem(key));
-      if (kept && Date.now() - kept.at < 6e5) return kept.all;
-    } catch { /* storage can be blocked */ }
-    const response = await fetch(project.url.replace('https://github.com/', 'https://api.github.com/repos/') + '/releases?per_page=100');
-    if (!response.ok) throw new Error(String(response.status));
+    let kept = null;
+    try { kept = JSON.parse(sessionStorage.getItem(key)); } catch { /* storage can be blocked */ }
+    if (kept && Date.now() - kept.at < 6e4) return kept.all;
+    const response = await fetch(project.url.replace('https://github.com/', 'https://api.github.com/repos/') + '/releases?per_page=100', { cache: 'no-cache' }).catch(() => null);
+    if (!response?.ok) {
+      if (kept) return kept.all;
+      throw new Error('no answer from GitHub');
+    }
     const all = (await response.json()).map(({ tag_name, published_at, html_url, body, draft, prerelease, assets }) => ({ tag_name, published_at, html_url, body, draft, prerelease, assets: assets.map(({ download_count }) => ({ download_count })) }));
     try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), all })); } catch { /* storage can be full */ }
     return all;
@@ -168,11 +171,12 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
     };
     document.addEventListener('language', translate);
     translate();
-    releasesOf(project)
+    const refresh = () => releasesOf(project)
       .then((all) => {
         const releases = all.filter((r) => !r.draft);
         const latest = releases.find((r) => !r.prerelease);
-        if (!latest) return;
+        // Never go back to an older release than the one in projects.json.
+        if (!latest || latest.published_at < project.released) return;
         project.releases = releases;
         project.version = latest.tag_name;
         project.released = latest.published_at;
@@ -180,6 +184,10 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
         translate();
         document.dispatchEvent(new Event('releases'));
       }).catch(() => { });
+    refresh();
+    // A page that stays open looks again when the visitor comes back to it, and every ten minutes.
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+    setInterval(() => { if (!document.hidden) refresh(); }, 6e5);
     layer.append(scene, copy);
     section.append(layer);
     return { section, scene, animate };
