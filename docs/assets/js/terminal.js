@@ -78,6 +78,15 @@
 
   cmd('links', 'bağlantılar', 'links', () => LINKS.forEach(([name, url]) => printLink(name, url)), ['socials']);
 
+  cmd('projects', 'projeler, sürümler ve indirmeler', 'projects, versions and downloads', async () => {
+    const list = await window._projects;
+    if (!list || !list.length) return print(t('Projeler yüklenemedi. Sayfayı yenile.', 'Could not load the projects. Reload the page.'), 'err');
+    list.forEach((p) => {
+      print(`${p.name}  ${p.version}  ${p.downloads} ${t('indirme', 'downloads')}`, 'head');
+      printLink('', p.url);
+    });
+  }, ['projeler']);
+
   cmd('ls', 'dosyaları listeler', 'list files', () => print('about.txt   links.txt   skills.json'), ['dir']);
 
   cmd('cat', 'dosya gösterir: cat <dosya>', 'show a file: cat <file>', (args) => {
@@ -143,9 +152,9 @@
     setTimeout(() => location.assign(url), 250);
   }, ['layout']);
 
-  cmd('art', 'sayfa görünümünde sembol: art <star|anarky>', 'symbol in the page layout: art <star|anarky>', (args) => {
+  cmd('art', 'sayfa görünümünde sembol: art <star|hex>', 'symbol in the page layout: art <star|hex>', (args) => {
     const name = (args[0] || '').toLowerCase();
-    if (name !== 'star' && name !== 'anarky') return print('art <star|anarky>');
+    if (name !== 'star' && name !== 'hex') return print('art <star|hex>');
     const url = new URL(location.href);
     url.searchParams.set('mode', 'page');
     url.searchParams.set('art', name);

@@ -1,6 +1,6 @@
 /* Layout "page": one left column, hex glyph art on the right. */
 
-#dna-canvas, .anarky-background { display: none !important; }
+#dna-canvas, .hex-background { display: none !important; }
 
 /* Background art (drawn by glyph-art.js) */
 .glyph-art {
@@ -13,10 +13,13 @@
 
 /* Page: left column */
 .scene-center {
-  display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important;
+  display: flex !important; flex-direction: row !important; align-items: flex-start !important; justify-content: flex-start !important;
   min-height: 100vh; box-sizing: border-box;
   padding: 96px max(32px, 7vw) 144px;
   position: relative; z-index: 2;
+  /* fades out under the top buttons and behind the player */
+  -webkit-mask-image: linear-gradient(transparent 24px, #000 88px calc(100% - 112px), transparent);
+  mask-image: linear-gradient(transparent 24px, #000 88px calc(100% - 112px), transparent);
 }
 .scene-center .unified-card {
   zoom: 1;

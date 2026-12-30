@@ -1,13 +1,13 @@
-/* Layout "card": a centred glass card over the Anarky background and the skeleton effect. */
+/* Layout "card": a centred glass card over the hexagon background and the skeleton effect. */
 
 .glyph-art { display: none; }
 
-/* Anarky background: large, dim, so the card and the skeleton stay readable */
-#anarkyBackground { background: none !important; opacity: 0.13 !important; width: min(70vh, 70vw); height: min(70vh, 70vw); inset: 0; margin: auto; filter: none; }
-#anarkyBackground g { stroke: rgb(var(--accent-rgb)); stroke-width: 9; }
+/* Hexagon background: large, dim, so the card and the skeleton stay readable */
+#hexBackground { background: none !important; opacity: 0.13 !important; width: min(70vh, 70vw); height: min(70vh, 70vw); inset: 0; margin: auto; filter: none; }
+#hexBackground g { stroke: rgb(var(--accent-rgb)); stroke-width: 9; }
 .nav-label, .nav-meta, .nav-arrow, .nav-key { display: none; }
 
-.scene-center { display: grid !important; place-items: center; min-height: 100vh; padding: 24px 16px 140px; box-sizing: border-box; position: relative; z-index: 2; }
+.scene-center { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; min-height: 100vh; padding: 24px 16px 140px; box-sizing: border-box; position: relative; z-index: 2; }
 .scene-center .unified-card {
   zoom: 1;
   width: min(480px, 100%);
@@ -51,7 +51,16 @@ body.site-entered .scene-center .unified-card { animation: rise 420ms var(--ease
 .uc-social-row .icon-nav-btn .nav-svg[fill="none"] { fill: none; stroke: currentColor; }
 .uc-social-row .icon-nav-btn:hover { color: #fff; background: rgb(255 255 255 / 0.14) !important; border-color: rgb(255 255 255 / 0.22) !important; transform: none !important; }
 
+/* Projects: two tiles a row inside the card */
+.project-list { grid-template-columns: 1fr 1fr; }
+.project-row { padding: 12px; border-radius: 14px; background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.1); }
+.project-row:hover { background-color: rgb(255 255 255 / 0.12); }
+.project-row .project-title { display: none; }
+.project-row .project-meta b { display: inline; margin-right: 6px; }
+.project-row .project-meta { grid-column: 2; grid-row: 2; justify-self: start; text-align: left; }
+
 @media (max-width: 640px) {
+  .project-list { grid-template-columns: 1fr; }
   .uc-subcards { grid-template-columns: 1fr; }
   .unified-card > .uc-banner-glow { height: 96px; }
 }

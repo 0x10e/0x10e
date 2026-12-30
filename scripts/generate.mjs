@@ -1,22 +1,39 @@
-// README görsellerini (assets/header-*.svg, assets/activity-*.svg) canlı GitHub verisinden üretir.
+// README görsellerini, README'deki proje listesini ve sitenin projects.json dosyasını canlı GitHub verisinden üretir.
+// Sürüm yayımlamış her herkese açık depo listeye kendiliğinden girer; kapak ve metinler scripts/projects.json içindedir.
 // Çizim scripts/card.mjs içinde; veri assets/card-data.json olarak da kaydedilir, böylece
 // `node scripts/build-card.mjs` GitHub'a bağlanmadan görselleri yeniden çizebilir.
 // Kullanım: node scripts/generate.mjs   (GitHub CLI ile giriş gerekir: `gh auth login`)
 // Görsellere yalnızca toplam sayılar yazılır; özel depo adı veya commit mesajı yazılmaz.
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { writeImages } from "./card.mjs";
+import { promisify } from "node:util";
+import { writeAll } from "./card.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const WEEKS = 52;
 const DAY = 86400000;
+const UTC3 = 3 * 3600000;
+const OWN_COMMIT = "chore: update profile statistics"; // bu betiğin kendi commitleri sayılmaz
 
-function gql(query, vars = {}) {
+const run = promisify(execFile);
+
+async function gql(query, vars = {}) {
   const args = ["api", "graphql", "-f", `query=${query}`];
   for (const [k, v] of Object.entries(vars)) if (v != null) args.push("-f", `${k}=${v}`);
-  return JSON.parse(execFileSync("gh", args, { encoding: "utf8", maxBuffer: 64 << 20 })).data;
+  return JSON.parse((await run("gh", args, { encoding: "utf8", maxBuffer: 64 << 20 })).stdout).data;
+}
+
+// Zaman günün sonuna sabitlenir: aynı gün içinde yeni commit yoksa çıktı değişmez, boş commit oluşmaz.
+const now = (Math.floor((Date.now() + UTC3) / DAY) + 1) * DAY - UTC3;
+function perWeek(dates) {
+  const weeks = Array(WEEKS).fill(0);
+  for (const t of dates) {
+    const i = WEEKS - 1 - Math.floor((now - t) / (7 * DAY));
+    if (i >= 0 && i < WEEKS) weeks[i]++;
+  }
+  return weeks;
 }
 
 // ---- veri ---------------------------------------------------------------
@@ -24,11 +41,12 @@ const owner = process.env.PROFILE_OWNER || "0x10e";
 const repos = [];
 let repoCursor = null;
 do {
-  const { user } = gql(`query($owner:String!,$cursor:String){ user(login:$owner) {
+  const { user } = await gql(`query($owner:String!,$cursor:String){ user(login:$owner) {
     repositories(first:100, after:$cursor, ownerAffiliations:OWNER, isFork:false) {
       pageInfo { hasNextPage endCursor }
       nodes {
-        name isPrivate owner { login }
+        name description isPrivate owner { login }
+        releases(first:100, orderBy:{field:CREATED_AT,direction:DESC}) { nodes { isDraft isPrerelease tagName publishedAt releaseAssets(first:20) { nodes { downloadCount } } } }
         languages(first:20, orderBy:{field:SIZE,direction:DESC}) { edges { size node { name } } }
         defaultBranchRef { name } } } } }`, { owner, cursor: repoCursor });
   if (!user) throw new Error(`GitHub kullanıcısı bulunamadı: ${owner}`);
@@ -37,30 +55,43 @@ do {
 } while (repoCursor);
 const langBytes = {};
 const commitDates = [];
-for (const r of repos) {
+const projects = [];
+async function readRepo(r) {
   for (const e of r.languages.edges) langBytes[e.node.name] = (langBytes[e.node.name] || 0) + e.size;
-  if (!r.defaultBranchRef) continue;
+  if (!r.defaultBranchRef) return;
+  const dates = [];
   let cursor = null;
   do {
-    const h = gql(
+    const h = (await gql(
       `query($owner:String!,$name:String!,$cursor:String){ repository(owner:$owner,name:$name){
         defaultBranchRef{ target{ ... on Commit{ history(first:100, after:$cursor){
-          pageInfo{ hasNextPage endCursor } nodes{ committedDate } } } } } } }`,
+          pageInfo{ hasNextPage endCursor } nodes{ committedDate messageHeadline } } } } } } }`,
       { owner: r.owner.login, name: r.name, cursor }
-    ).repository.defaultBranchRef.target.history;
-    for (const n of h.nodes) commitDates.push(Date.parse(n.committedDate));
+    )).repository.defaultBranchRef.target.history;
+    for (const n of h.nodes) if (n.messageHeadline !== OWN_COMMIT) dates.push(Date.parse(n.committedDate));
     cursor = h.pageInfo.hasNextPage ? h.pageInfo.endCursor : null;
   } while (cursor);
+  commitDates.push(...dates);
+  const latest = r.releases.nodes.find((x) => !x.isDraft && !x.isPrerelease);
+  if (r.isPrivate || r.name === owner || !latest) return;
+  projects.push({
+    name: r.name,
+    description: r.description || "",
+    version: latest.tagName,
+    released: latest.publishedAt,
+    downloads: r.releases.nodes.flatMap((x) => x.releaseAssets.nodes).reduce((sum, a) => sum + a.downloadCount, 0),
+    commits: dates.length,
+    weeks: perWeek(dates),
+    days: Array.from({ length: 30 }, (_, i) => dates.filter((t) => Math.floor((now - t) / DAY) === 29 - i).length),
+  });
 }
+// Altı depo aynı anda okunur.
+const queue = [...repos];
+await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) await readRepo(queue.shift()); }));
+projects.sort((a, b) => a.released < b.released ? 1 : -1);
 
-const now = Date.now();
-const weeks = Array(WEEKS).fill(0);
-for (const t of commitDates) {
-  const i = WEEKS - 1 - Math.floor((now - t) / (7 * DAY));
-  if (i >= 0 && i < WEEKS) weeks[i]++;
-}
+const weeks = perWeek(commitDates);
 const recent = commitDates.filter((t) => now - t <= 30 * DAY).length;
-const peak = Math.max(...weeks, 1);
 const totalBytes = Object.values(langBytes).reduce((a, b) => a + b, 0);
 const sorted = Object.entries(langBytes).sort((a, b) => b[1] - a[1]);
 const top = sorted.slice(0, 4).map(([name, size]) => ({ name, share: size / totalBytes }));
@@ -71,7 +102,6 @@ const languages = top.map((l) => ({ name: l.name, share: l.share }));
 const rest = 1 - top.reduce((sum, l) => sum + l.share, 0);
 if (rest > 0.005) languages.push({ name: "Diğer", share: rest });
 
-const updated = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Istanbul" }).format(now);
 const data = {
   commits: commitDates.length,
   recent,
@@ -80,10 +110,10 @@ const data = {
   languageCount: sorted.length,
   weeks,
   languages,
-  updated,
+  projects,
   updatedAt: new Date(now).toISOString(),
 };
 
 writeFileSync(join(root, "assets/card-data.json"), JSON.stringify(data, null, 2) + "\n");
-writeImages(data);
+writeAll(data);
 console.log(`depo ${repos.length} (${priv} özel) · commit ${commitDates.length} · 30 gün ${recent} · dil ${sorted.length}`);

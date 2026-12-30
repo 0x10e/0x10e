@@ -1,0 +1,35 @@
+{
+  "Rustproof": {
+    "color": "#d3352c",
+    "cover": "cover-rustproof",
+    "alt": "Rustproof: antrenman ekranı, dönen squat karakteri ve hareket kütüphanesi",
+    "icon": "rustproof.svg",
+    "title": { "tr": "Android için antrenman takibi.", "en": "Workout tracker for Android." },
+    "text": "Yaptığın her set plakanı doldurur, kaçırdığın gün plakan paslanır. 679 canlandırmalı hareket içerir; reklam ve hesap yoktur."
+  },
+  "android-lab": {
+    "name": "Android Lab",
+    "color": "#c04fa8",
+    "cover": "cover-android-lab",
+    "alt": "Android Lab: ekrana düğme sürükleniyor, uygulama sanal telefonda çalışıyor",
+    "icon": "android-lab.webp",
+    "title": { "tr": "Android Studio olmadan Android uygulaması.", "en": "Android apps without Android Studio." },
+    "text": "Ekranı sürükleyerek tasarla, Java yaz, sanal telefonda çalıştır ve imzalı APK üret. Tarayıcıda veya VS Code'da çalışır."
+  },
+  "OnyxColor": {
+    "color": "#3f74e8",
+    "cover": "cover-onyxcolor",
+    "alt": "OnyxColor: doygunluk ayarı %0 ile %300 arasında gidip gelirken renkler değişiyor",
+    "icon": "onyxcolor.webp",
+    "title": { "tr": "Windows için ekran rengi ayarı.", "en": "Display colour control for Windows." },
+    "text": "Renk doygunluğunu %0 ile %300 arasında, her monitör veya oyun için ayrı ayarlar. NVIDIA, AMD ve Intel ekran kartlarında çalışır."
+  },
+  "OnyxDPI": {
+    "color": "#0f9468",
+    "cover": "cover-onyxdpi",
+    "alt": "OnyxDPI: paketler telefondan parçalara bölünerek çıkıyor",
+    "icon": "onyxdpi.webp",
+    "title": { "tr": "Android için sunucusuz DPI aşımı.", "en": "Serverless DPI bypass for Android." },
+    "text": "Trafiğini uzak bir sunucudan geçirmez, her şey telefonda olur. Root gerektirmez."
+  }
+}

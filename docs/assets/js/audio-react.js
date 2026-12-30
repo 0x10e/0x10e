@@ -1,5 +1,5 @@
 /*
- * Sound-reactive A mark in the top-right corner, used by both layouts.
+ * Sound-reactive 0x mark in the top-right corner, used by both layouts.
  * Turns slowly at rest and speeds up with the bass (window._beat, set by the bass detector in
  * script.js). Time based, so a dropped frame does not change the speed.
  * Motion blur: copies of the mark trail behind it, further apart and brighter the faster it turns.

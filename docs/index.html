@@ -26,10 +26,10 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=21">
-  <link rel="stylesheet" href="assets/css/common.css?v=16">
-  <link rel="stylesheet" href="assets/css/mode-page.css?v=6" id="cssPage" media="not all">
-  <link rel="stylesheet" href="assets/css/mode-card.css?v=8" id="cssCard" media="not all">
+  <link rel="stylesheet" href="assets/css/style.css?v=22">
+  <link rel="stylesheet" href="assets/css/common.css?v=17">
+  <link rel="stylesheet" href="assets/css/mode-page.css?v=7" id="cssPage" media="not all">
+  <link rel="stylesheet" href="assets/css/mode-card.css?v=9" id="cssCard" media="not all">
   <script>
     // Two layouts, picked at random on every visit; ?mode=card or ?mode=page forces one.
     (function () {
@@ -42,10 +42,10 @@
 </head>
 
 <body class="site-locked">
-  <svg id="anarkyBackground" class="site-background anarky-background" viewBox="-100 -100 200 200" aria-hidden="true" hidden>
-    <g fill="none" stroke="#fff" stroke-width="9">
-      <circle r="58"/>
-      <path class="anarky-letter" d="M0-58-31 49M0-58 31 49M-57 3H57"/>
+  <svg id="hexBackground" class="site-background hex-background" viewBox="-100 -100 200 200" aria-hidden="true" hidden>
+    <g fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round">
+      <path d="M0.0 -82.0L71.0 -41.0L71.0 41.0L0.0 82.0L-71.0 41.0L-71.0 -41.0Z"/>
+      <path class="hex-core" d="M0.0 -58.0L50.2 -29.0L50.2 29.0L0.0 58.0L-50.2 29.0L-50.2 -29.0ZM-19-22 19 22M19-22-19 22"/>
     </g>
   </svg>
   <div class="entry-curtain" id="entryCurtain" role="button" tabindex="0">
@@ -87,9 +87,8 @@ Ziyaretçi</span>
     </filter>
   </svg>
   <svg class="spin-logo" viewBox="-100 -100 200 200" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="butt" stroke-linejoin="miter">
-      <circle r="70"/>
-      <path d="M0-70-42 58M0-70 42 58M-92 10H92"/>
+    <g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0.0 -82.0L71.0 -41.0L71.0 41.0L0.0 82.0L-71.0 41.0L-71.0 -41.0ZM-28-32 28 32M28-32-28 32"/>
     </g>
   </svg>
   <div class="bottom-dock">
@@ -275,6 +274,12 @@ Ziyaretçi</span>
         <span class="nav-label">Terminal</span><span class="nav-meta">help</span><kbd class="nav-key">⏎</kbd>
         </button>
       </nav>
+
+      <!-- Projects, filled by projects.js from assets/projects.json (written by scripts/card.mjs) -->
+      <section class="uc-projects" id="projects" aria-labelledby="projectsTitle" hidden>
+        <h2 id="projectsTitle">Projeler</h2>
+        <div class="project-list" id="projectList"></div>
+      </section>
     </section>
   </main>
 
@@ -334,13 +339,14 @@ Ziyaretçi</span>
   <div class="copy-toast" id="copyToast" aria-live="polite">Kopyalandı ✓</div>
 
 
-  <script src="assets/js/script.js?v=28"></script>
+  <script src="assets/js/script.js?v=29"></script>
   <script src="assets/js/visitors.js?v=1" defer></script>
+  <script src="assets/js/projects.js?v=1" defer></script>
   <script src="assets/js/entry.js?v=3" defer></script>
-  <script src="assets/js/terminal.js?v=1" defer></script>
+  <script src="assets/js/terminal.js?v=2" defer></script>
   <script src="assets/js/pointer-fx.js?v=1" defer></script>
-  <script src="assets/js/glyph-art.js?v=34" defer></script>
-  <script src="assets/js/audio-react.js?v=2" defer></script>
+  <script src="assets/js/glyph-art.js?v=35" defer></script>
+  <script src="assets/js/audio-react.js?v=3" defer></script>
 </body>
 
 </html>

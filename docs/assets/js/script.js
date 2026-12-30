@@ -58,26 +58,26 @@ function initVisitorCounter() {
   numEl.classList.remove('loading');
   numEl.textContent = total.toLocaleString('en-US');
 }
-// Arka plan yalnızca Anarky sembolü. Kart modunda çizilir, sayfa modunda glyph-art.js kullanır.
+// Arka plan yalnızca altıgen 0x sembolü. Kart modunda çizilir, sayfa modunda glyph-art.js kullanır.
 const SITE_MODE = document.documentElement.dataset.mode || 'page';
 
 function initBackgroundVideo() {
   window.setBackground = () => { };
   window.nextBackground = () => { };
-  const symbol = document.getElementById('anarkyBackground');
+  const symbol = document.getElementById('hexBackground');
   if (!symbol || SITE_MODE !== 'card') return;
   symbol.removeAttribute('hidden');
   initBeatSpin(symbol, matchMedia('(prefers-reduced-motion: reduce)'));
 }
 
-// Dönen A hiç dur-kalk yapmaz: tek yöne akar, bass ile yumuşakça hızlanıp yavaşlar.
+// Dönen altıgen hiç dur-kalk yapmaz: tek yöne akar, bass ile yumuşakça hızlanıp yavaşlar.
 // Hız arttıkça arkasında hareket izi (motion blur) belirir; müzik durunca düz konuma oturur.
 function initBeatSpin(symbol, reducedMotion) {
-  const letter = symbol.querySelector('.anarky-letter');
+  const letter = symbol.querySelector('.hex-core');
   const audio = document.getElementById('localMusic');
   const ghosts = Array.from({ length: 10 }, () => {
     const ghost = letter.cloneNode();
-    ghost.setAttribute('class', 'anarky-ghost');
+    ghost.setAttribute('class', 'hex-ghost');
     ghost.setAttribute('opacity', '0');
     letter.before(ghost);
     return ghost;
@@ -1839,7 +1839,7 @@ const I18N = {
       '  theme [mod]  - Siber temayı değiştir (matrix, bloodmoon, synthwave, ocean, gold, void)',
       '  music [..]   - Müzik: play, pause, next, prev, list, numara',
       '  effect [..]  - Efekt: iskelet, yildiz, dalga, spektrum, next',
-      '  bg [..]      - Arka plan: nolyric, anarky, next',
+      '  bg [..]      - Arka plan: nolyric, hex, next',
       '  player [..]  - Oynatıcı: sol, sag, ust, alt, gizle, goster',
       '  profile [..] - Profil kartı: sol, sag, goster',
       '  clear        - Terminal ekranını temizle',
@@ -1882,7 +1882,7 @@ const I18N = {
       '  theme [mode] - Switch cyber theme (matrix, bloodmoon, synthwave, ocean, gold, void)',
       '  music [..]   - Music: play, pause, next, prev, list, number',
       '  effect [..]  - Effect: skeleton, star, waves, spectrum, next',
-      '  bg [..]      - Background: nolyric, anarky, next',
+      '  bg [..]      - Background: nolyric, hex, next',
       '  player [..]  - Player: left, right, top, bottom, hide, show',
       '  profile [..] - Profile card: left, right, show',
       '  clear        - Clear terminal screen',

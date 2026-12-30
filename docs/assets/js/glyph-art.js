@@ -13,7 +13,7 @@
  *   rain   faint hex characters fall through the empty space, faster with the mids
  *   sweep  a bright band passes over the mark from top to bottom every few seconds
  *   pulse  every strong bass hit sends a ring out from the centre
- * The mark is random on each visit: the Anarky symbol or the NoLyric star.
+ * The mark is random on each visit: the 0x mark (an x inside a hexagon) or the NoLyric star.
  * Technique from unslop (Damir Sokolovsky, CC BY 4.0), references/effects.md:
  * pixels are read once, the loop only redraws changed cells, and it pauses when the
  * page is hidden.
@@ -26,9 +26,9 @@
   const SCRAMBLE = '0123456789!@#$%^&*<>~§±ΩΨ∑_';
   const HEAVY = ['8', '@', '#', '%', '&']; // the bright front edge of a bass wave
   const scramble = () => SCRAMBLE[(Math.random() * SCRAMBLE.length) | 0];
-  // ?art=star or ?art=anarky forces one mark; otherwise it is random.
+  // ?art=star or ?art=hex forces one mark; otherwise it is random.
   const forced = new URLSearchParams(location.search).get('art');
-  const useStar = forced === 'star' ? true : forced === 'anarky' ? false : Math.random() < 0.5;
+  const useStar = forced === 'star' ? true : forced === 'hex' ? false : Math.random() < 0.5;
 
   // The star is drawn finer and with a longer ramp of characters, so its surfaces read as shaded
   // and not only as an outline.
@@ -98,8 +98,13 @@
   // The canvases are tilted in 3D, so their bounding rect no longer matches the layout. Use the untransformed box.
   const layoutBox = () => ({ left: base.offsetLeft, top: base.offsetTop, width: base.offsetWidth, height: base.offsetHeight });
 
-  // Anarky mark: the circle, the A with its apex on the circle, and the bar that runs past the circle.
-  function drawAnarky(width, height) {
+  function hexagon(g, r, turn) {
+    for (let i = 0; i < 6; i++) g[i ? 'lineTo' : 'moveTo'](r * Math.sin(turn + i * Math.PI / 3), -r * Math.cos(turn + i * Math.PI / 3));
+    g.closePath();
+  }
+
+  // 0x mark: a hexagon (0x means hex) with an x inside.
+  function drawHex(width, height) {
     const src = document.createElement('canvas');
     src.width = width;
     src.height = height;
@@ -115,10 +120,9 @@
       g.strokeStyle = `rgba(255,255,255,${alpha})`;
       g.lineWidth = lineWidth;
       g.beginPath();
-      g.arc(0, 0, 82, 0, Math.PI * 2);
-      g.moveTo(0, -82); g.lineTo(-48, 70);
-      g.moveTo(0, -82); g.lineTo(48, 70);
-      g.moveTo(-100, 10); g.lineTo(100, 10);
+      hexagon(g, 100, 0);
+      g.moveTo(-36, -42); g.lineTo(36, 42);
+      g.moveTo(36, -42); g.lineTo(-36, 42);
       g.stroke();
     };
     // Depth: three dimmer copies behind and below give a clean extruded edge.
@@ -263,7 +267,7 @@
 
     const w = Math.round(box.width);
     const h = Math.round(box.height);
-    const mark = useStar ? drawStar(w, h) : drawAnarky(w, h);
+    const mark = useStar ? drawStar(w, h) : drawHex(w, h);
 
     // Each cell takes the brightest pixel under it, so thin lines (the star outline) survive.
     const pixels = mark.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
@@ -701,6 +705,13 @@
 
   // For testing by hand: _glyphWave(0, power) bass hit (power 0..1), _glyphWave(1) mids, _glyphWave(2) highs.
   window._glyphWave = (z = 0, power = 0.5 + Math.random() * 0.5) => { if (z === 0) spawnBass(power, performance.now()); else waves.push({ z, t0: performance.now(), flip: Math.random() < 0.5 }); };
+
+  // Small screens: the mark sits behind the text, so it fades out as the page scrolls.
+  const scene = document.querySelector('.scene-center');
+  scene?.addEventListener('scroll', () => {
+    const faded = innerWidth < 900 ? String(0.55 * Math.max(0, 1 - scene.scrollTop / 200)) : '';
+    for (const c of layers) c.style.opacity = faded;
+  }, { passive: true });
 
   let resizeTimer = 0;
   window.addEventListener('resize', () => {

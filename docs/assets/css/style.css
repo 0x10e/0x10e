@@ -4623,9 +4623,9 @@ body.is-throwing { user-select: none; cursor: grabbing; }
 .scene-center, .scene-center.is-dragging { transition: none; }
 .music-player-wrap { transition: opacity 0.45s ease, transform 0.45s ease; }
 
-/* Dönen A: vektör, her ekranda keskin */
-.anarky-background { background: radial-gradient(circle closest-side, #ffffff14 40%, #000 100%); will-change: transform; transform: translateZ(0); }
-video.site-background[hidden], .anarky-background[hidden] { display: none; }
+/* Dönen altıgen: vektör, her ekranda keskin */
+.hex-background { background: radial-gradient(circle closest-side, #ffffff14 40%, #000 100%); will-change: transform; transform: translateZ(0); }
+video.site-background[hidden], .hex-background[hidden] { display: none; }
 
 /* Çekerken sekme kaybolur: kenardan kopuk bir parça görünmez */
 .dock-tab.is-dragging, .dock-tab.is-dragging:active { opacity: 0; transition: opacity 0.15s; }

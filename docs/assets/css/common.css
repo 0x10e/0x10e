@@ -46,7 +46,7 @@ a, button, [role="button"], input[type="range"], .music-cover, .uc-handle { curs
 .language-control .active { color: var(--c-text); }
 .language-control:hover { background: rgb(255 255 255 / 0.1); }
 
-/* The A mark: flat 2D glyph; audio-react.js turns it and speeds it up with the bass */
+/* The 0x mark, an x inside a hexagon: flat 2D glyph; audio-react.js turns it and speeds it up with the bass */
 .spin-logo {
   position: fixed; top: 20px; right: 24px; z-index: 55;
   width: 40px; height: 40px; padding: 0;
@@ -273,6 +273,28 @@ body .spin-logo { color: rgb(var(--accent-rgb)); }
 body .uc-brand-title { color: rgb(var(--accent-rgb)) !important; }
 body[class*="theme-"] .uc-social-row .icon-nav-btn:hover { color: rgb(var(--theme-rgb)); }
 body[class*="theme-"] .nav-arrow { color: rgb(var(--theme-rgb)); }
+
+/* ── Scrolling ──
+   html and body never scroll (style.css), so the scene does. margin: auto centres a short page
+   and, unlike align-items, keeps the top reachable on a long one. */
+.scene-center { height: 100vh; height: 100dvh; min-height: 0 !important; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.18) transparent; }
+.scene-center .unified-card { flex: none; margin-block: auto; }
+
+/* ── Projects ── */
+.uc-projects h2 { margin: 0 0 8px; font: 700 24px/32px var(--font-display); letter-spacing: -0.02em; color: var(--c-text); }
+.project-list { display: grid; gap: 8px; }
+.project-row {
+  display: grid; grid-template-columns: 40px 1fr auto; align-items: center; column-gap: 14px;
+  min-width: 0; padding: 10px 4px; border-radius: 12px; text-decoration: none; color: var(--c-text);
+  transition: background-color 160ms var(--ease), translate 160ms var(--ease);
+}
+.project-row:hover { background-color: rgb(255 255 255 / 0.05); translate: 4px 0; }
+.project-row:focus-visible { outline: 2px solid rgb(var(--accent-rgb)); outline-offset: 2px; }
+.project-icon { width: 40px; height: 40px; border-radius: 10px; object-fit: contain; grid-row: span 2; }
+.project-name { font: 500 15px/20px 'Geist', sans-serif; }
+.project-title { grid-column: 2; font: 400 13px/18px 'Geist', sans-serif; color: var(--c-text-2); }
+.project-meta { grid-column: 3; grid-row: 1 / span 2; justify-self: end; text-align: right; font: 400 13px/18px 'Geist', sans-serif; color: var(--c-text-3); }
+.project-meta b { display: block; font-weight: 500; color: var(--c-text-2); }
 
 /* Queue */
 .music-list { padding: 8px; border-radius: 20px; background: rgb(11 13 20 / 0.88); }

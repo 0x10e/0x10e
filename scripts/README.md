@@ -1,14 +1,25 @@
 # Profil istatistikleri
 
 `generate.mjs`, GitHub'dan güncel verileri alır; `assets/card-data.json`,
-README'nin açık ve koyu temalı görsellerini (`assets/header-*.svg`, `assets/activity-*.svg`) üretir.
+README'nin açık ve koyu temalı görsellerini (`assets/header-*.svg`, `assets/stats-*.svg`, `assets/activity-*.svg`),
+README'deki proje listesini ve sitenin kullandığı `docs/assets/projects.json` dosyasını üretir.
 `build-card.mjs` yalnızca kayıtlı veriyi yeniden çizer; GitHub verilerini yenilemez.
+
+## Projeler
+
+Sürüm (release) yayımlamış her herkese açık depo listeye kendiliğinden girer; sürüm, indirme, commit ve
+son 30 gün grafiği GitHub'dan okunur. README'de `<!-- projeler: ... -->` ile `<!-- /projeler -->` arası her
+çalışmada yeniden yazılır, orayı elle değiştirmeyin.
+
+Sıra, renk, kapak, simge ve metinler `scripts/projects.json` içindedir. Orada olmayan bir proje ad, GitHub
+açıklaması ve sayılarla gösterilir. Kapak için `assets/<cover>-anim.webp` ve hareketsiz `assets/<cover>.webp`,
+site simgesi için `docs/assets/img/projects/` klasörüne dosya ekleyin.
 
 ## Otomatik yenileme
 
 `.github/workflows/profile-stats.yml`, profil deposunun `main` dalına commit
 geldiğinde veya başka bir depodan tetiklendiğinde çalışır ve güncel kartı
-`main` dalına commit olarak kaydeder. Altı saatlik ek kontrol de korunur.
+`main` dalına commit olarak kaydeder. Her saat ek kontrol yapılır; sayılar değişmediyse commit oluşmaz.
 Actions sayfasındaki **Profil istatistiklerini güncelle → Run workflow**
 ile elle başlatılabilir. GitHub zamanlanmış işleri yoğunlukta geciktirebilir.
 
@@ -42,7 +53,7 @@ kuyruğu bunları birleştirerek son veriyi yeniden hesaplar.
 ## Sayıların kapsamı ve yerel kontrol
 
 Fork olmayan, hesaba ait depolar sayılır. Commit sayısı bu depoların varsayılan
-dallarındaki tüm commitleri kapsar; GitHub katkı takvimiyle aynı ölçüm değildir.
+dallarındaki tüm commitleri kapsar (bu betiğin otomatik commitleri hariç); GitHub katkı takvimiyle aynı ölçüm değildir.
 Başka bir dala gönderilen commit, varsayılan dala birleştiğinde sayıya eklenir.
 Son 30 gün ve 52 haftalık grafik bu commitlerin tarihlerinden hesaplanır.
 Özel depo adları ve commit mesajları karta yazılmaz.
