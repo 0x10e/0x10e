@@ -1,9 +1,9 @@
 {
-  "commits": 545,
-  "recent": 206,
-  "repos": 31,
+  "commits": 575,
+  "recent": 236,
+  "repos": 32,
   "privateRepos": 27,
-  "languageCount": 14,
+  "languageCount": 15,
   "weeks": [
     0,
     0,
@@ -47,39 +47,39 @@
     0,
     3,
     32,
-    116,
-    27,
-    21,
-    41,
+    119,
+    24,
+    23,
+    39,
     32,
     8,
     44,
     85,
-    56,
-    21
+    57,
+    50
   ],
   "languages": [
     {
       "name": "JavaScript",
-      "share": 0.3434781758107472
+      "share": 0.389232040118887
     },
     {
       "name": "C#",
-      "share": 0.2799254581861794
+      "share": 0.2196072207033851
     },
     {
       "name": "Python",
-      "share": 0.12778204702738155
+      "share": 0.1124271801229355
     },
     {
-      "name": "Kotlin",
-      "share": 0.08983846490243406
+      "name": "Java",
+      "share": 0.07231774523859147
     },
     {
       "name": "Diğer",
-      "share": 0.15897585407325765
+      "share": 0.2064158138162009
     }
   ],
-  "updated": "29 Aralık 2026",
-  "updatedAt": "2026-12-29T20:30:39.001Z"
+  "updated": "30 Aralık 2026",
+  "updatedAt": "2026-12-30T04:05:36.749Z"
 }
