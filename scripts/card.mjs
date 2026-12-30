@@ -5,7 +5,7 @@
 //               with the name decoding from random hex digits in the middle
 //   button-*    the links, shaped like the buttons of the site
 //   stats-*     one strip per project: version, downloads, commits, last release, commits per day for 30 days
-//   activity-*  commits per week for a year, coloured by project, and the languages
+//   activity-*  commits per week for a year and the languages
 //
 // Header and buttons bring their own background; the others are transparent and come in a light and a
 // dark version. The first frame of each is already complete, so a paused image never
@@ -18,9 +18,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const W = 840;
 const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
 const THEMES = {
-  light: { text: "#1f2328", muted: "#59636e", empty: "#d1d9e0", other: "#afb8c1", shades: ["#1f2328", "#59636e", "#8c959f", "#b7bfc8", "#d8dee4"] },
-  dark: { text: "#f0f6fc", muted: "#9198a1", empty: "#2a313c", other: "#59626d", shades: ["#f0f6fc", "#a9b1bb", "#767e89", "#4e5661", "#333a44"] },
+  light: { text: "#1f2328", muted: "#59636e", empty: "#d1d9e0", shades: ["#1f2328", "#59636e", "#8c959f", "#b7bfc8", "#d8dee4"] },
+  dark: { text: "#f0f6fc", muted: "#9198a1", empty: "#2a313c", shades: ["#f0f6fc", "#a9b1bb", "#767e89", "#4e5661", "#333a44"] },
 };
+const COMMITS = "#3f74e8";
 const REDUCED = "@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }";
 
 const n = (v) => +v.toFixed(1);
@@ -154,28 +155,18 @@ function renderStats(project, color, theme) {
 const statsText = (p) => `${p.name} ${p.version}: ${num(p.downloads)} downloads, ${num(p.commits)} commits, last release ${day(p.released)}`;
 
 // ── activity ──────────────────────────────────────────────────────────────────
-function renderActivity(data, config, theme) {
-  const H = 300;
+function renderActivity(data, theme) {
+  const H = 262;
   const BASE = 166;
   const c = THEMES[theme];
   const weeks = data.weeks;
   const peak = Math.max(...weeks, 1);
   const step = W / weeks.length;
-  // Projects keep their own colour; everything else, private repositories included, is one grey part.
-  const series = data.projects.filter((p) => config[p.name]).map((p) => ({ name: config[p.name].name ?? p.name, weeks: p.weeks, color: config[p.name].color }));
-  const rest = weeks.map((count, i) => Math.max(0, count - series.reduce((sum, s) => sum + s.weeks[i], 0)));
-  series.push({ name: "Other repositories", weeks: rest, color: c.other });
-
   const bars = weeks.map((count, i) => {
     const x = n(i * step + (step - 11) / 2);
     if (!count) return `<rect x="${x}" y="${BASE - 3}" width="11" height="3" rx="1.5" fill="${c.empty}"/>`;
-    let y = BASE;
-    const parts = series.filter((s) => s.weeks[i]).map((s) => {
-      const h = Math.max(4, (s.weeks[i] / peak) * 110);
-      y -= h;
-      return `<rect x="${x}" y="${n(y)}" width="11" height="${n(Math.max(2, h - 2))}" rx="2" fill="${s.color}"/>`;
-    }).join("");
-    return `<g class="week" style="animation-delay:${(i * 0.045).toFixed(2)}s">${parts}</g>`;
+    const h = Math.max(4, (count / peak) * 110);
+    return `<rect class="week" style="animation-delay:${(i * 0.045).toFixed(2)}s" x="${x}" y="${n(BASE - h)}" width="11" height="${n(h)}" rx="2" fill="${COMMITS}"/>`;
   }).join("");
 
   const monthName = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "Europe/Istanbul" });
@@ -194,22 +185,14 @@ function renderActivity(data, config, theme) {
     lastMonth = month;
   });
 
-  let keyX = 0;
-  const key = series.map((s) => {
-    const total = num(s.weeks.reduce((a, b) => a + b, 0));
-    const out = `<rect x="${n(keyX)}" y="211" width="10" height="10" rx="2" fill="${s.color}"/><text x="${n(keyX + 18)}" y="221">${esc(s.name)} <tspan class="muted">${total}</tspan></text>`;
-    keyX += 18 + (s.name.length + total.length + 1) * 8 + 26;
-    return out;
-  }).join("");
-
   let segmentX = 0;
   let legendX = 0;
   let languages = "";
   data.languages.forEach((l, i) => {
     const w = l.share * W;
     const share = l.share.toLocaleString("en-US", { style: "percent", maximumFractionDigits: 0 });
-    languages += `<rect x="${n(segmentX)}" y="250" width="${n(Math.max(1, w - 3))}" height="8" rx="2" fill="${c.shades[i]}"/>`;
-    languages += `<rect x="${n(legendX)}" y="277" width="10" height="10" rx="2" fill="${c.shades[i]}"/><text x="${n(legendX + 18)}" y="287">${esc(l.name)} <tspan class="muted">${share}</tspan></text>`;
+    languages += `<rect x="${n(segmentX)}" y="212" width="${n(Math.max(1, w - 3))}" height="8" rx="2" fill="${c.shades[i]}"/>`;
+    languages += `<rect x="${n(legendX)}" y="239" width="10" height="10" rx="2" fill="${c.shades[i]}"/><text x="${n(legendX + 18)}" y="249">${esc(l.name)} <tspan class="muted">${share}</tspan></text>`;
     segmentX += w;
     legendX += 18 + (l.name.length + share.length + 1) * 8 + 26;
   });
@@ -228,7 +211,6 @@ function renderActivity(data, config, theme) {
   <text class="muted" x="${W}" y="20" text-anchor="end">${num(data.repos)} repositories, ${num(data.languageCount)} languages</text>
   ${bars}
   ${months}
-  ${key}
   ${languages}
 </svg>
 `;
@@ -263,7 +245,7 @@ export function writeAll(data) {
   const projects = [...data.projects].sort((a, b) => rank(a) - rank(b));
 
   for (const theme of Object.keys(THEMES)) {
-    writeFileSync(join(root, `assets/activity-${theme}.svg`), renderActivity({ ...data, projects }, config, theme));
+    writeFileSync(join(root, `assets/activity-${theme}.svg`), renderActivity(data, theme));
     for (const p of projects) writeFileSync(join(root, `assets/stats-${slug(p.name)}-${theme}.svg`), renderStats(p, config[p.name]?.color ?? THEMES[theme].text, theme));
   }
 
