@@ -17,7 +17,7 @@
     },
     "icon": "rustproof.svg",
     "version": "v1.6",
-    "downloads": 23,
+    "downloads": 31,
     "commits": 16,
     "released": "2026-12-30T07:30:48Z",
     "releases": [
@@ -52,22 +52,22 @@
       "text": "#0b0f14"
     },
     "icon": "android-lab.webp",
-    "version": "v3.4.0",
+    "version": "v3.5.0",
     "downloads": 5,
-    "commits": 27,
-    "released": "2026-12-30T04:44:34Z",
+    "commits": 34,
+    "released": "2026-12-30T10:53:44Z",
     "releases": [
+      {
+        "tag_name": "v3.5.0",
+        "published_at": "2026-12-30T10:53:44Z",
+        "html_url": "https://github.com/0x10e/android-lab/releases/tag/v3.5.0",
+        "body": "The virtual phone now runs the parts most lessons and real apps need, and it runs real Android libraries.\n\n**New on the virtual phone**\n\n- **Screens:** fragments, bottom navigation, tabs, side menu, ViewPager2.\n- **Drawing and motion:** your own views with `Canvas`, `Bitmap`, touch, and `ObjectAnimator` and the other animations.\n- **Background work:** notifications with buttons and replies, services, `BroadcastReceiver`, `AlarmManager`. *Send a system event* tries low battery, airplane mode and similar.\n- **Data:** JSON, Gson, Volley, Retrofit, `ViewModel`, `LiveData` and Room.\n- **Themes:** Material 3, MaterialComponents, AppCompat and your own styles look the way they do on a phone, also in dark mode.\n\n**Libraries window** (`Alt+Shift+L` in the browser, *Android Lab: Libraries* in VS Code)\n\n- Pick a common library from a list, search Google Maven and Maven Central, or paste an `implementation '…'` line. Change versions or remove libraries there. Gradle projects work too.\n- Gson, Volley, Retrofit, Room, Glide, Picasso, Lottie, MPAndroidChart and others run on the virtual phone and go into the APK.\n\n**Also new:** a Bottom Menu App template.\n\n**Install or update the VS Code extension**\n\n1. Download `android-lab.vsix` below.\n2. In VS Code open Extensions (`Ctrl+Shift+X`), click `…` and choose **Install from VSIX…**\n\nYou need JDK 17 or newer. Building APKs needs the Android SDK, and the internet the first time a library is used.\n\n**In the browser:** download the source code belo"
+      },
       {
         "tag_name": "v3.4.0",
         "published_at": "2026-12-30T04:44:34Z",
         "html_url": "https://github.com/0x10e/android-lab/releases/tag/v3.4.0",
         "body": "Apps built with **Android Lab** now install and run like normal Android apps on current Android versions.\n\n**New**\n\n- **Real libraries without Gradle:** AppCompat, Material 3, ConstraintLayout, RecyclerView, Room, Gson, Glide, Retrofit and more are found from your code, downloaded once and added to the APK. Others go into `\"dependencies\"` in `android-project.json`, or as `.jar` / `.aar` files into `libs/`.\n- **Material Activity template:** Material 3 with dark mode, a list, and notes that survive turning the phone.\n- The virtual phone says when an app needs a real device and offers to build the APK.\n- Clear reasons when a phone refuses an installation.\n\n**Fixed**\n\n- On Android 15 and later the title bar covered the first rows of the screen and the gesture bar the last ones.\n- An `AppCompatActivity` or Material view with a plain Android theme stopped the app at the start.\n\n**Install or update the VS Code extension**\n\n1. Download `android-lab.vsix` below.\n2. In VS Code open Extensions (`Ctrl+Shift+X`), click `…` and choose **Install from VSIX…**\n\nYou need JDK 17 or newer. Building APKs needs the Android SDK, and the internet the first time a library is used.\n\n**In the browser:** download the source code below, run `START.bat` (or `node server.js`) and open http://localhost:3456.\n\n**Good to know:** APKs were tested on an Android 17 emulator, not on a physical phone or older versions. They are signed with a debug key, which Google Play does not accept. Kotlin and Compose are not "
-      },
-      {
-        "tag_name": "v3.3.0",
-        "published_at": "2026-12-30T02:58:02Z",
-        "html_url": "https://github.com/0x10e/android-lab/releases/tag/v3.3.0",
-        "body": "The first public release of **Android Lab**: build Android apps in Java without Android Studio, in your browser or in VS Code.\n\n**Install the VS Code extension**\n\n1. Download `android-lab.vsix` below.\n2. In VS Code open Extensions (`Ctrl+Shift+X`), click `…` and choose **Install from VSIX…**\n3. Click the Android Lab icon on the left and create a project.\n\nYou need JDK 17 or newer. The Android SDK is only needed to build APKs.\n\n**In the extension**\n\n- Layout designer, virtual phone, breakpoint debugger, SQLite window and code help from the real `android.jar`\n- Signed APKs without Gradle\n- English and Turkish, following the language of VS Code\n\n**In the browser:** download the source code below, run `START.bat` (or `node server.js`) and open http://localhost:3456.\n\nIf you had the older \"Mobil Uygulamalar Lab\" extension, uninstall it first. The new one has a different id.\n"
       }
     ]
   },
@@ -89,7 +89,7 @@
     },
     "icon": "onyxcolor.webp",
     "version": "v1.5.5",
-    "downloads": 27,
+    "downloads": 28,
     "commits": 15,
     "released": "2026-12-11T03:35:13Z",
     "releases": [

@@ -14,7 +14,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-rustproof-dark.svg">
-  <img src="assets/stats-rustproof-light.svg" width="100%" alt="Rustproof v1.6: 23 downloads, 16 commits, last release 30 Dec">
+  <img src="assets/stats-rustproof-light.svg" width="100%" alt="Rustproof v1.6: 31 downloads, 16 commits, last release 30 Dec">
 </picture>
 
 <a href="https://github.com/0x10e/Rustproof/releases/latest"><img src="assets/button-rustproof.svg" height="44" align="middle" alt="Download v1.6"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/Rustproof)
@@ -27,10 +27,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-android-lab-dark.svg">
-  <img src="assets/stats-android-lab-light.svg" width="100%" alt="android-lab v3.4.0: 5 downloads, 27 commits, last release 30 Dec">
+  <img src="assets/stats-android-lab-light.svg" width="100%" alt="android-lab v3.5.0: 5 downloads, 34 commits, last release 30 Dec">
 </picture>
 
-<a href="https://github.com/0x10e/android-lab/releases/latest"><img src="assets/button-android-lab.svg" height="44" align="middle" alt="Download v3.4.0"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/android-lab)
+<a href="https://github.com/0x10e/android-lab/releases/latest"><img src="assets/button-android-lab.svg" height="44" align="middle" alt="Download v3.5.0"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/android-lab)
 
 <br>
 
@@ -40,7 +40,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-onyxcolor-dark.svg">
-  <img src="assets/stats-onyxcolor-light.svg" width="100%" alt="OnyxColor v1.5.5: 27 downloads, 15 commits, last release 11 Dec">
+  <img src="assets/stats-onyxcolor-light.svg" width="100%" alt="OnyxColor v1.5.5: 28 downloads, 15 commits, last release 11 Dec">
 </picture>
 
 <a href="https://github.com/0x10e/OnyxColor/releases/latest"><img src="assets/button-onyxcolor.svg" height="44" align="middle" alt="Download v1.5.5"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/OnyxColor)
