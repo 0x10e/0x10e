@@ -100,7 +100,7 @@
           "body": "- Karakterin saçı artık kıvırcık değil: kısa, düz ve yana taranmış\n- Listedeki bütün küçük resimler yeni saçla yeniden çizildi\n- Hareketler, kayıtların ve programların aynen kalır\n\n**Kurulum:** `Rustproof.apk` dosyasını telefona indirip dokun. Android 12 ve üstü, 64 bit ARM. Eski sürümün üstüne kurulur, kayıtların kalır.\n"
         }
       ],
-      "downloads": 18,
+      "downloads": 21,
       "commits": 10,
       "weeks": [
         0,
