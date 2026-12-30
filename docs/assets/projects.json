@@ -16,22 +16,22 @@
       "text": "#ffffff"
     },
     "icon": "rustproof.svg",
-    "version": "v1.3.2",
+    "version": "v1.4",
     "downloads": 18,
-    "commits": 8,
-    "released": "2026-12-30T04:55:59Z",
+    "commits": 10,
+    "released": "2026-12-30T06:51:28Z",
     "releases": [
+      {
+        "tag_name": "v1.4",
+        "published_at": "2026-12-30T06:51:28Z",
+        "html_url": "https://github.com/0x10e/Rustproof/releases/tag/v1.4",
+        "body": "- **İngilizce geldi.** Ekranlar, bildirimler ve 679 hareketin anlatımı iki dilde. Ayarlardan seçebilirsin.\n- **Karakter yenilendi.** Bembeyaz ve saçsız. Eklemler bükülürken yamulmuyor, ağırlıklar bedenin içine girmiyor.\n- **Açılış plakaya iniyor.** Logo, Bugün ekranındaki set plakasına dönüşüp kayboluyor.\n- Hammer curl, dambıl skull crusher ve ağırlıklı şınav dahil 16 harekette yamuk duran dambıl ve plakalar düzeldi.\n- Hareket incelemede karakter dönerken büyüyüp küçülmüyor. 2B çizim modu kaldırıldı.\n\n**Kurulum:** `Rustproof.apk` dosyasını indirip aç. Eski sürümün üstüne kurulur, kayıtların kalır.\n\n**English**\n\n- **Now in English.** Screens, notifications and the steps for all 679 exercises, in two languages. Choose in the settings.\n- **New character.** Plain white and bald. Joints bend cleanly and weights stay out of the body.\n- **The opening lands on your plate.** The logo turns into the set plate on the Today screen and disappears.\n- Crooked dumbbells and plates fixed in 16 exercises, including hammer curls, dumbbell skull crushers and the weighted push-up.\n- The character keeps its size while you turn it. The 2D drawing mode is gone.\n"
+      },
       {
         "tag_name": "v1.3.2",
         "published_at": "2026-12-30T04:55:59Z",
         "html_url": "https://github.com/0x10e/Rustproof/releases/tag/v1.3.2",
         "body": "- Karakterin saçı artık kıvırcık değil: kısa, düz ve yana taranmış\n- Listedeki bütün küçük resimler yeni saçla yeniden çizildi\n- Hareketler, kayıtların ve programların aynen kalır\n\n**Kurulum:** `Rustproof.apk` dosyasını telefona indirip dokun. Android 12 ve üstü, 64 bit ARM. Eski sürümün üstüne kurulur, kayıtların kalır.\n"
-      },
-      {
-        "tag_name": "v1.3.1",
-        "published_at": "2026-12-30T02:12:08Z",
-        "html_url": "https://github.com/0x10e/Rustproof/releases/tag/v1.3.1",
-        "body": "- Tek taraflı hareketlerde artık yalnızca çalışan taraf kırmızı: iten kol, basan bacak, yana eğilmede karşı yan karın\n- Yaklaşık 90 hareket, çalışan kasın göründüğü açıdan açılıyor; eğimli preslerde göğsün tamamı boyanıyor\n- Uygulamayı açtıktan sonra ilk harekette kısa süre görünen boş ekran düzeltildi\n\nBu değişiklikler hem 3B karakterde hem 2B çizimde geçerli. Kayıtların ve programların aynen kalır.\n\n**Kurulum:** `Rustproof.apk` dosyasını telefona indirip dokun. Android 12 ve üstü, 64 bit ARM. Eski sürümün üstüne kurulur, kayıtların kalır.\n"
       }
     ]
   },
