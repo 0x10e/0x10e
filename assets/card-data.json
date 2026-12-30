@@ -61,23 +61,23 @@
   "languages": [
     {
       "name": "JavaScript",
-      "share": 0.3939983479007493
+      "share": 0.3765568961426292
     },
     {
       "name": "C#",
-      "share": 0.21588239791194086
+      "share": 0.19326262410716102
+    },
+    {
+      "name": "Java",
+      "share": 0.14267477744860887
     },
     {
       "name": "Python",
-      "share": 0.11142847338503803
-    },
-    {
-      "name": "Kotlin",
-      "share": 0.07356027572522676
+      "share": 0.09975319606849828
     },
     {
       "name": "Other",
-      "share": 0.2051305050770451
+      "share": 0.18775250623310258
     }
   ],
   "projects": [
@@ -100,7 +100,7 @@
           "body": "Apps built with **Android Lab** now install and run like normal Android apps on current Android versions.\n\n**New**\n\n- **Real libraries without Gradle:** AppCompat, Material 3, ConstraintLayout, RecyclerView, Room, Gson, Glide, Retrofit and more are found from your code, downloaded once and added to the APK. Others go into `\"dependencies\"` in `android-project.json`, or as `.jar` / `.aar` files into `libs/`.\n- **Material Activity template:** Material 3 with dark mode, a list, and notes that survive turning the phone.\n- The virtual phone says when an app needs a real device and offers to build the APK.\n- Clear reasons when a phone refuses an installation.\n\n**Fixed**\n\n- On Android 15 and later the title bar covered the first rows of the screen and the gesture bar the last ones.\n- An `AppCompatActivity` or Material view with a plain Android theme stopped the app at the start.\n\n**Install or update the VS Code extension**\n\n1. Download `android-lab.vsix` below.\n2. In VS Code open Extensions (`Ctrl+Shift+X`), click `…` and choose **Install from VSIX…**\n\nYou need JDK 17 or newer. Building APKs needs the Android SDK, and the internet the first time a library is used.\n\n**In the browser:** download the source code below, run `START.bat` (or `node server.js`) and open http://localhost:3456.\n\n**Good to know:** APKs were tested on an Android 17 emulator, not on a physical phone or older versions. They are signed with a debug key, which Google Play does not accept. Kotlin and Compose are not "
         }
       ],
-      "downloads": 5,
+      "downloads": 6,
       "commits": 34,
       "weeks": [
         0,
