@@ -1,7 +1,7 @@
 # Profil istatistikleri
 
 `generate.mjs`, GitHub'dan güncel verileri alır; `assets/card-data.json`,
-README'nin açık ve koyu temalı görsellerini (`assets/header-*.svg`, `assets/stats-*.svg`, `assets/activity-*.svg`),
+README görsellerini (`assets/header.svg`, `assets/button-*.svg`, açık ve koyu temalı `assets/stats-*.svg` ile `assets/activity-*.svg`),
 README'deki proje listesini ve sitenin kullandığı `docs/assets/projects.json` dosyasını üretir.
 `build-card.mjs` yalnızca kayıtlı veriyi yeniden çizer; GitHub verilerini yenilemez.
 

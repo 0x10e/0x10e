@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- The profile README is in English, including the labels in the charts. Its header is now the filled hexagon tunnel of the site, and links and downloads are hexagon buttons in the project colours (`button-*.svg`).
 - Redesigned the whole site. The first screen is a moving hexagon tunnel that follows the pointer and the bass of the music. Scrolling opens every project full screen out of a hexagon, with moving screens: Rustproof and Android Lab play their recordings, OnyxColor has a saturation slider that recolours the panel, OnyxDPI splits passing packets.
 - One layout replaces the two random ones and the entry curtain; music starts only from the play button. The previous site is kept in the git tag `backup-2026-12-30-hexagon-site`.
 - Projects on the site have Turkish and English texts and colours in `scripts/projects.json`. New projects appear by themselves with a default scene.

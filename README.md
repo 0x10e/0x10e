@@ -1,71 +1,68 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="0x10e">
-</picture>
+<a href="https://0x10e.github.io/0x10e/"><img src="assets/header.svg" width="100%" alt="0x10e"></a>
 
-### Android ve Windows için uygulamalar geliştiriyorum.
+### I build apps for Android and Windows.
 
-[Site](https://0x10e.github.io/0x10e/) &nbsp;&nbsp; [Discord](https://discord.com/users/558968680160034817) &nbsp;&nbsp; [YouTube](https://www.youtube.com/@Efes57) &nbsp;&nbsp; [Steam](https://steamcommunity.com/profiles/76561199049609011/)
+<a href="https://0x10e.github.io/0x10e/"><img src="assets/button-site.svg" height="44" alt="Site"></a> <a href="https://discord.com/users/558968680160034817"><img src="assets/button-discord.svg" height="44" alt="Discord"></a> <a href="https://www.youtube.com/@Efes57"><img src="assets/button-youtube.svg" height="44" alt="YouTube"></a> <a href="https://steamcommunity.com/profiles/76561199049609011/"><img src="assets/button-steam.svg" height="44" alt="Steam"></a>
 
-## Projeler
+## Projects
 
 <!-- projeler: scripts/card.mjs yazar -->
 
-<a href="https://github.com/0x10e/Rustproof"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cover-rustproof.webp"><img src="assets/cover-rustproof-anim.webp" width="100%" alt="Rustproof: antrenman ekranı, dönen squat karakteri ve hareket kütüphanesi"></picture></a>
+<a href="https://github.com/0x10e/Rustproof"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cover-rustproof.webp"><img src="assets/cover-rustproof-anim.webp" width="100%" alt="Rustproof: workout screen, a rotating squat character and the exercise library"></picture></a>
 
-**Android için antrenman takibi.** Yaptığın her set plakanı doldurur, kaçırdığın gün plakan paslanır. 679 canlandırmalı hareket içerir; reklam ve hesap yoktur.
+**Workout tracker for Android.** Every set fills a slice of your plate; miss a day and the plate rusts. 679 animated exercises, no ads, no account.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-rustproof-dark.svg">
-  <img src="assets/stats-rustproof-light.svg" width="100%" alt="Rustproof v1.3.1: 14 indirme, 6 commit, son sürüm 30 Ara">
+  <img src="assets/stats-rustproof-light.svg" width="100%" alt="Rustproof v1.3.1: 14 downloads, 6 commits, last release 30 Dec">
 </picture>
 
-[v1.3.1 sürümünü indir](https://github.com/0x10e/Rustproof/releases/latest) &nbsp;&nbsp; [Kaynak kodu](https://github.com/0x10e/Rustproof)
+<a href="https://github.com/0x10e/Rustproof/releases/latest"><img src="assets/button-rustproof.svg" height="44" align="middle" alt="Download v1.3.1"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/Rustproof)
 
 <br>
 
-<a href="https://github.com/0x10e/android-lab"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cover-android-lab.webp"><img src="assets/cover-android-lab-anim.webp" width="100%" alt="Android Lab: ekrana düğme sürükleniyor, uygulama sanal telefonda çalışıyor"></picture></a>
+<a href="https://github.com/0x10e/android-lab"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cover-android-lab.webp"><img src="assets/cover-android-lab-anim.webp" width="100%" alt="Android Lab: a button is dragged onto the screen and the app runs on the virtual phone"></picture></a>
 
-**Android Studio olmadan Android uygulaması.** Ekranı sürükleyerek tasarla, Java yaz, sanal telefonda çalıştır ve imzalı APK üret. Tarayıcıda veya VS Code'da çalışır.
+**Android apps without Android Studio.** Design a screen by dragging, write Java, run it on a virtual phone and build a signed APK. Works in the browser or in VS Code.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-android-lab-dark.svg">
-  <img src="assets/stats-android-lab-light.svg" width="100%" alt="android-lab v3.4.0: 2 indirme, 26 commit, son sürüm 30 Ara">
+  <img src="assets/stats-android-lab-light.svg" width="100%" alt="android-lab v3.4.0: 2 downloads, 26 commits, last release 30 Dec">
 </picture>
 
-[v3.4.0 sürümünü indir](https://github.com/0x10e/android-lab/releases/latest) &nbsp;&nbsp; [Kaynak kodu](https://github.com/0x10e/android-lab)
+<a href="https://github.com/0x10e/android-lab/releases/latest"><img src="assets/button-android-lab.svg" height="44" align="middle" alt="Download v3.4.0"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/android-lab)
 
 <br>
 
-<a href="https://github.com/0x10e/OnyxColor"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cover-onyxcolor.webp"><img src="assets/cover-onyxcolor-anim.webp" width="100%" alt="OnyxColor: doygunluk ayarı %0 ile %300 arasında gidip gelirken renkler değişiyor"></picture></a>
+<a href="https://github.com/0x10e/OnyxColor"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cover-onyxcolor.webp"><img src="assets/cover-onyxcolor-anim.webp" width="100%" alt="OnyxColor: colours change while saturation moves between 0% and 300%"></picture></a>
 
-**Windows için ekran rengi ayarı.** Renk doygunluğunu %0 ile %300 arasında, her monitör veya oyun için ayrı ayarlar. NVIDIA, AMD ve Intel ekran kartlarında çalışır.
+**Display colour control for Windows.** Sets colour saturation from 0% to 300%, separately for each monitor or game. Works on NVIDIA, AMD and Intel graphics.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-onyxcolor-dark.svg">
-  <img src="assets/stats-onyxcolor-light.svg" width="100%" alt="OnyxColor v1.5.5: 27 indirme, 14 commit, son sürüm 11 Ara">
+  <img src="assets/stats-onyxcolor-light.svg" width="100%" alt="OnyxColor v1.5.5: 27 downloads, 14 commits, last release 11 Dec">
 </picture>
 
-[v1.5.5 sürümünü indir](https://github.com/0x10e/OnyxColor/releases/latest) &nbsp;&nbsp; [Kaynak kodu](https://github.com/0x10e/OnyxColor)
+<a href="https://github.com/0x10e/OnyxColor/releases/latest"><img src="assets/button-onyxcolor.svg" height="44" align="middle" alt="Download v1.5.5"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/OnyxColor)
 
 <br>
 
-<a href="https://github.com/0x10e/OnyxDPI"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cover-onyxdpi.webp"><img src="assets/cover-onyxdpi-anim.webp" width="100%" alt="OnyxDPI: paketler telefondan parçalara bölünerek çıkıyor"></picture></a>
+<a href="https://github.com/0x10e/OnyxDPI"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cover-onyxdpi.webp"><img src="assets/cover-onyxdpi-anim.webp" width="100%" alt="OnyxDPI: packets leave the phone split into pieces"></picture></a>
 
-**Android için sunucusuz DPI aşımı.** Trafiğini uzak bir sunucudan geçirmez, her şey telefonda olur. Root gerektirmez.
+**Serverless DPI bypass for Android.** Your traffic never goes through a remote server; everything happens on the phone. No root needed.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-onyxdpi-dark.svg">
-  <img src="assets/stats-onyxdpi-light.svg" width="100%" alt="OnyxDPI v1.0.13: 31 indirme, 18 commit, son sürüm 12 Ara">
+  <img src="assets/stats-onyxdpi-light.svg" width="100%" alt="OnyxDPI v1.0.13: 31 downloads, 18 commits, last release 12 Dec">
 </picture>
 
-[v1.0.13 sürümünü indir](https://github.com/0x10e/OnyxDPI/releases/latest) &nbsp;&nbsp; [Kaynak kodu](https://github.com/0x10e/OnyxDPI)
+<a href="https://github.com/0x10e/OnyxDPI/releases/latest"><img src="assets/button-onyxdpi.svg" height="44" align="middle" alt="Download v1.0.13"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/OnyxDPI)
 
 <!-- /projeler -->
 
-## Etkinlik
+## Activity
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
-  <img src="assets/activity-light.svg" width="100%" alt="Son 52 haftanın commit grafiği ve kullandığım diller">
+  <img src="assets/activity-light.svg" width="100%" alt="Commits per week for the last 52 weeks and the languages I use">
 </picture>
