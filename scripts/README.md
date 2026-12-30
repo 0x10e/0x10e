@@ -34,7 +34,7 @@ Kartı kaydetmek için iş akışının kendi `GITHUB_TOKEN` anahtarı kullanıl
 ## Diğer depolardaki commitlerle yenileme
 
 `scripts/profile-refresh.yml` dosyasını diğer depoların varsayılan dalına
-`.github/workflows/profile-refresh.yml` olarak ekleyin. Her push bu küçük işi
+`.github/workflows/profile-refresh.yml` olarak ekleyin. Her push ve yayımlanan her sürüm (release) bu küçük işi
 çalıştırır; iş de profil deposundaki `profile-stats.yml` işini başlatır.
 Her kaynak depoya `PROFILE_REFRESH_TOKEN` adlı Actions sırrı eklenmelidir.
 Bu anahtar için yalnızca `0x10e/0x10e` deposuna **Actions: Read and write**

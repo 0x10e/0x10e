@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- The README refreshes right after a release or a push in Rustproof, Android Lab, OnyxColor and OnyxDPI (`scripts/profile-refresh.yml`).
 - The site shows a new release within a minute; an older kept answer is only used when GitHub does not answer. Open pages look again by themselves.
 - The commit chart in the README no longer lists the projects, so new projects cannot overflow it.
 - Removed the colour game and the name rings from the site.
