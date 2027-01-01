@@ -56,6 +56,32 @@
 
 <a href="https://github.com/0x10e/OnyxDPI/releases/latest"><img src="assets/button-onyxdpi.svg" height="44" align="middle" alt="Download v1.0.14"></a> &nbsp;&nbsp; <a href="https://github.com/0x10e/OnyxDPI"><img src="assets/button-github.svg" height="44" align="middle" alt="Source code"></a>
 
+<br>
+
+<a href="https://github.com/0x10e/edgewise"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cover-edgewise.webp"><img src="assets/cover-edgewise-anim.webp" width="100%" alt="Edgewise: the bar at the edge of the screen and a window with files and folder sizes"></picture></a>
+
+**A new taskbar and file window for Windows.** Islands at any edge of the screen, files with folder sizes and a quick preview, search in milliseconds. Built on Smooth by fursonek.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-edgewise-dark.svg">
+  <img src="assets/stats-edgewise-light.svg" width="100%" alt="edgewise v0.8.0: 0 downloads, 10 commits, last release 1 Jan">
+</picture>
+
+<a href="https://github.com/0x10e/edgewise/releases/latest"><img src="assets/button-edgewise.svg" height="44" align="middle" alt="Download v0.8.0"></a> &nbsp;&nbsp; <a href="https://github.com/0x10e/edgewise"><img src="assets/button-github.svg" height="44" align="middle" alt="Source code"></a>
+
+<br>
+
+### [Umbrify](https://github.com/0x10e/Umbrify)
+
+An unofficial, native Spotify client in Rust for Windows, Linux and macOS, with themes, interface modes and extensions
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-umbrify-dark.svg">
+  <img src="assets/stats-umbrify-light.svg" width="100%" alt="Umbrify v0.10.0: 0 downloads, 1 commits, last release 1 Jan">
+</picture>
+
+<a href="https://github.com/0x10e/Umbrify/releases/latest"><img src="assets/button-umbrify.svg" height="44" align="middle" alt="Download v0.10.0"></a> &nbsp;&nbsp; <a href="https://github.com/0x10e/Umbrify"><img src="assets/button-github.svg" height="44" align="middle" alt="Source code"></a>
+
 <!-- /projects -->
 
 ## Activity
