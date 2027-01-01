@@ -1,9 +1,9 @@
 {
-  "commits": 557,
-  "recent": 206,
-  "repos": 32,
-  "privateRepos": 27,
-  "languageCount": 15,
+  "commits": 583,
+  "recent": 232,
+  "repos": 33,
+  "privateRepos": 28,
+  "languageCount": 16,
   "weeks": [
     0,
     0,
@@ -56,28 +56,28 @@
     53,
     63,
     0,
-    68
+    94
   ],
   "languages": [
     {
+      "name": "Rust",
+      "share": 0.4793367581400144
+    },
+    {
       "name": "JavaScript",
-      "share": 0.3751135063256702
+      "share": 0.19710721716986587
     },
     {
       "name": "C#",
-      "share": 0.19252182422673764
+      "share": 0.10101794977815957
     },
     {
       "name": "Java",
-      "share": 0.1421278871299989
-    },
-    {
-      "name": "Python",
-      "share": 0.09937082955525867
+      "share": 0.07457579327352011
     },
     {
       "name": "Other",
-      "share": 0.19086595276233465
+      "share": 0.14796228163843994
     }
   ],
   "projects": [
