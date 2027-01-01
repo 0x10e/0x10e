@@ -1,61 +1,27 @@
-# Profil istatistikleri
+# Profile statistics
 
-`generate.mjs`, GitHub'dan güncel verileri alır; `assets/card-data.json`,
-README görsellerini (`assets/header.svg`, `assets/button-*.svg`, açık ve koyu temalı `assets/stats-*.svg` ile `assets/activity-*.svg`),
-README'deki proje listesini ve sitenin kullandığı `docs/assets/projects.json` ile `docs/assets/activity.json` dosyalarını üretir.
-`build-card.mjs` yalnızca kayıtlı veriyi yeniden çizer; GitHub verilerini yenilemez.
+`generate.mjs` reads the current data from GitHub and writes `assets/card-data.json`, the README images (`assets/header.svg`, `assets/button-*.svg`, and `assets/stats-*.svg` and `assets/activity-*.svg` for the light and dark theme), the project list in the README, and `docs/assets/projects.json` and `docs/assets/activity.json` for the site. `build-card.mjs` only draws the saved data again.
 
-## Projeler
+## Projects
 
-Sürüm (release) yayımlamış her herkese açık depo listeye kendiliğinden girer; sürüm, indirme, commit ve
-son 30 gün grafiği GitHub'dan okunur. README'de `<!-- projeler: ... -->` ile `<!-- /projeler -->` arası her
-çalışmada yeniden yazılır, orayı elle değiştirmeyin.
+Every public repository with a release joins the list by itself. Version, downloads, commits and the chart of the last 30 days come from GitHub. The part of the README between `<!-- projects: ... -->` and `<!-- /projects -->` is rewritten on every run, so do not edit it by hand.
 
-Sıra, renk, kapak, simge ve metinler `scripts/projects.json` içindedir. Simgeler (`icon`, `docs/assets/img/projects/`)
-README başlığında ve sitenin ilk ekranında da görünür. Orada olmayan bir proje ad, GitHub
-açıklaması ve sayılarla gösterilir. Kapak için `assets/<cover>-anim.webp` ve hareketsiz `assets/<cover>.webp`,
-sitedeki hareketli sahne için `docs/assets/js/projects.js` içindeki `SCENES` listesine kayıt ekleyin.
+Order, colours, covers, icons and texts are in `scripts/projects.json`. A project that is not in there is shown with its name, GitHub description and numbers. The icons (`icon`, in `docs/assets/img/projects/`) also appear in the README header and on the first screen of the site. A cover needs `assets/<cover>-anim.webp` and a still `assets/<cover>.webp`. For a moving scene on the site, add an entry to `SCENES` in `docs/assets/js/projects.js`.
 
-## Otomatik yenileme
+## Automatic updates
 
-`.github/workflows/profile-stats.yml`, profil deposunun `main` dalına commit
-geldiğinde veya başka bir depodan tetiklendiğinde çalışır ve güncel kartı
-`main` dalına commit olarak kaydeder. Her 15 dakikada bir ek kontrol yapılır; sayılar değişmediyse commit oluşmaz.
-Actions sayfasındaki **Profil istatistiklerini güncelle → Run workflow**
-ile elle başlatılabilir. GitHub zamanlanmış işleri yoğunlukta geciktirebilir.
+`.github/workflows/profile-stats.yml` runs on every push to `main` and when another repository starts it, and commits the new images to `main`. It is also scheduled every 15 minutes, though GitHub often delays scheduled runs. Without changed numbers there is no commit. To start it by hand, use **Update profile statistics → Run workflow** on the Actions page.
 
-Depo ayarlarında **Secrets and variables → Actions → New repository secret**
-altına `PROFILE_STATS_TOKEN` ekleyin. Yalnızca herkese açık depolar okunur;
-özel depolara erişim gerekmez. Anahtarı dosyaya veya commit'e yazmayın.
-Kartı kaydetmek için iş akışının kendi `GITHUB_TOKEN` anahtarı kullanılır.
+It needs the secret `PROFILE_STATS_TOKEN` (**Secrets and variables → Actions → New repository secret**). Only public repositories are read, so the token needs no access to private ones. Never write it into a file or commit. The images are committed with the workflow's own `GITHUB_TOKEN`, which does not start the workflow again.
 
-## Diğer depolardaki commitlerle yenileme
+## Updates from other repositories
 
-`scripts/profile-refresh.yml` dosyasını diğer depoların varsayılan dalına
-`.github/workflows/profile-refresh.yml` olarak ekleyin. Her push ve yayımlanan her sürüm (release) bu küçük işi
-çalıştırır; iş de profil deposundaki `profile-stats.yml` işini başlatır.
-Her kaynak depoya `PROFILE_REFRESH_TOKEN` adlı Actions sırrı eklenmelidir.
-Bu anahtar için yalnızca `0x10e/0x10e` deposuna **Actions: Read and write**
-izni olan ayrı bir fine-grained PAT yeterlidir; diğer depoların koduna erişmesi gerekmez.
-Yeni oluşturulan depolara da aynı dosya ve sır eklenmelidir.
+Copy `scripts/profile-refresh.yml` to `.github/workflows/profile-refresh.yml` on the default branch of the other repository. Every push and every published release then starts `profile-stats.yml` here. Each of those repositories needs the Actions secret `PROFILE_REFRESH_TOKEN`: a fine-grained token with **Actions: Read and write** for `0x10e/0x10e` only. New repositories need the same file and secret.
 
-Önce profil deposundaki iş akışı ve `PROFILE_STATS_TOKEN`, ardından kaynak
-depolardaki sırlar ve tetikleyiciler kurulmalıdır. İlk toplu kurulumdaki istekler
-merkezi iş kuyruğunda birleştirilebilir. GitHub'ın iş kuyruğu ve görsel önbelleği nedeniyle
-kartın görünür biçimde değişmesi biraz gecikebilir.
+Several requests at once are merged by the queue. GitHub caches images, so a change can take a little while to show.
 
-Profil kartının otomatik commit'i `GITHUB_TOKEN` ile gönderildiği için kendisini
-yeniden tetiklemez. Birden fazla depodan eşzamanlı istek gelirse merkezi iş
-kuyruğu bunları birleştirerek son veriyi yeniden hesaplar.
+## What is counted
 
-## Sayıların kapsamı ve yerel kontrol
+Public repositories of the account that are not forks; private ones are in no number. Commits are those on the default branches, without the automatic commits of this script, so the number differs from GitHub's contribution calendar. The charts use the dates of these commits. The activity chart shows this year in front of last year and moves to a new year by itself.
 
-Fork olmayan, hesaba ait ve herkese açık depolar sayılır; özel depolar hiçbir sayıya girmez. Commit sayısı bu depoların varsayılan
-dallarındaki tüm commitleri kapsar (bu betiğin otomatik commitleri hariç); GitHub katkı takvimiyle aynı ölçüm değildir.
-Başka bir dala gönderilen commit, varsayılan dala birleştiğinde sayıya eklenir.
-Son 30 gün grafiği ile bu yılı geçen yılla karşılaştıran grafik bu commitlerin tarihlerinden hesaplanır.
-Yeni yılda grafik kendiliğinden o yıla geçer.
-
-GitHub CLI ile giriş yaptıktan sonra `node scripts/generate.mjs` verileri yeniler.
-`PROFILE_OWNER` verilmezse `0x10e` kullanılır. `node scripts/build-card.mjs`
-GitHub'a bağlanmadan aynı veriden kartın yeniden üretilebildiğini kontrol eder.
+With the GitHub CLI signed in, `node scripts/generate.mjs` updates everything locally. `PROFILE_OWNER` is `0x10e` unless set.

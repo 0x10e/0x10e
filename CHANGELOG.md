@@ -1,8 +1,9 @@
-# Değişiklik günlüğü
+# Changelog
 
 ## 2027-01-01
 
 - New look for the README and the site: no more hexagons. The README header and the first screen of the site show the name next to the gliding icons of the apps, drawn as vectors (`docs/assets/img/projects/*.svg`). Buttons, slider thumbs and commits are squircles.
+- The site, its documentation and the workflow names are in English only; release notes show their English part.
 - Removed the music player with its songs and the terminal from the site.
 - Link, download and source code buttons have icons and more space between them.
 - The site uses ink, paper and one blue; other colours belong to the projects. The shapes on click and the bouncing bars are gone.
@@ -40,8 +41,8 @@
 
 ## 2026-12-13
 
-- Toplu tetiklemede kuyruktaki işlerin eski kart sürümünden başlayıp çakışması giderildi; güncel `main` kart üretilmeden önce alınıyor.
-- Profil kartındaki depo, commit, dil ve etkinlik verileri için commit sonrası otomatik yenileme ve altı saatlik ek kontrol eklendi.
-- Diğer depolardan profil kartını yenileyen küçük GitHub Actions tetikleyicisi ve ayrı erişim anahtarı kurulumu eklendi.
-- GitHub sorgusu profil sahibine bağlandı; depo listesi 100 kayıtla sınırlı kalmayacak şekilde sayfalandırıldı.
-- Profil verileri güncellendi; özel depoların okunması için gereken anahtar ve sayaçların kapsamı belgelendi.
+- Fixed queued runs that started from an old version of the card and collided; the newest `main` is pulled before the card is made.
+- The repository, commit, language and activity data of the profile card refresh after a commit, with another check every six hours.
+- Added a small GitHub Actions trigger that refreshes the profile card from other repositories, with its own access token.
+- The GitHub query is tied to the profile owner, and the repository list is paged so it does not stop at 100.
+- Updated the profile data; documented the token for private repositories and what the counters include.

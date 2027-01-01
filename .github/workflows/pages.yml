@@ -1,4 +1,4 @@
-name: Siteyi yayımla ve Discord profilini eşitle
+name: Publish the site and sync the Discord profile
 
 on:
   push:
@@ -31,13 +31,13 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - name: Discord profilini indir
+      - name: Download the Discord profile
         id: discord
         continue-on-error: true
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
         run: node scripts/sync-discord-profile.mjs
-      - name: Zamanlanmış eşitlemede API yanıtını kontrol et
+      - name: Check the API answer of a scheduled sync
         if: github.event_name == 'schedule' && steps.discord.outcome != 'success'
         run: exit 1
       - uses: actions/upload-pages-artifact@v5.0.0

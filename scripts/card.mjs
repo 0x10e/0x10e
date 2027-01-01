@@ -244,8 +244,8 @@ export function writeAll(data) {
 
   const path = join(root, "README.md");
   const readme = readFileSync(path, "utf8").replace(/\r\n/g, "\n");
-  const marked = /(<!-- projeler: scripts\/card\.mjs yazar -->\n)[\s\S]*(\n<!-- \/projeler -->)/;
-  if (!marked.test(readme)) throw new Error("README.md içinde proje bölümü işaretleri bulunamadı");
+  const marked = /(<!-- projects: written by scripts\/card\.mjs -->\n)[\s\S]*(\n<!-- \/projects -->)/;
+  if (!marked.test(readme)) throw new Error("README.md has no markers for the projects");
   const sections = projects.map((p) => readmeSection(p, config[p.name])).join("\n<br>\n\n");
   writeFileSync(path, readme.replace(marked, (_, start, end) => `${start}\n${sections}${end}`));
 
@@ -253,7 +253,7 @@ export function writeAll(data) {
     id: slug(p.name),
     name: config[p.name]?.name ?? p.name,
     url: `https://github.com/0x10e/${p.name}`,
-    title: config[p.name]?.title ?? { tr: p.description, en: p.description },
+    title: config[p.name]?.title ?? { en: p.description },
     text: config[p.name]?.text ?? null,
     panel: config[p.name]?.panel ?? null,
     icon: config[p.name]?.icon ?? null,

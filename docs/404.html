@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,16 +20,7 @@
 </head>
 <body>
   <h1 aria-label="404">0x194</h1>
-  <p id="text">Bu sayfa yok.</p>
-  <a id="home" href="/0x10e/">Ana sayfaya dön</a>
-  <script>
-    try {
-      if (localStorage.getItem('0x10e_lang') === 'en') {
-        document.documentElement.lang = 'en';
-        document.getElementById('text').textContent = 'This page does not exist.';
-        document.getElementById('home').textContent = 'Go to the home page';
-      }
-    } catch (_) { /* storage can be blocked */ }
-  </script>
+  <p id="text">This page does not exist.</p>
+  <a id="home" href="/0x10e/">Go to the home page</a>
 </body>
 </html>

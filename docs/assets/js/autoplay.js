@@ -53,12 +53,10 @@
   }
 
   function label() {
-    button.dataset.tr = site.auto ? 'Durdur' : 'Oynat';
-    button.dataset.en = site.auto ? 'Stop' : 'Autoplay';
-    button.textContent = button.dataset[site.lang];
+    button.textContent = site.auto ? 'Stop' : 'Autoplay';
     button.setAttribute('aria-pressed', String(site.auto));
     note.hidden = !site.auto;
-    note.textContent = byButton ? site.t('Kendi kendine oynuyor. Durdurmak için tıkla.', 'Playing by itself. Click to stop.') : site.t('Kendi kendine oynuyor. Durdurmak için fareyi oynat.', 'Playing by itself. Move the mouse to stop.');
+    note.textContent = byButton ? 'Playing by itself. Click to stop.' : 'Playing by itself. Move the mouse to stop.';
   }
 
   button.addEventListener('click', (e) => { if (e.isTrusted || !site.auto) set(!site.auto, true); });
@@ -78,7 +76,6 @@
       if (!site.auto) wait();
     }, { passive: true });
   }
-  document.addEventListener('language', label);
   document.addEventListener('deck', () => { button.hidden = !site.deck.open; wait(); });
   addEventListener('resize', () => { if (site.deck) button.hidden = !site.deck.open; });
   label();

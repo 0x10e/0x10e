@@ -41,7 +41,6 @@ svg { display: block; fill: currentColor; }
 .cut.solid:hover { background: #d5dbe6; }
 
 .top { position: fixed; inset: 20px 20px auto; z-index: 20; display: flex; justify-content: space-between; pointer-events: none; }
-#languageButton { margin-left: auto; }
 .top > * { pointer-events: auto; }
 .top .cut { font-size: 16px; padding-block: 10px; }
 .top .cut:not([aria-pressed=true]) { background: #2c303a; }

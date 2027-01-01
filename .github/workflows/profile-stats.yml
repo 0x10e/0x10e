@@ -1,4 +1,4 @@
-name: Profil istatistiklerini güncelle
+name: Update profile statistics
 
 on:
   push:
@@ -22,18 +22,18 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           ref: main
-      - name: GitHub verilerinden kartı oluştur
+      - name: Build the images from GitHub data
         env:
           GH_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
           PROFILE_OWNER: ${{ github.repository_owner }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            echo '::error::Özel depoları okuyabilen PROFILE_STATS_TOKEN depo sırrını ekleyin. Kurulum: scripts/README.md'
+            echo '::error::Add the repository secret PROFILE_STATS_TOKEN. Setup: scripts/README.md'
             exit 1
           fi
           git pull --ff-only origin main
           node scripts/generate.mjs
-      - name: Güncel kartı kaydet
+      - name: Save the new images
         run: |
           git config user.name "Efes"
           git config user.email "202378287+0x10e@users.noreply.github.com"

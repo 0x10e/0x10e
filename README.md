@@ -4,7 +4,7 @@
 
 ## Projects
 
-<!-- projeler: scripts/card.mjs yazar -->
+<!-- projects: written by scripts/card.mjs -->
 
 <a href="https://github.com/0x10e/Rustproof"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cover-rustproof.webp"><img src="assets/cover-rustproof-anim.webp" width="100%" alt="Rustproof: workout screen, a rotating squat character and the exercise library"></picture></a>
 
@@ -56,7 +56,7 @@
 
 <a href="https://github.com/0x10e/OnyxDPI/releases/latest"><img src="assets/button-onyxdpi.svg" height="44" align="middle" alt="Download v1.0.14"></a> &nbsp;&nbsp; <a href="https://github.com/0x10e/OnyxDPI"><img src="assets/button-github.svg" height="44" align="middle" alt="Source code"></a>
 
-<!-- /projeler -->
+<!-- /projects -->
 
 ## Activity
 

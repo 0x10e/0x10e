@@ -1,13 +1,13 @@
-# 0x10e kişisel sitesi
+# The site of 0x10e
 
-[Canlı site](https://0x10e.github.io/0x10e/)
+[Live site](https://0x10e.github.io/0x10e/)
 
-Projeler `assets/projects.json` dosyasından gelir; bu dosyayı `scripts/card.mjs` yazar. Sırayı, renkleri ve metinleri `scripts/projects.json` içinde değiştir. Her projenin hareketli sahnesi `assets/js/projects.js` içindeki `SCENES` listesinde, görselleri `assets/scenes/` klasöründedir. Sahnesi olmayan proje iç içe squircle şekilleriyle gösterilir.
+The projects come from `assets/projects.json`, which `scripts/card.mjs` writes. Change their order, colours and texts in `scripts/projects.json`. The moving scene of each project is in the `SCENES` list of `assets/js/projects.js`, its images in `assets/scenes/`. A project without a scene gets nested squircles.
 
-Commit kareleri `assets/activity.json` dosyasından gelir; onu da `scripts/card.mjs` yazar.
+The commits come from `assets/activity.json`, also written by `scripts/card.mjs`.
 
-Her bölümün açılış efekti `assets/js/effects.js` içindedir; hangi bölümün hangisini kullandığı `assets/js/deck.js` içindeki `EFFECT` listesinde yazar. Site 40 saniye dokunulmazsa kendi kendine oynar (`assets/js/autoplay.js`).
+The opening effect of each section is in `assets/js/effects.js`; the `EFFECT` list in `assets/js/deck.js` says which section uses which. After 40 seconds without input the site plays by itself (`assets/js/autoplay.js`).
 
-GitHub Actions altı saatte bir Discord profil resmini ve herkese açık profil verisini indirir. Lanyard canlı durumu ve etkinliği sağlar. Discord bannerının da otomatik eşitlenebilmesi için isteğe bağlı olarak `DISCORD_BOT_TOKEN` adlı GitHub Actions sırrına bir Discord bot anahtarı eklenebilir. Lanyard banner bilgisi vermediğinde sağlanan görsel kullanılır.
+GitHub Actions downloads the Discord picture and public profile every six hours. Lanyard gives the live status and activity. To keep the Discord banner in sync too, add a Discord bot token as the Actions secret `DISCORD_BOT_TOKEN`; without it a fallback image is used when Lanyard gives no banner.
 
-Sitenin ilk sürümünün özgün tasarımı ve kaynak kodu [Zodi4c (zodi4ctvn)](https://github.com/zodi4ctvn) tarafından oluşturuldu. Bu kişisel uyarlama [kaynak deponun koşulları](./LICENSE) kapsamında yayımlanır.
+The original design and source code of the first version of the site were made by [Zodi4c (zodi4ctvn)](https://github.com/zodi4ctvn). This personal adaptation is published under [the terms of the source repository](./LICENSE).

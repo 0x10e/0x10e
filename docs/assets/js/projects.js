@@ -58,11 +58,10 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
         const light = innerWidth <= 820 ? 3 : 13; // on phones the text lies on the yellow bands too
         strips.forEach((s, i) => { s.style.background = `hsl(${HUES[i]} ${(v * 84).toFixed(1)}% ${(25 + v * (i > 7 ? light : 17)).toFixed(1)}%)`; });
         shot.style.filter = `saturate(${(v * 1.4).toFixed(2)})`;
-        output.textContent = site.lang === 'en' ? `${slider.value}%` : `%${slider.value}`;
+        output.textContent = `${slider.value}%`;
         slider.style.setProperty('--fill', `${v * 100}%`);
       };
-      const translate = () => { caption.textContent = site.t('Doygunluğu değiştir', 'Change the saturation'); paint(); };
-      document.addEventListener('language', translate);
+      const translate = () => { caption.textContent = 'Change the saturation'; paint(); };
       translate();
       let own = !site.reduced; // moves by itself until someone takes the slider
       if (site.reduced) { slider.value = 240; paint(); }
@@ -158,18 +157,17 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
     if (!SCENES[project.id]) for (let i = 7; i > 0; i--) { const ring = el('i', 'ring'); ring.style.setProperty('--i', i); scene.append(ring); }
 
     const translate = () => {
-      lead.textContent = project.title[site.lang];
-      text.textContent = project.text?.[site.lang] ?? '';
-      download.textContent = site.t(`${project.version} sürümünü indir`, `Download ${project.version}`);
-      source.textContent = site.t('Kaynak kodu', 'Source code');
-      const released = new Date(project.released).toLocaleDateString(site.lang === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', year: site.yearIfOld(project.released) });
+      lead.textContent = project.title.en;
+      text.textContent = project.text?.en ?? '';
+      download.textContent = `Download ${project.version}`;
+      source.textContent = 'Source code';
+      const released = new Date(project.released).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: site.yearIfOld(project.released) });
       facts.replaceChildren(...[
-        [site.number(project.downloads), site.t('indirme', 'downloads')],
-        [site.number(project.commits), site.t('commit', 'commits')],
-        [released, site.t('son sürüm', 'last release')],
+        [site.number(project.downloads), 'downloads'],
+        [site.number(project.commits), 'commits'],
+        [released, 'last release'],
       ].map(([value, name]) => { const row = el('div'); row.append(el('dt', '', name), el('dd', '', value)); return row; }));
     };
-    document.addEventListener('language', translate);
     translate();
     const refresh = () => releasesOf(project)
       .then((all) => {

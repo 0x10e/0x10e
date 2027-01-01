@@ -14,13 +14,13 @@
 
   function show() {
     const status = live?.discord_status ?? 'offline';
-    const names = { online: ['Çevrimiçi', 'Online'], idle: ['Boşta', 'Idle'], dnd: ['Rahatsız etmeyin', 'Do not disturb'], offline: ['Çevrimdışı', 'Offline'] };
+    const names = { online: 'Online', idle: 'Idle', dnd: 'Do not disturb', offline: 'Offline' };
     const game = live?.activities?.find((a) => a.type === 0);
     presence.dataset.status = status;
     const own = live?.activities?.find((a) => a.type === 4);
     const now = live?.listening_to_spotify && live.spotify
-      ? site.t(`${live.spotify.artist}, ${live.spotify.song} dinliyor`, `Listening to ${live.spotify.song} by ${live.spotify.artist}`)
-      : game ? site.t(`${game.name} oynuyor`, `Playing ${game.name}`)
+      ? `Listening to ${live.spotify.song} by ${live.spotify.artist}`
+      : game ? `Playing ${game.name}`
         : '';
     const lines = [];
     if (own?.state || own?.emoji) {
@@ -35,7 +35,7 @@
       lines.push(line);
     }
     if (now) lines.push(now);
-    lines.push(site.t(...(names[status] ?? names.offline)));
+    lines.push(names[status] ?? names.offline);
     presence.replaceChildren(...lines.map((text) => {
       const line = document.createElement('span');
       line.append(text);
@@ -64,7 +64,6 @@
       retry = Math.min(60000, retry * 2);
     });
   }
-  document.addEventListener('language', show);
   show();
   connect();
 })();

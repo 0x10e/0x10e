@@ -76,7 +76,7 @@ site.year = (async () => {
       month = start.getMonth();
       if (c.x - last < 52 || c.x > width - 34) continue;
       last = c.x;
-      ctx.fillText(start.toLocaleDateString(site.lang === 'en' ? 'en-GB' : 'tr-TR', { month: 'short' }), c.x - radius * 0.88, height - 6);
+      ctx.fillText(start.toLocaleDateString('en-GB', { month: 'short' }), c.x - radius * 0.88, height - 6);
     }
   }
 
@@ -94,11 +94,11 @@ site.year = (async () => {
     requestAnimationFrame(tick);
   }, { threshold: 0.15 }).observe(canvas);
 
-  const nameOf = (s) => s.name ?? site.t('Diğer depolar', 'Other repositories');
+  const nameOf = (s) => s.name ?? 'Other repositories';
   function describe() {
-    if (!hovered) { $('combText').textContent = site.t('Her kare bir commit. En eskisi solda.', 'Every square is one commit. The oldest are on the left.'); return; }
+    if (!hovered) { $('combText').textContent = 'Every square is one commit. The oldest are on the left.'; return; }
     const start = weekStart(hovered.week);
-    const format = new Intl.DateTimeFormat(site.lang === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'long' });
+    const format = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' });
     $('combText').textContent = `${nameOf(series[hovered.k])}, ${format.formatRange(start, new Date(+start + 6 * 864e5))}`;
   }
   canvas.addEventListener('pointermove', (e) => {
@@ -115,7 +115,7 @@ site.year = (async () => {
 
   function translate() {
     const total = site.number(cells.length);
-    $('yearTitle').textContent = site.t(`Bir yılda ${total} commit`, `${total} commits in a year`);
+    $('yearTitle').textContent = `${total} commits in a year`;
     $('legend').replaceChildren(...series.map((s, k) => {
       const item = document.createElement('li');
       const button = document.createElement('button');
@@ -135,9 +135,9 @@ site.year = (async () => {
     }));
     $('languages').replaceChildren(...data.languages.map((l) => {
       const item = document.createElement('li');
-      const share = l.share.toLocaleString(site.lang === 'en' ? 'en-US' : 'tr-TR', { style: 'percent', maximumFractionDigits: 0 });
+      const share = l.share.toLocaleString('en-US', { style: 'percent', maximumFractionDigits: 0 });
       item.style.setProperty('--share', Math.max(1, Math.round(l.share * 100)));
-      item.textContent = `${l.name === 'Other' ? site.t('Diğer', 'Other') : l.name} ${share}`;
+      item.textContent = `${l.name} ${share}`;
       return item;
     }));
     describe();
@@ -146,7 +146,6 @@ site.year = (async () => {
   // Autoplay shows the projects one after the other.
   site.demos.year = (step) => { $('legend').querySelectorAll('button')[step % series.length].click(); };
   site.demos.year.stop = () => { if (picked !== null) $('legend').querySelectorAll('button')[picked].click(); };
-  document.addEventListener('language', translate);
   new ResizeObserver(layout).observe(canvas);
   translate();
   layout();

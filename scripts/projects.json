@@ -5,11 +5,9 @@
     "alt": "Rustproof: workout screen, a rotating squat character and the exercise library",
     "icon": "rustproof.svg",
     "title": {
-      "tr": "Android için antrenman takibi.",
       "en": "Workout tracker for Android."
     },
     "text": {
-      "tr": "Yaptığın her set plakanı doldurur, kaçırdığın gün plakan paslanır. 679 canlandırmalı hareket içerir; reklam ve hesap yoktur.",
       "en": "Every set fills a slice of your plate; miss a day and the plate rusts. 679 animated exercises, no ads, no account."
     },
     "panel": {
@@ -24,11 +22,9 @@
     "alt": "Android Lab: a button is dragged onto the screen and the app runs on the virtual phone",
     "icon": "android-lab.svg",
     "title": {
-      "tr": "Android Studio olmadan Android uygulaması.",
       "en": "Android apps without Android Studio."
     },
     "text": {
-      "tr": "Ekranı sürükleyerek tasarla, Java yaz, sanal telefonda çalıştır ve imzalı APK üret. Tarayıcıda veya VS Code'da çalışır.",
       "en": "Design a screen by dragging, write Java, run it on a virtual phone and build a signed APK. Works in the browser or in VS Code."
     },
     "panel": {
@@ -42,11 +38,9 @@
     "alt": "OnyxColor: colours change while saturation moves between 0% and 300%",
     "icon": "onyxcolor.svg",
     "title": {
-      "tr": "Windows için ekran rengi ayarı.",
       "en": "Display colour control for Windows."
     },
     "text": {
-      "tr": "Renk doygunluğunu %0 ile %300 arasında, her monitör veya oyun için ayrı ayarlar. NVIDIA, AMD ve Intel ekran kartlarında çalışır.",
       "en": "Sets colour saturation from 0% to 300%, separately for each monitor or game. Works on NVIDIA, AMD and Intel graphics."
     },
     "panel": {
@@ -61,11 +55,9 @@
     "alt": "OnyxDPI: packets leave the phone split into pieces",
     "icon": "onyxdpi.svg",
     "title": {
-      "tr": "Android için sunucusuz DPI aşımı.",
       "en": "Serverless DPI bypass for Android."
     },
     "text": {
-      "tr": "Trafiğini uzak bir sunucudan geçirmez, her şey telefonda olur. Root gerektirmez.",
       "en": "Your traffic never goes through a remote server; everything happens on the phone. No root needed."
     },
     "panel": {

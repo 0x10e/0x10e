@@ -8,9 +8,12 @@ site.projects.then((projects) => {
   const SHOWN = 6;
   if (!projects.length) { document.getElementById('releases').hidden = true; return; }
 
-  // The notes are Markdown: take the first list, or the first paragraph when there is none.
+  // The notes are Markdown: take the first list, or the first paragraph when there is none. Some are in
+  // Turkish and English; only the English part is shown, and nothing when there is none.
   function points(body) {
-    const lines = (body ?? '').replace(/\r|\uFEFF/g, '').split('\n').map((l) => l.trim());
+    const english = (body ?? '').split(/^\s*(?:#+\s*|\*\*)English\b.*$/im)[1];
+    if (english === undefined && /[ğışĞİŞ]/.test(body ?? '')) return [];
+    const lines = (english ?? body ?? '').replace(/\r|\uFEFF/g, '').split('\n').map((l) => l.trim());
     const clean = (l) => l.replace(/^[-*]\s+/, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*|`|__/g, '');
     const found = lines.filter((l) => /^[-*]\s+/.test(l)).slice(0, 3).map(clean);
     const text = found.length ? found : lines.filter((l) => l && !/^(#|\*\*|\d+\.)/.test(l)).slice(0, 1).map(clean);
@@ -37,7 +40,7 @@ site.projects.then((projects) => {
       band.style.setProperty('--fg', p.panel?.text ?? '#ffffff');
       const button = document.createElement('button');
       button.type = 'button';
-      const date = new Date(r.published_at).toLocaleDateString(site.lang === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'long', year: site.yearIfOld(r.published_at) });
+      const date = new Date(r.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: site.yearIfOld(r.published_at) });
       for (const text of [p.name, r.tag_name, date]) { const span = document.createElement('span'); span.textContent = text; button.append(span); }
       const notes = document.createElement('div');
       notes.className = 'notes';
@@ -48,7 +51,7 @@ site.projects.then((projects) => {
       link.href = r.html_url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = site.t('GitHub’da aç', 'Open on GitHub');
+      link.textContent = 'Open on GitHub';
       inner.append(ul, link);
       notes.append(inner);
       band.append(button, notes);
@@ -59,6 +62,5 @@ site.projects.then((projects) => {
   }
   site.demos.releases = (step) => open(list.children[(step + 1) % list.children.length]);
   document.addEventListener('releases', render);
-  document.addEventListener('language', render);
   render();
 });

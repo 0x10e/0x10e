@@ -121,8 +121,8 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
   // ── the list of sections at the edge, and the keyboard ──
   const rail = $('rail');
   const nameOf = (item) => (item ? projects.find((p) => p.section === item.section)?.section.querySelector('h2').textContent ?? {
-    moves: site.t('Hareketler', 'Exercises'), releases: site.t('Son sürümler', 'Latest releases'), year: site.t('Commitler', 'Commits'), contact: site.t('Bana ulaş', 'Find me'),
-  }[item.id] ?? item.id : site.t('Başlangıç', 'Start'));
+    moves: 'Exercises', releases: 'Latest releases', year: 'Commits', contact: 'Find me',
+  }[item.id] ?? item.id : 'Start');
   rail.append(...[null, ...items].map((item, i) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -131,10 +131,9 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
     return button;
   }));
   const label = () => {
-    rail.setAttribute('aria-label', site.t('Bölümler', 'Sections'));
+    rail.setAttribute('aria-label', 'Sections');
     [...rail.children].forEach((b, i) => { b.firstChild.textContent = nameOf(items[i - 1]); });
   };
-  document.addEventListener('language', label);
   label();
 
   addEventListener('keydown', (e) => {

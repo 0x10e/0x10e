@@ -7,4 +7,4 @@ import { writeAll } from "./card.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 writeAll(JSON.parse(readFileSync(join(root, "assets/card-data.json"), "utf8")));
-console.log("görseller, README.md ve projects.json yazıldı");
+console.log("wrote the images, README.md and projects.json");

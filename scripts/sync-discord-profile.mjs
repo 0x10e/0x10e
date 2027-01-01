@@ -17,12 +17,12 @@ async function request(url, options) {
 async function getUser() {
   const lanyard = async () => {
     const { success, data } = await (await request(`https://api.lanyard.rest/v1/users/${id}`)).json();
-    if (!success) throw new Error('Lanyard profil verisi vermedi.');
+    if (!success) throw new Error('Lanyard returned no profile.');
     return data.discord_user;
   };
   if (!token) {
     const user = await lanyard();
-    // Lanyard banner vermez; kimliği dcdn.dstn.to'dan alınır, erişilemezse yedek kullanılır.
+    // Lanyard has no banner; its id comes from dcdn.dstn.to, or the fallback is used.
     const banner = await request(`https://dcdn.dstn.to/profile/${id}`)
       .then((response) => response.json())
       .then((profile) => profile?.user?.id === id && hashPattern.test(profile.user.banner) ? profile.user.banner : null)
@@ -38,21 +38,21 @@ async function getUser() {
 
 async function downloadImage(folder, hash, label, size) {
   if (!hash) return null;
-  if (!hashPattern.test(hash)) throw new Error(`${label} görsel kimliği geçersiz.`);
+  if (!hashPattern.test(hash)) throw new Error(`${label} has an invalid image id.`);
   const extension = hash.startsWith('a_') ? 'gif' : 'png';
   const response = await request(`https://cdn.discordapp.com/${folder}/${id}/${hash}.${extension}?size=${size}`);
   if (response.headers.get('content-type')?.split(';')[0] !== `image/${extension}`
       || Number(response.headers.get('content-length')) > imageLimit) {
-    throw new Error(`${label} görseli beklendiği biçimde gelmedi.`);
+    throw new Error(`${label} image has an unexpected format.`);
   }
   const bytes = Buffer.from(await response.arrayBuffer());
-  if (!bytes.length || bytes.length > imageLimit) throw new Error(`${label} dosya boyutu geçersiz.`);
+  if (!bytes.length || bytes.length > imageLimit) throw new Error(`${label} has an invalid file size.`);
   return { name: `profile-${label}-${hash}.${extension}`, bytes };
 }
 
 const user = await getUser();
 if (user?.id !== id || typeof user.username !== 'string' || !user.username) {
-  throw new Error('Dönen Discord profili istenen hesaba ait değil.');
+  throw new Error('The returned Discord profile belongs to another account.');
 }
 
 const [avatar, banner] = await Promise.all([
@@ -77,4 +77,4 @@ const profile = {
 await mkdir(output, { recursive: true });
 await Promise.all([avatar, publishedBanner].filter(Boolean).map(({ name, bytes }) => writeFile(resolve(output, name), bytes)));
 await writeFile(resolve(output, 'profile.json'), JSON.stringify(profile, null, 2) + '\n');
-console.log('Discord profil bilgisi ve erişilebilen görseller yayına hazır.');
+console.log('The Discord profile and its images are ready.');
