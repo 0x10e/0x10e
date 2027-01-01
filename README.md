@@ -40,7 +40,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-onyxcolor-dark.svg">
-  <img src="assets/stats-onyxcolor-light.svg" width="100%" alt="OnyxColor v1.5.5: 29 downloads, 15 commits, last release 11 Dec">
+  <img src="assets/stats-onyxcolor-light.svg" width="100%" alt="OnyxColor v1.5.5: 30 downloads, 15 commits, last release 11 Dec">
 </picture>
 
 <a href="https://github.com/0x10e/OnyxColor/releases/latest"><img src="assets/button-onyxcolor.svg" height="44" align="middle" alt="Download v1.5.5"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/OnyxColor)
