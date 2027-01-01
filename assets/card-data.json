@@ -210,7 +210,7 @@
           "body": "\n### New\n\n- Files: a right click opens the menu of Windows 11, with cut, copy, rename, share and delete in a row at the top, what your programs add to it, and\n  *Show more options* for the older menu. <kbd>Shift</kbd>+right click opens the older one at once. The list on the left has it too. Who has gone back to the older menu\n  for all of Windows keeps that.\n- Files does more of what the File Explorer does: everything that can be made under *New*, a right click on tabs, on the address and on the arrows, files dropped on\n  tabs and on the address, closed tabs that come back with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>, the details pane, the full screen with <kbd>F11</kbd>, network drives, and buttons that\n  fit what is selected, such as *Extract all*, *Rotate*, *Set as background* and *Empty Recycle Bin*.\n- <kbd>Ctrl</kbd>+wheel goes through the sizes of icons and the kinds of lists.\n- Quick preview shows 3D models: OBJ, FBX, glTF, GLB, STL, PLY, 3MF, DAE, 3DS and OFF, with their colours and pictures. Drag to turn, the wheel comes closer, and the right\n  button moves them.\n- Quick preview shows SVG drawings as pictures, and the charts in PowerPoint, Word and Excel.\n- Quick preview has a slider for the volume, which stays as you leave it.\n\n### Better\n\n- Lists glide under the wheel, sizes change softly, other tabs and folders are there at once, and all of it keeps to the rate of the screen it is on, whether that\n  has 60 Hz or 240 Hz. So do pictures that are zoomed and PDF"
         }
       ],
-      "downloads": 23,
+      "downloads": 25,
       "commits": 20,
       "weeks": [
         0,
