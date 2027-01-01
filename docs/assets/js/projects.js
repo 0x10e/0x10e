@@ -14,22 +14,18 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
     return node;
   };
   // Animated images load only when their panel is close, and stay still with reduced motion.
-  // A recording that also lives in the repository of its app comes from there, so it is always the newest;
-  // the copy next to this page is the fallback.
-  const image = (className, file, still, w, h, live) => {
+  const image = (className, file, still, w, h) => {
     const img = el('img', className);
     img.alt = '';
     img.width = w;
     img.height = h;
-    const local = `assets/scenes/${site.reduced && still ? still : file}`;
-    img.dataset.src = live && !site.reduced ? `https://raw.githubusercontent.com/0x10e/${live}` : local;
-    if (live) img.addEventListener('error', () => { img.src = local; }, { once: true });
+    img.dataset.src = `assets/scenes/${site.reduced && still ? still : file}`;
     return img;
   };
 
   const SCENES = {
     rustproof(scene) {
-      ['antrenman', 'hareket', 'kutuphane'].forEach((name, i) => scene.append(image('phone', `rustproof-${i + 1}.webp`, `rustproof-${i + 1}-still.webp`, 440, 903, `Rustproof/HEAD/docs/${name}.webp`)));
+      for (const i of [1, 2, 3]) scene.append(image('phone', `rustproof-${i}.webp`, `rustproof-${i}-still.webp`, 440, 903));
     },
 
     'android-lab'(scene) {
@@ -77,8 +73,8 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
     onyxdpi(scene) {
       const canvas = el('canvas');
       const ctx = canvas.getContext('2d');
-      const phone = image('phone', 'onyxdpi-1.webp', null, 331, 650);
-      scene.append(canvas, phone, image('phone', 'onyxdpi-2.webp', null, 331, 650));
+      const phone = image('phone', 'onyxdpi-1.webp', null, 662, 1300);
+      scene.append(canvas, phone, image('phone', 'onyxdpi-2.webp', null, 662, 1300));
       const packets = Array.from({ length: 34 }, (_, i) => ({ lane: i % 9, at: (i * 0.381) % 1, speed: 0.07 + ((i * 7) % 5) * 0.012 }));
       const drawPackets = (time) => {
         const w = scene.clientWidth;

@@ -7,6 +7,7 @@
 - Removed the music player with its songs and the terminal from the site.
 - New transitions on the site: the fisheye stays for three sections; in the others the colour changes and every phone, window, row and line of text leaves and comes by itself. They follow the scrolling smoothly.
 - Removed the section with Rustproof's exercises from the site.
+- The app screens of Rustproof and OnyxDPI on the site and in the README covers are in English. The Rustproof recordings no longer come from its repository, because those are in Turkish.
 - Link, download and source code buttons have icons and more space between them.
 - The site uses ink, paper and one blue; other colours belong to the projects. The shapes on click and the bouncing bars are gone.
 - The activity chart shows the current calendar year in front of the previous one and moves to a new year by itself. Dates from another year show that year.
