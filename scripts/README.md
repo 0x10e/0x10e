@@ -14,6 +14,8 @@ Order, colours, covers, icons and texts are in `scripts/projects.json`. A projec
 
 It needs the secret `PROFILE_STATS_TOKEN` (**Secrets and variables → Actions → New repository secret**). Only public repositories are read, so the token needs no access to private ones. Never write it into a file or commit. The images are committed with the workflow's own `GITHUB_TOKEN`, which does not start the workflow again.
 
+`.github/workflows/profile-timer.yml` starts it every 15 minutes without that delay: it waits with the wait timer of the environment `profile-timer` (**Settings → Environments**, 15 minutes), then starts the update and itself again. To stop it, disable the workflow on the Actions page.
+
 ## Updates from other repositories
 
 Copy `scripts/profile-refresh.yml` to `.github/workflows/profile-refresh.yml` on the default branch of the other repository. Every push and every published release then starts `profile-stats.yml` here. Each of those repositories needs the Actions secret `PROFILE_REFRESH_TOKEN`: a fine-grained token with **Actions: Read and write** for `0x10e/0x10e` only. New repositories need the same file and secret.

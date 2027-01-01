@@ -2,6 +2,7 @@
 
 ## 2027-01-01
 
+- The numbers in the README refresh every 15 minutes on GitHub itself, for every project, without the delays of scheduled runs (`.github/workflows/profile-timer.yml`).
 - Browsers that had opened the site before load its new scripts and styles, so Edgewise and Umbrify show their scenes there too.
 - Umbrify, a Spotify client for the desktop, joins the README and the site, with its own cover, section and icon among the gliding ones.
 - Edgewise, a taskbar and file window for Windows, joins the README and the site, with its own cover, section and icon among the gliding ones. Only own commits count, as Edgewise is built on Smooth by others.

@@ -1,0 +1,44 @@
+name: Start the profile update every 15 minutes
+
+# GitHub often delays scheduled runs by hours. This waits 15 minutes with the wait timer of the environment
+# profile-timer, which needs no runner, then starts the update and itself again.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/profile-timer.yml']
+  # Only starts the chain again if a run failed.
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: profile-timer
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment:
+      name: profile-timer
+      deployment: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - id: check
+        name: Check that the wait timer is set, as this would repeat without a pause
+        run: |
+          minutes=$(gh api "repos/$GH_REPO/environments/profile-timer" --jq '[.protection_rules[] | select(.type == "wait_timer") | .wait_timer] | add // 0')
+          if [ "$minutes" -lt 10 ]; then
+            echo '::error::Set a wait timer of 15 minutes for the environment profile-timer. Setup: scripts/README.md'
+            exit 1
+          fi
+      - name: Start the profile update
+        run: gh workflow run profile-stats.yml --ref main
+      - name: Start the next wait
+        if: always() && steps.check.outcome != 'failure'
+        run: gh workflow run profile-timer.yml --ref main
