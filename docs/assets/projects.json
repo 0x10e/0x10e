@@ -150,22 +150,22 @@
       "text": "#08182e"
     },
     "icon": "edgewise.svg",
-    "version": "v0.9.0",
+    "version": "v0.10.0",
     "downloads": 15,
     "commits": 20,
-    "released": "2027-01-01T17:20:54Z",
+    "released": "2027-01-01T21:00:45Z",
     "releases": [
+      {
+        "tag_name": "v0.10.0",
+        "published_at": "2027-01-01T21:00:45Z",
+        "html_url": "https://github.com/0x10e/edgewise/releases/tag/v0.10.0",
+        "body": "\n### New\n\n- Files has what was still missing from the File Explorer: *Compact view*, *More...* under *Sort* and *Group by* for other columns, and *Redo*.\n- Searching in Files has the *Search options* of the File Explorer: the folder alone or all below it, when something was changed, what kind it is and how large,\n  and whether system files, zipped folders and what files say count too. Words are found in plain text and in the files of Word, Excel, PowerPoint and LibreOffice,\n  not in PDFs. A zipped folder is shown when something in it fits. *Close search* goes back to the folder.\n- Folder windows that were open come back after a restart, with their tabs, for those who have that switched on in the options of the File Explorer.\n\n### Better\n\n- Files follows more of what is set for the File Explorer: the full path in the title and on the tabs, compact rows, and the status bar.\n- Tabs, address and buttons are where the File Explorer has them, to the pixel. The address begins with the PC, and the buttons of the window are dim while you\n  work in another one.\n\n"
+      },
       {
         "tag_name": "v0.9.0",
         "published_at": "2027-01-01T17:20:54Z",
         "html_url": "https://github.com/0x10e/edgewise/releases/tag/v0.9.0",
         "body": "\n### New\n\n- Files: a right click opens the menu of Windows 11, with cut, copy, rename, share and delete in a row at the top, what your programs add to it, and\n  *Show more options* for the older menu. <kbd>Shift</kbd>+right click opens the older one at once. The list on the left has it too. Who has gone back to the older menu\n  for all of Windows keeps that.\n- Files does more of what the File Explorer does: everything that can be made under *New*, a right click on tabs, on the address and on the arrows, files dropped on\n  tabs and on the address, closed tabs that come back with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>, the details pane, the full screen with <kbd>F11</kbd>, network drives, and buttons that\n  fit what is selected, such as *Extract all*, *Rotate*, *Set as background* and *Empty Recycle Bin*.\n- <kbd>Ctrl</kbd>+wheel goes through the sizes of icons and the kinds of lists.\n- Quick preview shows 3D models: OBJ, FBX, glTF, GLB, STL, PLY, 3MF, DAE, 3DS and OFF, with their colours and pictures. Drag to turn, the wheel comes closer, and the right\n  button moves them.\n- Quick preview shows SVG drawings as pictures, and the charts in PowerPoint, Word and Excel.\n- Quick preview has a slider for the volume, which stays as you leave it.\n\n### Better\n\n- Lists glide under the wheel, sizes change softly, other tabs and folders are there at once, and all of it keeps to the rate of the screen it is on, whether that\n  has 60 Hz or 240 Hz. So do pictures that are zoomed and PDF"
-      },
-      {
-        "tag_name": "v0.8.0",
-        "published_at": "2027-01-01T13:50:59Z",
-        "html_url": "https://github.com/0x10e/edgewise/releases/tag/v0.8.0",
-        "body": "\n### New\n\n- Smooth is now Edgewise, with a new logo. It keeps its settings in `%LOCALAPPDATA%\\Edgewise`, and looks for new versions in its own place and no longer\n  in that of Smooth.\n- There is a setup, `edgewise-setup.exe`. It asks what Edgewise should do, and can remove an earlier Smooth and keep its settings.\n- Files: a window like that of the File Explorer, with tabs, that also shows the sizes of folders. *Settings → General → Replace File Explorer* opens\n  folders and Win+E there, and can be switched off again at any time. It has the icon of the File Explorer, and its place on the bar. Tabs and\n  buttons move softly. The list on the left stays where you click, unless Windows is set to open it at the current folder.\n- An index of file names on this PC, made once a day in the background, answers searches within milliseconds, in the window with files and in Start.\n  The one of the day before is deleted.\n- *Quick preview* in the window with files: select a file and press Alt+Space to see it at once, large and without opening a program. Pictures, moving\n  GIFs, films, music, PDF, PowerPoint, Word, Excel, text, code and archives; for the rest what it is and how large. The arrow keys go on to the next one, the\n  space bar stops a film, and Alt+Space or Esc closes it. It grows out of the file and goes back into it. It can be switched off under *Settings → General* or *View → Show*.\n- The column with sizes says `4.3 MB` and `4.2 KB` instead of a long number of KB.\n- *Stream mode"
       }
     ]
   },
@@ -185,7 +185,7 @@
     },
     "icon": "umbrify.svg",
     "version": "v0.11.0",
-    "downloads": 14,
+    "downloads": 16,
     "commits": 10,
     "released": "2027-01-01T20:23:52Z",
     "releases": [
