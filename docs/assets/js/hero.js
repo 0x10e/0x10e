@@ -1,6 +1,6 @@
 /*
  * The first screen: the icons of the apps in columns that glide past each other next to the name, as in
- * the header of the README. The bass of the music makes them faster.
+ * the header of the README. They rest while another section covers them.
  */
 // The outline of |x|⁴ + |y|⁴ = 1, between a circle and a square. Used by the commits and the packets.
 site.squircle = (() => {
@@ -37,9 +37,8 @@ site.projects.then((projects) => {
   (function tick() {
     requestAnimationFrame(tick);
     for (const m of moves) {
-      if (site.heroCovered) { if (m.playState === 'running') m.pause(); continue; }
-      if (m.playState === 'paused') m.play();
-      m.playbackRate = 1 + (site.bass || 0) * 7;
+      if (site.heroCovered && m.playState === 'running') m.pause();
+      if (!site.heroCovered && m.playState === 'paused') m.play();
     }
   })();
 });

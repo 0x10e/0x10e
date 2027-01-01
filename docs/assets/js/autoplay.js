@@ -1,7 +1,7 @@
 /*
  * The site plays by itself: it walks through the sections, and the ones with something to do show it
  * (site.demos). It starts after 40 seconds without any input, or with the button at the top. Any input
- * ends it; after the button, moving the mouse alone does not. Music never starts by itself.
+ * ends it; after the button, moving the mouse alone does not.
  */
 (() => {
   const IDLE = 40000;
@@ -49,7 +49,7 @@
   }
   function wait() {
     clearTimeout(idle);
-    if (!site.reduced) idle = setTimeout(() => { if (document.hidden || document.getElementById('terminal').open) wait(); else set(true); }, IDLE);
+    if (!site.reduced) idle = setTimeout(() => { if (document.hidden) wait(); else set(true); }, IDLE);
   }
 
   function label() {
@@ -62,7 +62,6 @@
   }
 
   button.addEventListener('click', (e) => { if (e.isTrusted || !site.auto) set(!site.auto, true); });
-  site.autoplay = (on) => set(on, true);
   let moved = null;
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;

@@ -138,7 +138,7 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
   label();
 
   addEventListener('keydown', (e) => {
-    if (!open || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('input, dialog, .player')) return;
+    if (!open || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('input')) return;
     const next = e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey && !e.target.closest('button, a'));
     const previous = e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey && !e.target.closest('button, a'));
     if (!next && !previous) return;

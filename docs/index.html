@@ -18,15 +18,12 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
   <link rel="stylesheet" href="assets/css/site.css?v=6">
 </head>
 <body>
   <header class="top">
-    <div class="top-left">
-      <button class="cut" id="terminalButton" type="button">Terminal</button>
-      <button class="cut" id="autoButton" type="button" aria-pressed="false" data-tr="Oynat" data-en="Autoplay">Oynat</button>
-    </div>
+    <button class="cut" id="autoButton" type="button" aria-pressed="false" data-tr="Oynat" data-en="Autoplay">Oynat</button>
     <button class="cut" id="languageButton" type="button" lang="en" aria-label="Switch to English">English</button>
   </header>
 
@@ -96,38 +93,7 @@
 
   <p class="auto-note" id="autoNote" role="status" hidden></p>
 
-  <aside class="player" id="player" hidden>
-    <div class="player-panel" id="playerPanel" hidden>
-      <div class="cover" id="cover">
-        <canvas id="spectrum" aria-hidden="true"></canvas>
-        <button class="play" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
-        <button class="icon" id="playerClose" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
-      </div>
-      <div class="player-body">
-        <p class="track"><b id="trackTitle"></b><span id="trackArtist"></span></p>
-        <input id="seek" type="range" min="0" max="1" step="0.1" value="0">
-        <p class="times"><span id="elapsed">0:00</span><span id="length"></span></p>
-        <div class="controls">
-          <button class="icon" id="previous" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm12 0v14L9 12z"/></svg></button>
-          <button class="icon" id="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM6 5l9 7-9 7z"/></svg></button>
-          <input id="volume" type="range" min="0" max="100" value="35">
-          <button class="icon" id="queueButton" type="button" aria-expanded="false" aria-controls="queue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg></button>
-        </div>
-        <div class="queue" id="queue" hidden></div>
-      </div>
-    </div>
-    <button class="music-button" id="playerToggle" type="button" aria-expanded="false" aria-controls="playerPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v9.4A3.6 3.6 0 1 0 11.4 16.800V8.400H18V4z"/></svg></button>
-    <audio id="audio" preload="none"></audio>
-  </aside>
-
-  <dialog class="terminal" id="terminal" aria-label="Terminal">
-    <div class="terminal-top"><span>0x10e</span><button class="icon" id="terminalClose" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button></div>
-    <div class="terminal-out" id="terminalOut" role="log"></div>
-    <label class="terminal-in"><span aria-hidden="true">$</span><input id="terminalInput" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Komut"></label>
-  </dialog>
-
   <script src="assets/js/language.js?v=3" defer></script>
-  <script src="assets/js/music.js?v=4" defer></script>
   <script src="assets/js/projects.js?v=7" defer></script>
   <script src="assets/js/hero.js?v=1" defer></script>
   <script src="assets/js/year.js?v=3" defer></script>
@@ -137,6 +103,5 @@
   <script src="assets/js/autoplay.js?v=2" defer></script>
   <script src="assets/js/discord.js?v=2" defer></script>
   <script src="assets/js/visitors.js?v=2" defer></script>
-  <script src="assets/js/terminal.js?v=4" defer></script>
 </body>
 </html>

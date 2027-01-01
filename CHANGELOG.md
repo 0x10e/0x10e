@@ -2,7 +2,8 @@
 
 ## 2027-01-01
 
-- New look for the README and the site: no more hexagons. The README header and the first screen of the site show the name next to the gliding icons of the apps, drawn as vectors (`docs/assets/img/projects/*.svg`). Buttons, slider thumbs, commits and the music player are squircles.
+- New look for the README and the site: no more hexagons. The README header and the first screen of the site show the name next to the gliding icons of the apps, drawn as vectors (`docs/assets/img/projects/*.svg`). Buttons, slider thumbs and commits are squircles.
+- Removed the music player with its songs and the terminal from the site.
 - Link, download and source code buttons have icons and more space between them.
 - The site uses ink, paper and one blue; other colours belong to the projects. The shapes on click and the bouncing bars are gone.
 - The activity chart shows the current calendar year in front of the previous one and moves to a new year by itself. Dates from another year show that year.
