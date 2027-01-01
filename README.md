@@ -64,7 +64,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-edgewise-dark.svg">
-  <img src="assets/stats-edgewise-light.svg" width="100%" alt="edgewise v0.8.0: 0 downloads, 10 commits, last release 1 Jan">
+  <img src="assets/stats-edgewise-light.svg" width="100%" alt="edgewise v0.8.0: 0 downloads, 11 commits, last release 1 Jan">
 </picture>
 
 <a href="https://github.com/0x10e/edgewise/releases/latest"><img src="assets/button-edgewise.svg" height="44" align="middle" alt="Download v0.8.0"></a> &nbsp;&nbsp; <a href="https://github.com/0x10e/edgewise"><img src="assets/button-github.svg" height="44" align="middle" alt="Source code"></a>
@@ -77,7 +77,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-umbrify-dark.svg">
-  <img src="assets/stats-umbrify-light.svg" width="100%" alt="Umbrify v0.10.0: 0 downloads, 1 commits, last release 1 Jan">
+  <img src="assets/stats-umbrify-light.svg" width="100%" alt="Umbrify v0.10.0: 2 downloads, 1 commits, last release 1 Jan">
 </picture>
 
 <a href="https://github.com/0x10e/Umbrify/releases/latest"><img src="assets/button-umbrify.svg" height="44" align="middle" alt="Download v0.10.0"></a> &nbsp;&nbsp; <a href="https://github.com/0x10e/Umbrify"><img src="assets/button-github.svg" height="44" align="middle" alt="Source code"></a>

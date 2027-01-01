@@ -1,6 +1,6 @@
 {
-  "commits": 129,
-  "recent": 127,
+  "commits": 130,
+  "recent": 128,
   "repos": 7,
   "languageCount": 15,
   "weeks": [
@@ -55,12 +55,12 @@
     30,
     6,
     0,
-    89
+    90
   ],
   "year": {
     "year": 2027,
     "now": [
-      21,
+      22,
       0,
       0,
       0,
@@ -171,23 +171,23 @@
   "languages": [
     {
       "name": "Rust",
-      "share": 0.7249599866707278
+      "share": 0.7248036674667692
     },
     {
       "name": "Java",
-      "share": 0.0875193726350507
+      "share": 0.0875005013057183
     },
     {
       "name": "JavaScript",
-      "share": 0.0870981850132684
+      "share": 0.08729502909795579
     },
     {
       "name": "Kotlin",
-      "share": 0.04275567141990143
+      "share": 0.04274645224554151
     },
     {
       "name": "Other",
-      "share": 0.05766678426105165
+      "share": 0.05765434988401519
     }
   ],
   "projects": [
@@ -195,17 +195,17 @@
       "name": "edgewise",
       "description": "A shell for Windows 11: a bar of squircle islands, a file window with folder sizes and a quick preview, fast search. Based on Smooth.",
       "version": "v0.8.0",
-      "released": "2027-01-01T13:40:41Z",
+      "released": "2027-01-01T13:50:59Z",
       "releases": [
         {
           "tag_name": "v0.8.0",
-          "published_at": "2027-01-01T13:40:41Z",
+          "published_at": "2027-01-01T13:50:59Z",
           "html_url": "https://github.com/0x10e/edgewise/releases/tag/v0.8.0",
           "body": "\n### New\n\n- Smooth is now Edgewise, with a new logo. It keeps its settings in `%LOCALAPPDATA%\\Edgewise`, and looks for new versions in its own place and no longer\n  in that of Smooth.\n- There is a setup, `edgewise-setup.exe`. It asks what Edgewise should do, and can remove an earlier Smooth and keep its settings.\n- Files: a window like that of the File Explorer, with tabs, that also shows the sizes of folders. *Settings → General → Replace File Explorer* opens\n  folders and Win+E there, and can be switched off again at any time. It has the icon of the File Explorer, and its place on the bar. Tabs and\n  buttons move softly. The list on the left stays where you click, unless Windows is set to open it at the current folder.\n- An index of file names on this PC, made once a day in the background, answers searches within milliseconds, in the window with files and in Start.\n  The one of the day before is deleted.\n- *Quick preview* in the window with files: select a file and press Alt+Space to see it at once, large and without opening a program. Pictures, moving\n  GIFs, films, music, PDF, PowerPoint, Word, Excel, text, code and archives; for the rest what it is and how large. The arrow keys go on to the next one, the\n  space bar stops a film, and Alt+Space or Esc closes it. It grows out of the file and goes back into it. It can be switched off under *Settings → General* or *View → Show*.\n- The column with sizes says `4.3 MB` and `4.2 KB` instead of a long number of KB.\n- *Stream mode"
         }
       ],
       "downloads": 0,
-      "commits": 10,
+      "commits": 11,
       "weeks": [
         0,
         0,
@@ -258,7 +258,7 @@
         0,
         0,
         0,
-        10
+        11
       ],
       "days": [
         0,
@@ -290,7 +290,7 @@
         0,
         0,
         0,
-        10
+        11
       ]
     },
     {
@@ -306,7 +306,7 @@
           "body": "umbrify 0.10.0. There are files for Windows, Linux and macOS.\n\n## Changes\n\nThis is the first version of umbrify.\n\n### New\n\n- Four interface modes for every theme: Compact, Liquid Glass, Deck and Efficient. In Liquid Glass the player, menus and buttons are glass that bends what passes below it and splits the light at its edges. Deck turns the whole layout around: the player on top, the song on the left, the library on the right. Efficient saves power: no backdrop, no movement and no moving covers.\n- Three new shapes for the player: Island, Slim and Large. Every button but play can be hidden.\n- Three styles for lyrics, and lyrics from LRCLIB for songs that have none on Spotify.\n- While a song plays and the mouse rests, the buttons above its lyrics leave, and in full screen the player too.\n- The cover of the song turns after the mouse like a card in the hand.\n- 28 themes, and one by day and another by night if you like.\n- The theme editor makes a whole palette from one color or from the cover that plays. It has ready layouts, \"Surprise me\", and Undo and Redo.\n- 31 extensions, each with an icon. New are \"Volume limit\", \"List overview\", \"Look up on the web\", \"Volume with the wheel\", \"Quieter at night\", \"Jump back and forward\", \"What you played last\", \"Clock in the player\", \"Clean titles\", \"Hide promotions\" and \"Game mode\". Those that do what one of Spicetify does can be shown alone.\n- Videos stand still while the window cannot be seen.\n- On Windows installing and removing have a w"
         }
       ],
-      "downloads": 0,
+      "downloads": 2,
       "commits": 1,
       "weeks": [
         0,
