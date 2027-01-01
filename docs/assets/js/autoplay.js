@@ -2,7 +2,6 @@
  * The site plays by itself: it walks through the sections, and the ones with something to do show it
  * (site.demos). It starts after 40 seconds without any input, or with the button at the top. Any input
  * ends it; after the button, moving the mouse alone does not. Music never starts by itself.
- * Also here: clicking an empty spot throws a few shapes.
  */
 (() => {
   const IDLE = 40000;
@@ -84,23 +83,4 @@
   document.addEventListener('deck', () => { button.hidden = !site.deck.open; wait(); });
   addEventListener('resize', () => { if (site.deck) button.hidden = !site.deck.open; });
   label();
-
-  // ── shapes on click ──
-  const SHAPES = ['circle(50%)', 'polygon(50% 0, 100% 100%, 0 100%)', 'inset(8%)', 'polygon(50% 0, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%)', 'polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%)'];
-  const COLOURS = ['#c4201a', '#2bd987', '#3f74e8', '#f3f5f8', '#f2b705', '#111215'];
-  addEventListener('click', (e) => {
-    if (site.reduced || !e.isTrusted || e.target.closest('button, a, input, dialog, .player, #comb')) return;
-    for (let i = 0; i < 12; i++) {
-      const el = document.createElement('i');
-      const size = 14 + Math.random() * 26;
-      el.className = 'spark';
-      el.style.cssText = `left:${e.clientX - size / 2}px;top:${e.clientY - size / 2}px;width:${size}px;height:${size}px;background:${COLOURS[i % COLOURS.length]};clip-path:${SHAPES[i % SHAPES.length]}`;
-      document.body.append(el);
-      const a = (i / 12) * Math.PI * 2 + Math.random() * 0.5;
-      const d = 90 + Math.random() * 130;
-      const x = Math.cos(a) * d;
-      const y = Math.sin(a) * d;
-      el.animate([{ transform: 'scale(0)' }, { transform: `translate(${x}px, ${y}px) rotate(${Math.random() * 360}deg)`, offset: 0.55 }, { transform: `translate(${x * 1.15}px, ${y + 90}px) rotate(${Math.random() * 720}deg) scale(0)` }], { duration: 900, easing: 'cubic-bezier(.2, .8, .4, 1)' }).onfinish = () => el.remove();
-    }
-  });
 })();

@@ -11,7 +11,8 @@ Sürüm (release) yayımlamış her herkese açık depo listeye kendiliğinden g
 son 30 gün grafiği GitHub'dan okunur. README'de `<!-- projeler: ... -->` ile `<!-- /projeler -->` arası her
 çalışmada yeniden yazılır, orayı elle değiştirmeyin.
 
-Sıra, renk, kapak, simge ve metinler `scripts/projects.json` içindedir. Orada olmayan bir proje ad, GitHub
+Sıra, renk, kapak, simge ve metinler `scripts/projects.json` içindedir. Simgeler (`icon`, `docs/assets/img/projects/`)
+README başlığında ve sitenin ilk ekranında da görünür. Orada olmayan bir proje ad, GitHub
 açıklaması ve sayılarla gösterilir. Kapak için `assets/<cover>-anim.webp` ve hareketsiz `assets/<cover>.webp`,
 sitedeki hareketli sahne için `docs/assets/js/projects.js` içindeki `SCENES` listesine kayıt ekleyin.
 
@@ -24,11 +25,8 @@ Actions sayfasındaki **Profil istatistiklerini güncelle → Run workflow**
 ile elle başlatılabilir. GitHub zamanlanmış işleri yoğunlukta geciktirebilir.
 
 Depo ayarlarında **Secrets and variables → Actions → New repository secret**
-altına `PROFILE_STATS_TOKEN` ekleyin. Bu anahtar `0x10e` hesabındaki tüm
-sayılacak depolara, özel depolar dahil, okuma erişimi sağlamalıdır.
-Fine-grained PAT kullanılıyorsa tüm depolar seçilmeli ve **Contents: Read-only**
-izni verilmelidir. Standart `GITHUB_TOKEN` yalnızca bu depoya eriştiği için
-diğer özel depoları sayamaz. Anahtarı dosyaya veya commit'e yazmayın.
+altına `PROFILE_STATS_TOKEN` ekleyin. Yalnızca herkese açık depolar okunur;
+özel depolara erişim gerekmez. Anahtarı dosyaya veya commit'e yazmayın.
 Kartı kaydetmek için iş akışının kendi `GITHUB_TOKEN` anahtarı kullanılır.
 
 ## Diğer depolardaki commitlerle yenileme
@@ -52,11 +50,11 @@ kuyruğu bunları birleştirerek son veriyi yeniden hesaplar.
 
 ## Sayıların kapsamı ve yerel kontrol
 
-Fork olmayan, hesaba ait depolar sayılır. Commit sayısı bu depoların varsayılan
+Fork olmayan, hesaba ait ve herkese açık depolar sayılır; özel depolar hiçbir sayıya girmez. Commit sayısı bu depoların varsayılan
 dallarındaki tüm commitleri kapsar (bu betiğin otomatik commitleri hariç); GitHub katkı takvimiyle aynı ölçüm değildir.
 Başka bir dala gönderilen commit, varsayılan dala birleştiğinde sayıya eklenir.
-Son 30 gün ve 52 haftalık grafik bu commitlerin tarihlerinden hesaplanır.
-Özel depo adları ve commit mesajları karta yazılmaz.
+Son 30 gün grafiği ile bu yılı geçen yılla karşılaştıran grafik bu commitlerin tarihlerinden hesaplanır.
+Yeni yılda grafik kendiliğinden o yıla geçer.
 
 GitHub CLI ile giriş yaptıktan sonra `node scripts/generate.mjs` verileri yeniler.
 `PROFILE_OWNER` verilmezse `0x10e` kullanılır. `node scripts/build-card.mjs`

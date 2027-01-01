@@ -1,8 +1,8 @@
 /*
  * Music from assets/audio/tracks.json, in random order. The player starts closed and nothing plays
- * until the visitor asks for it: the hexagon opens and closes the panel without touching the music,
+ * until the visitor asks for it: the round button opens and closes the panel without touching the music,
  * the cross in the panel stops the music and closes it.
- * While music plays, site.bass (0 to 1) drives the tunnel and the hexagon.
+ * While music plays, site.bass (0 to 1) drives the first screen and the button.
  */
 (async () => {
   const $ = (id) => document.getElementById(id);
@@ -13,7 +13,7 @@
   const queue = $('queue');
   const canvas = $('spectrum');
   const ctx = canvas.getContext('2d');
-  const COLOURS = ['#c4201a', '#0a6b4b', '#2f5fca', '#7a2bb0', '#b03a0c'];
+  const COLOURS = ['#2c48bd', '#1f348c', '#172662'];
   const BARS = 60;
   const tracks = await fetch('assets/audio/tracks.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);
   if (!tracks.length) return;
@@ -48,7 +48,7 @@
     if (!panel.hidden && !site.reduced) drawSpectrum();
   }
 
-  // Bars stand on the edge of a hexagon: low notes at the top, mirrored left and right.
+  // Bars stand on the edge of a squircle: low notes at the top, mirrored left and right.
   function drawSpectrum() {
     const ratio = Math.min(devicePixelRatio || 1, 2);
     const w = canvas.clientWidth;
@@ -58,14 +58,14 @@
     ctx.clearRect(0, 0, w, h);
     ctx.strokeStyle = '#fff';
     ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
     ctx.beginPath();
     for (let i = 0; i < BARS; i++) {
       const place = Math.min(i, BARS - i) / (BARS / 2);
       const value = bins && !audio.paused ? bins[Math.round(2 + 150 * place ** 1.7)] / 255 : 0;
       levels[i] += (value - levels[i]) * 0.35;
       const a = ((i + 0.5) / BARS) * Math.PI * 2;
-      const side = (a % (Math.PI / 3)) - Math.PI / 6;
-      const edge = 57 / Math.cos(side);
+      const edge = 58 * (Math.sin(a) ** 4 + Math.cos(a) ** 4) ** -0.25;
       const r = edge + 4 + levels[i] ** 1.6 * 62;
       ctx.moveTo(w / 2 + edge * Math.sin(a), h / 2 - edge * Math.cos(a));
       ctx.lineTo(w / 2 + r * Math.sin(a), h / 2 - r * Math.cos(a));

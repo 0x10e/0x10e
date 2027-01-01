@@ -22,7 +22,7 @@
     "color": "#c04fa8",
     "cover": "cover-android-lab",
     "alt": "Android Lab: a button is dragged onto the screen and the app runs on the virtual phone",
-    "icon": "android-lab.webp",
+    "icon": "android-lab.svg",
     "title": {
       "tr": "Android Studio olmadan Android uygulaması.",
       "en": "Android apps without Android Studio."
@@ -40,7 +40,7 @@
     "color": "#3f74e8",
     "cover": "cover-onyxcolor",
     "alt": "OnyxColor: colours change while saturation moves between 0% and 300%",
-    "icon": "onyxcolor.webp",
+    "icon": "onyxcolor.svg",
     "title": {
       "tr": "Windows için ekran rengi ayarı.",
       "en": "Display colour control for Windows."
@@ -59,7 +59,7 @@
     "color": "#0f9468",
     "cover": "cover-onyxdpi",
     "alt": "OnyxDPI: packets leave the phone split into pieces",
-    "icon": "onyxdpi.webp",
+    "icon": "onyxdpi.svg",
     "title": {
       "tr": "Android için sunucusuz DPI aşımı.",
       "en": "Serverless DPI bypass for Android."

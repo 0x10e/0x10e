@@ -2,7 +2,7 @@
  * One full-screen panel per project, from assets/projects.json. That file is written by
  * scripts/card.mjs. Version, downloads and date are then read live from GitHub's public API, so a new
  * release shows at once; if that fails the numbers from the file stay.
- * SCENES holds the moving part of each project; a project without one gets turning hexagons.
+ * SCENES holds the moving part of each project; a project without one gets nested squircles.
  */
 site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
 
@@ -94,16 +94,16 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
           const y = narrow ? h * (0.64 + p.lane * 0.036) : h * (0.1 + p.lane * 0.1);
           if (x < gate) {
             ctx.fillStyle = 'rgb(255 255 255 / .12)';
-            ctx.fillRect(x - size * 7, y - size, size * 14, size * 2);
+            ctx.beginPath();
+            ctx.roundRect(x - size * 7, y - size, size * 14, size * 2, size * 0.8);
+            ctx.fill();
           } else {
             ctx.fillStyle = '#2bd987';
             const spread = Math.min(1, (x - gate) / (w * 0.22));
             for (let q = 0; q < 5; q++) {
               const cx = x + (q - 2) * size * (2.4 + spread * 2);
               const cy = y + Math.sin(q * 2.4 + p.at * 9) * spread * size * 4;
-              ctx.beginPath();
-              for (let k = 0; k < 6; k++) ctx.lineTo(cx + size * 1.1 * Math.sin((k * Math.PI) / 3 + time), cy - size * 1.1 * Math.cos((k * Math.PI) / 3 + time));
-              ctx.fill();
+              site.squircle(ctx, cx, cy, size);
             }
           }
         }
@@ -162,7 +162,7 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
       text.textContent = project.text?.[site.lang] ?? '';
       download.textContent = site.t(`${project.version} sürümünü indir`, `Download ${project.version}`);
       source.textContent = site.t('Kaynak kodu', 'Source code');
-      const released = new Date(project.released).toLocaleDateString(site.lang === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short' });
+      const released = new Date(project.released).toLocaleDateString(site.lang === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', year: site.yearIfOld(project.released) });
       facts.replaceChildren(...[
         [site.number(project.downloads), site.t('indirme', 'downloads')],
         [site.number(project.commits), site.t('commit', 'commits')],

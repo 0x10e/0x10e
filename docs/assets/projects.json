@@ -51,9 +51,9 @@
       "background": "#2bd987",
       "text": "#0b0f14"
     },
-    "icon": "android-lab.webp",
+    "icon": "android-lab.svg",
     "version": "v3.5.0",
-    "downloads": 7,
+    "downloads": 8,
     "commits": 34,
     "released": "2026-12-30T10:54:19Z",
     "releases": [
@@ -87,7 +87,7 @@
       "background": "#3a3a3a",
       "text": "#ffffff"
     },
-    "icon": "onyxcolor.webp",
+    "icon": "onyxcolor.svg",
     "version": "v1.5.5",
     "downloads": 30,
     "commits": 15,
@@ -123,7 +123,7 @@
       "background": "#0a6b4b",
       "text": "#ffffff"
     },
-    "icon": "onyxdpi.webp",
+    "icon": "onyxdpi.svg",
     "version": "v1.0.14",
     "downloads": 35,
     "commits": 22,

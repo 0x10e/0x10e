@@ -1,6 +1,6 @@
 /*
- * The last 52 weeks as a honeycomb: one hexagon per commit, oldest on the left, in the colour of its
- * project. assets/activity.json is written by scripts/card.mjs; private repositories are only counted.
+ * The last 52 weeks: one squircle per commit, oldest on the left, in the colour of its
+ * project. assets/activity.json is written by scripts/card.mjs; private repositories are left out.
  */
 site.year = (async () => {
   const data = await fetch('assets/activity.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -25,7 +25,7 @@ site.year = (async () => {
   let height = 0;
   let picked = null; // the project chosen in the legend
   let hovered = null;
-  let born = 0; // when the hexagons start to appear
+  let born = 0; // when the squircles start to appear
   let visible = false;
 
   function layout() {
@@ -38,21 +38,14 @@ site.year = (async () => {
     const room = height - 34; // the months stand below
     let rows = 1;
     for (radius = 60; radius > 3; radius -= 0.25) {
-      rows = Math.floor((room - radius / 2) / (radius * 1.5));
-      if (rows > 0 && (Math.ceil(cells.length / rows) + 0.5) * radius * 1.732 <= width) break;
+      rows = Math.floor(room / (radius * 2));
+      if (rows > 0 && Math.ceil(cells.length / rows) * radius * 2 <= width) break;
     }
     cells.forEach((c, i) => {
-      const row = i % rows;
-      c.x = (Math.floor(i / rows) + 0.5 + (row % 2) / 2) * radius * 1.732;
-      c.y = radius + row * radius * 1.5;
+      c.x = (Math.floor(i / rows) * 2 + 1) * radius;
+      c.y = ((i % rows) * 2 + 1) * radius;
     });
     draw(performance.now());
-  }
-
-  function hexagon(c, r) {
-    ctx.beginPath();
-    for (let i = 0; i < 6; i++) ctx.lineTo(c.x + r * Math.sin((i * Math.PI) / 3), c.y - r * Math.cos((i * Math.PI) / 3));
-    ctx.fill();
   }
 
   function draw(now) {
@@ -61,18 +54,17 @@ site.year = (async () => {
     for (const c of cells) {
       const grow = Math.min(1, Math.max(0, (age - (c.x / width) * 1100) / 450));
       if (!grow) continue;
-      const wave = site.reduced ? 0 : Math.max(0, Math.sin(now / 900 - c.x / 130 + c.y / 260)) ** 6 * 0.28;
-      const r = radius * (0.95 - wave) * (1 - (1 - grow) ** 3);
+      const r = radius * 0.88 * (1 - (1 - grow) ** 3);
       ctx.globalAlpha = picked === null || picked === c.k ? 1 : 0.16;
       ctx.fillStyle = series[c.k].color;
-      hexagon(c, r);
+      site.squircle(ctx, c.x, c.y, r);
     }
     ctx.globalAlpha = 1;
     if (hovered) {
       ctx.fillStyle = '#f3f5f8';
-      hexagon(hovered, radius * 1.75);
+      site.squircle(ctx, hovered.x, hovered.y, radius * 1.75);
       ctx.fillStyle = series[hovered.k].color;
-      hexagon(hovered, radius * 1.5);
+      site.squircle(ctx, hovered.x, hovered.y, radius * 1.5);
     }
     ctx.fillStyle = '#111215';
     ctx.font = "500 15px 'Bricolage Grotesque', sans-serif";
@@ -84,14 +76,14 @@ site.year = (async () => {
       month = start.getMonth();
       if (c.x - last < 52 || c.x > width - 34) continue;
       last = c.x;
-      ctx.fillText(start.toLocaleDateString(site.lang === 'en' ? 'en-GB' : 'tr-TR', { month: 'short' }), c.x - radius * 0.866, height - 6);
+      ctx.fillText(start.toLocaleDateString(site.lang === 'en' ? 'en-GB' : 'tr-TR', { month: 'short' }), c.x - radius * 0.88, height - 6);
     }
   }
 
   function tick(now) {
     if (!visible) return;
     requestAnimationFrame(tick);
-    if (section.dataset.off !== undefined) return; // still behind its hexagon, see deck.js
+    if (section.dataset.off !== undefined) return; // not open yet, see deck.js
     born ||= now + 250;
     draw(now);
   }
@@ -104,7 +96,7 @@ site.year = (async () => {
 
   const nameOf = (s) => s.name ?? site.t('Diğer depolar', 'Other repositories');
   function describe() {
-    if (!hovered) { $('combText').textContent = site.t('Her altıgen bir commit. En eskisi solda.', 'Every hexagon is one commit. The oldest are on the left.'); return; }
+    if (!hovered) { $('combText').textContent = site.t('Her kare bir commit. En eskisi solda.', 'Every square is one commit. The oldest are on the left.'); return; }
     const start = weekStart(hovered.week);
     const format = new Intl.DateTimeFormat(site.lang === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'long' });
     $('combText').textContent = `${nameOf(series[hovered.k])}, ${format.formatRange(start, new Date(+start + 6 * 864e5))}`;

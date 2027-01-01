@@ -1,5 +1,5 @@
 /*
- * The newest releases of all projects as coloured bands. The open band shows the first points of the
+ * The newest releases of all projects as a list. The open one takes the colour of its project and shows the first points of the
  * release notes. Filled from the versions in projects.json, then from GitHub once that has answered
  * (projects.js fetches it).
  */
@@ -37,7 +37,7 @@ site.projects.then((projects) => {
       band.style.setProperty('--fg', p.panel?.text ?? '#ffffff');
       const button = document.createElement('button');
       button.type = 'button';
-      const date = new Date(r.published_at).toLocaleDateString(site.lang === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'long' });
+      const date = new Date(r.published_at).toLocaleDateString(site.lang === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'long', year: site.yearIfOld(r.published_at) });
       for (const text of [p.name, r.tag_name, date]) { const span = document.createElement('span'); span.textContent = text; button.append(span); }
       const notes = document.createElement('div');
       notes.className = 'notes';

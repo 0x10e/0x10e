@@ -1,5 +1,13 @@
 # Değişiklik günlüğü
 
+## 2027-01-01
+
+- New look for the README and the site: no more hexagons. The README header and the first screen of the site show the name next to the gliding icons of the apps, drawn as vectors (`docs/assets/img/projects/*.svg`). Buttons, slider thumbs, commits and the music player are squircles.
+- Link, download and source code buttons have icons and more space between them.
+- The site uses ink, paper and one blue; other colours belong to the projects. The shapes on click and the bouncing bars are gone.
+- The activity chart shows the current calendar year in front of the previous one and moves to a new year by itself. Dates from another year show that year.
+- Private repositories no longer count anywhere: commits, repositories and languages come from public repositories only.
+
 ## 2026-12-30
 
 - The README refreshes right after a release or a push in Rustproof, Android Lab, OnyxColor and OnyxDPI (`scripts/profile-refresh.yml`).

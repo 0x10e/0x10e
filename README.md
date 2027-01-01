@@ -1,8 +1,6 @@
-<a href="https://0x10e.github.io/0x10e/"><img src="assets/header.svg" width="100%" alt="0x10e"></a>
+<a href="https://0x10e.github.io/0x10e/"><img src="assets/header.svg" width="100%" alt="0x10e. I build apps for Android and Windows."></a>
 
-### I build apps for Android and Windows.
-
-<a href="https://0x10e.github.io/0x10e/"><img src="assets/button-site.svg" height="44" alt="Site"></a> <a href="https://discord.com/users/558968680160034817"><img src="assets/button-discord.svg" height="44" alt="Discord"></a> <a href="https://www.youtube.com/@Efes57"><img src="assets/button-youtube.svg" height="44" alt="YouTube"></a> <a href="https://steamcommunity.com/profiles/76561199049609011/"><img src="assets/button-steam.svg" height="44" alt="Steam"></a>
+<a href="https://0x10e.github.io/0x10e/"><img src="assets/button-site.svg" height="44" alt="Site"></a> &nbsp;&nbsp; <a href="https://discord.com/users/558968680160034817"><img src="assets/button-discord.svg" height="44" alt="Discord"></a> &nbsp;&nbsp; <a href="https://www.youtube.com/@Efes57"><img src="assets/button-youtube.svg" height="44" alt="YouTube"></a> &nbsp;&nbsp; <a href="https://steamcommunity.com/profiles/76561199049609011/"><img src="assets/button-steam.svg" height="44" alt="Steam"></a>
 
 ## Projects
 
@@ -14,10 +12,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-rustproof-dark.svg">
-  <img src="assets/stats-rustproof-light.svg" width="100%" alt="Rustproof v1.6: 31 downloads, 16 commits, last release 30 Dec">
+  <img src="assets/stats-rustproof-light.svg" width="100%" alt="Rustproof v1.6: 31 downloads, 16 commits, last release 30 Dec 2026">
 </picture>
 
-<a href="https://github.com/0x10e/Rustproof/releases/latest"><img src="assets/button-rustproof.svg" height="44" align="middle" alt="Download v1.6"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/Rustproof)
+<a href="https://github.com/0x10e/Rustproof/releases/latest"><img src="assets/button-rustproof.svg" height="44" align="middle" alt="Download v1.6"></a> &nbsp;&nbsp; <a href="https://github.com/0x10e/Rustproof"><img src="assets/button-github.svg" height="44" align="middle" alt="Source code"></a>
 
 <br>
 
@@ -27,10 +25,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-android-lab-dark.svg">
-  <img src="assets/stats-android-lab-light.svg" width="100%" alt="android-lab v3.5.0: 7 downloads, 34 commits, last release 30 Dec">
+  <img src="assets/stats-android-lab-light.svg" width="100%" alt="android-lab v3.5.0: 8 downloads, 34 commits, last release 30 Dec 2026">
 </picture>
 
-<a href="https://github.com/0x10e/android-lab/releases/latest"><img src="assets/button-android-lab.svg" height="44" align="middle" alt="Download v3.5.0"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/android-lab)
+<a href="https://github.com/0x10e/android-lab/releases/latest"><img src="assets/button-android-lab.svg" height="44" align="middle" alt="Download v3.5.0"></a> &nbsp;&nbsp; <a href="https://github.com/0x10e/android-lab"><img src="assets/button-github.svg" height="44" align="middle" alt="Source code"></a>
 
 <br>
 
@@ -40,10 +38,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-onyxcolor-dark.svg">
-  <img src="assets/stats-onyxcolor-light.svg" width="100%" alt="OnyxColor v1.5.5: 30 downloads, 15 commits, last release 11 Dec">
+  <img src="assets/stats-onyxcolor-light.svg" width="100%" alt="OnyxColor v1.5.5: 30 downloads, 15 commits, last release 11 Dec 2026">
 </picture>
 
-<a href="https://github.com/0x10e/OnyxColor/releases/latest"><img src="assets/button-onyxcolor.svg" height="44" align="middle" alt="Download v1.5.5"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/OnyxColor)
+<a href="https://github.com/0x10e/OnyxColor/releases/latest"><img src="assets/button-onyxcolor.svg" height="44" align="middle" alt="Download v1.5.5"></a> &nbsp;&nbsp; <a href="https://github.com/0x10e/OnyxColor"><img src="assets/button-github.svg" height="44" align="middle" alt="Source code"></a>
 
 <br>
 
@@ -53,10 +51,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-onyxdpi-dark.svg">
-  <img src="assets/stats-onyxdpi-light.svg" width="100%" alt="OnyxDPI v1.0.14: 35 downloads, 22 commits, last release 30 Dec">
+  <img src="assets/stats-onyxdpi-light.svg" width="100%" alt="OnyxDPI v1.0.14: 35 downloads, 22 commits, last release 30 Dec 2026">
 </picture>
 
-<a href="https://github.com/0x10e/OnyxDPI/releases/latest"><img src="assets/button-onyxdpi.svg" height="44" align="middle" alt="Download v1.0.14"></a> &nbsp;&nbsp; [Source code](https://github.com/0x10e/OnyxDPI)
+<a href="https://github.com/0x10e/OnyxDPI/releases/latest"><img src="assets/button-onyxdpi.svg" height="44" align="middle" alt="Download v1.0.14"></a> &nbsp;&nbsp; <a href="https://github.com/0x10e/OnyxDPI"><img src="assets/button-github.svg" height="44" align="middle" alt="Source code"></a>
 
 <!-- /projeler -->
 
@@ -64,5 +62,5 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
-  <img src="assets/activity-light.svg" width="100%" alt="Commits per week for the last 52 weeks and the languages I use">
+  <img src="assets/activity-light.svg" width="100%" alt="Commits per week this year in front of last year, and the languages I use">
 </picture>

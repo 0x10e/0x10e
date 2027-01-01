@@ -3,7 +3,7 @@
 // Çizim scripts/card.mjs içinde; veri assets/card-data.json olarak da kaydedilir, böylece
 // `node scripts/build-card.mjs` GitHub'a bağlanmadan görselleri yeniden çizebilir.
 // Kullanım: node scripts/generate.mjs   (GitHub CLI ile giriş gerekir: `gh auth login`)
-// Görsellere yalnızca toplam sayılar yazılır; özel depo adı veya commit mesajı yazılmaz.
+// Yalnızca herkese açık depolar okunur; özel depolar sayılara, dillere ve grafiklere de girmez.
 import { execFile } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -36,16 +36,26 @@ function perWeek(dates) {
   return weeks;
 }
 
+// Takvim yılı 52 haftaya bölünür (son hafta bir iki gün uzundur); yeni yılda grafik kendiliğinden o yıla geçer.
+const year = new Date(now - 1 + UTC3).getUTCFullYear();
+function perWeekOfYear(dates, y) {
+  const list = Array(52).fill(0);
+  const start = Date.UTC(y, 0, 1) - UTC3;
+  const end = Date.UTC(y + 1, 0, 1) - UTC3;
+  for (const t of dates) if (t >= start && t < end) list[Math.min(51, Math.floor((t - start) / (7 * DAY)))]++;
+  return list;
+}
+
 // ---- veri ---------------------------------------------------------------
 const owner = process.env.PROFILE_OWNER || "0x10e";
 const repos = [];
 let repoCursor = null;
 do {
   const { user } = await gql(`query($owner:String!,$cursor:String){ user(login:$owner) {
-    repositories(first:100, after:$cursor, ownerAffiliations:OWNER, isFork:false) {
+    repositories(first:100, after:$cursor, ownerAffiliations:OWNER, isFork:false, privacy:PUBLIC) {
       pageInfo { hasNextPage endCursor }
       nodes {
-        name description isPrivate owner { login }
+        name description owner { login }
         releases(first:100, orderBy:{field:CREATED_AT,direction:DESC}) { nodes { isDraft isPrerelease tagName publishedAt releaseAssets(first:20) { nodes { downloadCount } } } }
         newest: releases(first:4, orderBy:{field:CREATED_AT,direction:DESC}) { nodes { isDraft tagName publishedAt url description } }
         languages(first:20, orderBy:{field:SIZE,direction:DESC}) { edges { size node { name } } }
@@ -74,7 +84,7 @@ async function readRepo(r) {
   } while (cursor);
   commitDates.push(...dates);
   const latest = r.releases.nodes.find((x) => !x.isDraft && !x.isPrerelease);
-  if (r.isPrivate || r.name === owner || !latest) return;
+  if (r.name === owner || !latest) return;
   projects.push({
     name: r.name,
     description: r.description || "",
@@ -97,7 +107,6 @@ const recent = commitDates.filter((t) => now - t <= 30 * DAY).length;
 const totalBytes = Object.values(langBytes).reduce((a, b) => a + b, 0);
 const sorted = Object.entries(langBytes).sort((a, b) => b[1] - a[1]);
 const top = sorted.slice(0, 4).map(([name, size]) => ({ name, share: size / totalBytes }));
-const priv = repos.filter((r) => r.isPrivate).length;
 
 // ---- çizim --------------------------------------------------------------
 const languages = top.map((l) => ({ name: l.name, share: l.share }));
@@ -108,9 +117,9 @@ const data = {
   commits: commitDates.length,
   recent,
   repos: repos.length,
-  privateRepos: priv,
   languageCount: sorted.length,
   weeks,
+  year: { year, now: perWeekOfYear(commitDates, year), before: perWeekOfYear(commitDates, year - 1) },
   languages,
   projects,
   updatedAt: new Date(now).toISOString(),
@@ -118,4 +127,4 @@ const data = {
 
 writeFileSync(join(root, "assets/card-data.json"), JSON.stringify(data, null, 2) + "\n");
 writeAll(data);
-console.log(`depo ${repos.length} (${priv} özel) · commit ${commitDates.length} · 30 gün ${recent} · dil ${sorted.length}`);
+console.log(`herkese açık depo ${repos.length} · commit ${commitDates.length} · 30 gün ${recent} · dil ${sorted.length}`);

@@ -2,9 +2,9 @@
 
 [Canlı site](https://0x10e.github.io/0x10e/)
 
-Projeler `assets/projects.json` dosyasından gelir; bu dosyayı `scripts/card.mjs` yazar. Sırayı, renkleri ve metinleri `scripts/projects.json` içinde değiştir. Her projenin hareketli sahnesi `assets/js/projects.js` içindeki `SCENES` listesinde, görselleri `assets/scenes/` klasöründedir. Sahnesi olmayan proje dönen altıgenlerle gösterilir.
+Projeler `assets/projects.json` dosyasından gelir; bu dosyayı `scripts/card.mjs` yazar. Sırayı, renkleri ve metinleri `scripts/projects.json` içinde değiştir. Her projenin hareketli sahnesi `assets/js/projects.js` içindeki `SCENES` listesinde, görselleri `assets/scenes/` klasöründedir. Sahnesi olmayan proje iç içe squircle şekilleriyle gösterilir.
 
-Commit petekleri `assets/activity.json` dosyasından gelir; onu da `scripts/card.mjs` yazar.
+Commit kareleri `assets/activity.json` dosyasından gelir; onu da `scripts/card.mjs` yazar.
 
 Her bölümün açılış efekti `assets/js/effects.js` içindedir; hangi bölümün hangisini kullandığı `assets/js/deck.js` içindeki `EFFECT` listesinde yazar. Site 40 saniye dokunulmazsa kendi kendine oynar (`assets/js/autoplay.js`).
 

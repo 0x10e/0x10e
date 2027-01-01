@@ -13,17 +13,20 @@ site.effects = (() => {
   const f = (v) => v.toFixed(1);
   const rect = (x, y, w, h) => (w > 0 && h > 0 ? `M${f(x)} ${f(y)}h${f(w)}v${f(h)}h${f(-w)}z` : '');
   const circle = (x, y, r) => (r > 0 ? `M${f(x - r)} ${f(y)}a${f(r)} ${f(r)} 0 1 1 ${f(2 * r)} 0a${f(r)} ${f(r)} 0 1 1 ${f(-2 * r)} 0z` : '');
-  const polygon = (n, x, y, r, turn) => `M${Array.from({ length: n }, (_, i) => {
-    const a = turn + (i * 2 * Math.PI) / n;
-    return `${f(x + r * Math.sin(a))} ${f(y - r * Math.cos(a))}`;
+  // The shape between a circle and a square; cover() is the size at which it fills the screen.
+  const squircle = (x, y, r) => `M${Array.from({ length: 48 }, (_, i) => {
+    const a = (i * Math.PI) / 24;
+    const edge = r * (Math.sin(a) ** 4 + Math.cos(a) ** 4) ** -0.25;
+    return `${f(x + edge * Math.sin(a))} ${f(y - edge * Math.cos(a))}`;
   }).join('L')}z`;
+  const cover = (w, h) => ((w / 2) ** 4 + (h / 2) ** 4) ** 0.25 + 4;
   const around = (w, h, r) => [w / 2 - r, h / 2 - r, r * 2, r * 2];
 
   const EFFECTS = {
-    // out of the tunnel: a turning hexagon with a fisheye lens
-    hexagon({ w, h, p }) {
-      const r = (Math.hypot(w, h) / 2 / 0.866) * ease(p);
-      return { path: polygon(6, w / 2, h / 2, r, (1 - ease(p)) * -1.4), scale: 0.5 + ease(p) * 0.5, lens: ['fisheye', 0.85 * (1 - ease(p) ** 2.5), ...around(w, h, r)] };
+    // out of an app icon: a squircle with a fisheye lens
+    squircle({ w, h, p }) {
+      const r = cover(w, h) * ease(p);
+      return { path: squircle(w / 2, h / 2, r), scale: 0.5 + ease(p) * 0.5, lens: ['fisheye', 0.85 * (1 - ease(p) ** 2.5), ...around(w, h, r)] };
     },
     // the plate of Rustproof: 18 slices fill up like the sets of a workout
     plate({ w, h, p }) {
@@ -87,18 +90,15 @@ site.effects = (() => {
       for (let i = 0; i < count; i++) path += rect(0, (i * h) / count, w, (h / count + 1) * ease(clamp((p - (i / count) * 0.4) / 0.6)));
       return { path, scale: 1.06 - 0.06 * p };
     },
-    // cells that grow from the middle, like the honeycomb inside
-    honeycomb({ w, h, p }) {
-      const r = Math.max(46, w / 20);
-      const dx = r * 1.732;
-      const far = Math.hypot(w, h) / 2 + r;
+    // cells that grow from the middle, like the commits inside
+    cells({ w, h, p }) {
+      const size = Math.max(80, w / 12);
+      const far = Math.hypot(w, h) / 2 + size;
       let path = '';
-      for (let row = -1; row * r * 1.5 < h + r; row++) {
-        for (let col = -1; col * dx < w + dx; col++) {
-          const x = (col + (row & 1) / 2) * dx;
-          const y = row * r * 1.5;
+      for (let y = size / 2; y < h + size / 2; y += size) {
+        for (let x = size / 2; x < w + size / 2; x += size) {
           const t = out(clamp((p - (Math.hypot(x - w / 2, y - h / 2) / far) * 0.6) / 0.4));
-          if (t) path += polygon(6, x, y, r * 1.02 * t, (1 - t) * 1.2);
+          if (t) path += squircle(x, y, size * 0.6 * t); // larger than its cell, so the gaps close
         }
       }
       return { path, scale: 0.9 + 0.1 * out(p) };
@@ -114,10 +114,9 @@ site.effects = (() => {
       const r = (Math.hypot(w, h) / 2 + 4) * ease(p);
       return { path: circle(w / 2, h / 2, r), scale: 0.75 + 0.25 * ease(p), lens: ['ripple', (1 - p) ** 0.7, ...around(w, h, r * 1.05)] };
     },
-    // a triangle that spins, and the content unwinds with it
+    // a squircle whose content unwinds while it grows
     swirl({ w, h, p }) {
-      const r = Math.hypot(w, h) * ease(p) * 1.02;
-      return { path: polygon(3, w / 2, h / 2, r, (1 - ease(p)) * -4), scale: 0.6 + 0.4 * ease(p), lens: ['swirl', 1 - ease(p), ...around(w, h, Math.hypot(w, h) / 2)] };
+      return { path: squircle(w / 2, h / 2, cover(w, h) * ease(p)), scale: 0.6 + 0.4 * ease(p), lens: ['swirl', 1 - ease(p), ...around(w, h, Math.hypot(w, h) / 2)] };
     },
   };
 

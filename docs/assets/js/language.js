@@ -7,6 +7,8 @@ window.site = {
   lang: 'tr',
   demos: {}, // what a section does by itself during autoplay, see autoplay.js
   t: (tr, en) => (site.lang === 'en' ? en : tr),
+  // The year of a date, unless it is this year; toLocaleDateString leaves out undefined.
+  yearIfOld: (date) => (new Date(date).getFullYear() === new Date().getFullYear() ? undefined : 'numeric'),
   number: (v) => Number(v).toLocaleString(site.lang === 'en' ? 'en-US' : 'tr-TR'),
   setLanguage(lang) {
     site.lang = lang;

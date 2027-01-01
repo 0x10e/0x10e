@@ -10,24 +10,18 @@
   <style>
     /* 404 in hexadecimal is 0x194 */
     * { box-sizing: border-box; margin: 0; }
-    body { height: 100vh; height: 100svh; overflow: hidden; background: #111215; color: #f3f5f8; font: 400 20px/1.35 'Bricolage Grotesque', system-ui, sans-serif; text-align: center; --s: min(96vw, 78vh); }
-    i, main { position: absolute; left: 50%; top: 50%; translate: -50% -50%; clip-path: polygon(50% 0, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%); }
-    i { width: calc(var(--s) * var(--k)); aspect-ratio: 1; background: var(--c); rotate: var(--r); animation: sway 9s ease-in-out infinite alternate; }
-    @keyframes sway { to { rotate: calc(var(--r) * -1); } }
-    main { width: var(--s); aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: #111215; z-index: 1; }
-    h1 { font-size: calc(var(--s) * .27); line-height: .9; font-weight: 800; letter-spacing: -.055em; }
-    a { display: inline-block; padding: 12px 30px; background: #f3f5f8; color: #111215; font-weight: 600; font-size: 17px; text-decoration: none; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); }
-    a:focus-visible { outline: 3px solid #3f74e8; outline-offset: -7px; }
-    @media (prefers-reduced-motion: reduce) { i { animation: none; } }
+    body { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 28px; padding: 24px clamp(24px, 8vw, 140px); background: #e9ebf0; color: #111215; font: 400 24px/1.35 'Bricolage Grotesque', system-ui, sans-serif; }
+    h1 { font-size: clamp(96px, 24vw, 380px); line-height: .9; font-weight: 800; letter-spacing: -.05em; margin-left: -.03em; }
+    a { display: inline-block; padding: 16px 32px; background: #111215; color: #f3f5f8; font-weight: 600; font-size: 19px; text-decoration: none; border-radius: 14px; }
+    @supports (corner-shape: squircle) { a { corner-shape: squircle; border-radius: 24px; } }
+    a:hover { background: #2c303a; }
+    a:focus-visible { outline: 3px solid #3f63f0; outline-offset: 3px; }
   </style>
 </head>
 <body>
-  <i style="--k:2.1;--r:16deg;--c:#c4201a"></i><i style="--k:1.75;--r:13deg;--c:#2bd987"></i><i style="--k:1.48;--r:9deg;--c:#0a6b4b"></i><i style="--k:1.28;--r:6deg;--c:#f3f5f8"></i><i style="--k:1.13;--r:3deg;--c:#3f74e8"></i>
-  <main>
-    <h1 aria-label="404">0x194</h1>
-    <p id="text">Bu sayfa yok.</p>
-    <a id="home" href="/0x10e/">Ana sayfaya dön</a>
-  </main>
+  <h1 aria-label="404">0x194</h1>
+  <p id="text">Bu sayfa yok.</p>
+  <a id="home" href="/0x10e/">Ana sayfaya dön</a>
   <script>
     try {
       if (localStorage.getItem('0x10e_lang') === 'en') {
