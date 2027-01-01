@@ -8,7 +8,9 @@
   let live = null;
 
   fetch('assets/discord/profile.json').then((r) => r.json()).then((profile) => {
-    if (profile.avatarImage) document.getElementById('avatar').src = `assets/discord/${profile.avatarImage}`;
+    const avatar = document.getElementById('avatar');
+    if (profile.avatarImage) avatar.src = `assets/discord/${profile.avatarImage}`;
+    avatar.decode().catch(() => { }); // now, not in the middle of the transition
     if (profile.user?.username) document.getElementById('handle').textContent = profile.user.username;
   }).catch(() => { });
 

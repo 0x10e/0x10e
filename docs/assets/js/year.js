@@ -25,7 +25,6 @@ site.year = (async () => {
   let height = 0;
   let picked = null; // the project chosen in the legend
   let hovered = null;
-  let born = 0; // when the squircles start to appear
   let visible = false;
 
   function layout() {
@@ -45,12 +44,13 @@ site.year = (async () => {
       c.x = (Math.floor(i / rows) * 2 + 1) * radius;
       c.y = ((i % rows) * 2 + 1) * radius;
     });
-    draw(performance.now());
+    draw();
   }
 
-  function draw(now) {
+  function draw() {
     ctx.clearRect(0, 0, width, height);
-    const age = site.reduced ? 1e9 : now - born;
+    // They appear while deck.js opens the section, from the left to the right.
+    const age = (Math.max(0, (site.yearOpen ?? 1) - 0.42) / 0.58) * 1550;
     for (const c of cells) {
       const grow = Math.min(1, Math.max(0, (age - (c.x / width) * 1100) / 450));
       if (!grow) continue;
@@ -60,7 +60,7 @@ site.year = (async () => {
       site.squircle(ctx, c.x, c.y, r);
     }
     ctx.globalAlpha = 1;
-    if (hovered) {
+    if (hovered && age >= 1550) {
       ctx.fillStyle = '#f3f5f8';
       site.squircle(ctx, hovered.x, hovered.y, radius * 1.75);
       ctx.fillStyle = series[hovered.k].color;
@@ -74,18 +74,17 @@ site.year = (async () => {
       const start = weekStart(c.week);
       if (start.getMonth() === month) continue;
       month = start.getMonth();
-      if (c.x - last < 52 || c.x > width - 34) continue;
+      if (c.x - last < 52 || c.x > width - 34 || age < (c.x / width) * 1100) continue;
       last = c.x;
       ctx.fillText(start.toLocaleDateString('en-GB', { month: 'short' }), c.x - radius * 0.88, height - 6);
     }
   }
 
-  function tick(now) {
+  function tick() {
     if (!visible) return;
     requestAnimationFrame(tick);
     if (section.dataset.off !== undefined) return; // not open yet, see deck.js
-    born ||= now + 250;
-    draw(now);
+    draw();
   }
   new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting === visible) return;
@@ -109,9 +108,9 @@ site.year = (async () => {
     if (found === hovered) return;
     hovered = found;
     describe();
-    if (site.reduced) draw(0);
+    if (site.reduced) draw();
   });
-  canvas.addEventListener('pointerleave', () => { hovered = null; describe(); if (site.reduced) draw(0); });
+  canvas.addEventListener('pointerleave', () => { hovered = null; describe(); if (site.reduced) draw(); });
 
   function translate() {
     const total = site.number(cells.length);
@@ -128,7 +127,7 @@ site.year = (async () => {
       button.addEventListener('click', () => {
         picked = picked === k ? null : k;
         [...$('legend').querySelectorAll('button')].forEach((b, i) => b.setAttribute('aria-pressed', String(picked === i)));
-        if (site.reduced) draw(0);
+        if (site.reduced) draw();
       });
       item.append(button);
       return item;
@@ -141,7 +140,7 @@ site.year = (async () => {
       return item;
     }));
     describe();
-    draw(performance.now());
+    draw();
   }
   // Autoplay shows the projects one after the other.
   site.demos.year = (step) => { $('legend').querySelectorAll('button')[step % series.length].click(); };
@@ -149,5 +148,5 @@ site.year = (async () => {
   new ResizeObserver(layout).observe(canvas);
   translate();
   layout();
-  document.fonts.ready.then(() => draw(performance.now()));
+  document.fonts.ready.then(() => draw());
 })();

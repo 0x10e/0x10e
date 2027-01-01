@@ -5,7 +5,7 @@
 - New look for the README and the site: no more hexagons. The README header and the first screen of the site show the name next to the gliding icons of the apps, drawn as vectors (`docs/assets/img/projects/*.svg`). Buttons, slider thumbs and commits are squircles.
 - The site, its documentation and the workflow names are in English only; release notes show their English part.
 - Removed the music player with its songs and the terminal from the site.
-- New transitions on the site: the fisheye stays for three sections; the others are pulled up like a cloth, stirred into each other or swallowed by a shrinking glass ball. They follow the scrolling smoothly.
+- New transitions on the site: the fisheye stays for three sections; in the others the colour changes and every phone, window, row and line of text leaves and comes by itself. They follow the scrolling smoothly.
 - Removed the section with Rustproof's exercises from the site.
 - Link, download and source code buttons have icons and more space between them.
 - The site uses ink, paper and one blue; other colours belong to the projects. The shapes on click and the bouncing bars are gone.

@@ -1,6 +1,7 @@
 /*
- * How a section opens. deck.js says which section uses which effect, and removes everything again at
- * the end, so every effect has to end on the plain, full section.
+ * How one section turns into the next. deck.js says which section uses which effect.
+ * In the fisheye the next page grows out of the middle. In the others the pages stay where they are:
+ * the colour behind them changes, and every phone, window, row and line of text leaves or comes by itself.
  */
 site.effects = (() => {
   const ease = (x) => x * x * (3 - 2 * x);
@@ -15,117 +16,154 @@ site.effects = (() => {
   const cover = (w, h) => ((w / 2) ** 4 + (h / 2) ** 4) ** 0.25 + 4;
 
   /*
-   * The bending is done by SVG filters that read every pixel from somewhere else. How far away is drawn
-   * into a small image once: red holds the horizontal part, green the vertical part, grey means "stay".
-   * Safari does not run this kind of filter on page content reliably; there the effects work without it.
+   * The lens is an SVG filter that reads every pixel from somewhere else. How far away is drawn into a
+   * small image once: red holds the horizontal part, green the vertical part, grey means "stay".
+   * Safari does not run this kind of filter on page content reliably; there the shape opens without it.
    */
   const SIZE = 256;
+  const REACH = 0.25; // the largest shift, as a part of the lens
   const supported = !/^((?!chrome|chromium|android).)*safari/i.test(navigator.userAgent);
-  const set = (el, values) => { for (const [name, value] of Object.entries(values)) el.setAttribute(name, value.toFixed(1)); };
-
-  // shift(x, y) gets a place from -1 to 1 and returns the way to the pixel shown there, at most reach long.
-  // The result puts the image on box and the filter on area; a way of 1 is then `unit` pixels long.
-  function bender(id, reach, shift) {
-    if (!supported) return () => '';
+  let filter = null;
+  if (supported) {
     const canvas = document.createElement('canvas');
     canvas.width = SIZE;
     canvas.height = SIZE;
     const ctx = canvas.getContext('2d');
     const map = ctx.createImageData(SIZE, SIZE);
-    const byte = (v) => Math.round(127.5 + Math.min(1, Math.max(-1, v / reach)) * 127.5);
+    const byte = (v) => Math.round(127.5 + Math.min(1, Math.max(-1, v / REACH)) * 127.5);
     for (let at = 0; at < SIZE * SIZE; at++) {
-      const [dx, dy] = shift((at % SIZE + 0.5) / SIZE * 2 - 1, (Math.floor(at / SIZE) + 0.5) / SIZE * 2 - 1);
-      map.data.set([byte(dx), byte(dy), 0, 255], at * 4);
+      const x = (at % SIZE + 0.5) / SIZE * 2 - 1;
+      const y = (Math.floor(at / SIZE) + 0.5) / SIZE * 2 - 1;
+      const shift = Math.min(0, Math.hypot(x, y) - 1); // shows d² at the distance d
+      map.data.set([byte(x * shift), byte(y * shift), 0, 255], at * 4);
     }
     ctx.putImageData(map, 0, 0);
     const holder = document.createElement('div');
-    holder.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="${id}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${canvas.toDataURL()}" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`;
+    holder.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="fisheye" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${canvas.toDataURL()}" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`;
     document.body.append(holder.firstChild);
-    const filter = document.getElementById(id);
-    return (box, area, unit) => {
-      if (Math.abs(unit) < 1) return '';
-      set(filter, area);
-      set(filter.children[0], box);
-      set(filter.children[1], { scale: 2 * reach * unit });
-      return `url(#${id})`;
-    };
+    filter = document.getElementById('fisheye');
+  }
+  const set = (el, values) => { for (const [name, value] of Object.entries(values)) el.setAttribute(name, value.toFixed(1)); };
+
+  // Everything is measured on the screen, but the filter works before the content is scaled.
+  function lens(w, h, scale, strength, r) {
+    if (!filter || strength < 0.004) return '';
+    const local = (v, size) => size / 2 + (v - size / 2) / scale;
+    const box = { x: local(w / 2 - r, w), y: local(h / 2 - r, h), width: (r * 2) / scale, height: (r * 2) / scale };
+    const left = Math.max(box.x, local(0, w));
+    const top = Math.max(box.y, local(0, h));
+    set(filter, { x: left, y: top, width: Math.min(box.x + box.width, local(w, w)) - left, height: Math.min(box.y + box.height, local(h, h)) - top });
+    set(filter.children[0], box);
+    set(filter.children[1], { scale: box.width * REACH * strength });
+    return 'url(#fisheye)';
   }
 
-  const fisheye = bender('fisheye', 0.25, (x, y) => {
-    const shift = Math.min(0, Math.hypot(x, y) - 1); // shows d² at the distance d
-    return [x * shift, y * shift];
-  });
-  const arch = bender('arch', 1, (x) => [0, -x * x]); // the sides hang lower than the middle
-  const twist = (x, y) => {
-    const angle = 2.6 * Math.max(0, 1 - Math.hypot(x, y)) ** 1.5;
-    return [x * Math.cos(angle) - y * Math.sin(angle) - x, x * Math.sin(angle) + y * Math.cos(angle) - y];
-  };
-  const whirl = [bender('whirl-out', 0.5, twist), bender('whirl-in', 0.5, twist)];
-
-  // A section as a glass ball in the middle of the screen; at e = 1 it is the plain, full section.
-  function ball(section, layer, w, h, e) {
+  function fisheye(next, layer, last, w, h, e) {
     const r = cover(w, h) * e;
     const scale = 0.5 + e * 0.5;
-    section.clipPath = `path('${squircle(w / 2, h / 2, r)}')`;
-    layer.transform = `scale(${scale.toFixed(4)})`;
-    // Everything is measured on the screen, but the filter works before the content is scaled.
-    const local = (v, size) => size / 2 + (v - size / 2) / scale;
-    const R = r * 1.2; // the corners reach 1.19 r
-    const box = { x: local(w / 2 - R, w), y: local(h / 2 - R, h), width: (R * 2) / scale, height: (R * 2) / scale };
-    const x = Math.max(box.x, local(0, w));
-    const y = Math.max(box.y, local(0, h));
-    const area = { x, y, width: Math.min(box.x + box.width, local(w, w)) - x, height: Math.min(box.y + box.height, local(h, h)) - y };
-    layer.filter = fisheye(box, area, (box.width / 2) * 0.85 * (1 - e ** 2.5));
+    next.style.clipPath = `path('${squircle(w / 2, h / 2, r)}')`;
+    layer.style.transform = `scale(${scale.toFixed(4)})`;
+    layer.style.filter = lens(w, h, scale, 0.85 * (1 - e ** 2.5), r * 1.2); // the corners reach 1.19 r
+    last.style.transform = `scale(${1 + e * 0.25})`;
   }
 
   /*
-   * Each effect moves the section that opens (next) and the one below it (last). e goes from 0 to 1.
-   * In all of them the page itself bends.
+   * The other effects are paused animations. Their time is set by the scrolling: 0 is the last section,
+   * 1 the next one. They are added to the transforms of the style sheet and leave nothing behind.
    */
+  let running = [];
+  const IN = 'cubic-bezier(.5, 0, .9, .5)';
+  const OUT = 'cubic-bezier(.16, 1, .3, 1)';
+  function play(el, frames, from, to, easing = 'linear') {
+    const add = 'transform' in frames;
+    const animation = el.animate(frames, { delay: from * 1000, duration: (to - from) * 1000, fill: 'both', easing, composite: add ? 'add' : 'replace' });
+    animation.pause();
+    running.push(animation);
+  }
+  const each = (list, work) => list.forEach((el, i) => work(el, i, Math.min(1, i / Math.max(1, list.length - 1))));
+  const leave = (el, transform, from, to) => play(el, { transform: ['none', transform] }, from, to, IN);
+  const arrive = (el, transform, from, to) => play(el, { transform: [transform, 'none'] }, from, to, OUT);
+
+  // Text rolls out of its own line upwards, and in from below.
+  const WHOLE = 'inset(-20% -10%)';
+  const rollOut = (el, from, to) => { leave(el, 'translateY(-125%)', from, to); play(el, { clipPath: [WHOLE, 'inset(105% -10% -20%)'] }, from, to, IN); };
+  const rollIn = (el, from, to) => { arrive(el, 'translateY(125%)', from, to); play(el, { clipPath: ['inset(-20% -10% 105%)', WHOLE] }, from, to, OUT); };
+  const fade = (el, a, b, from, to) => play(el, { opacity: [a, b] }, from, to);
+
+  // The colour behind both: the last section takes the colour of the next one, which is see-through meanwhile.
+  // Two strong colours go through the hues (oklch) and get lighter on the way, or red to green would be brown.
+  function colour(next, last, from, to) {
+    const [a, b] = [last.el, next.el].map((el) => getComputedStyle(el).backgroundColor);
+    const strong = [a, b].every((c) => { const rgb = c.match(/[\d.]+/g).slice(0, 3); return Math.max(...rgb) - Math.min(...rgb) > 60; });
+    const between = [0.25, 0.5, 0.75].map((t) => {
+      const mix = `color-mix(in ${strong ? 'oklch' : 'oklab'}, ${b} ${t * 100}%, ${a})`;
+      return strong ? `oklch(from ${mix} calc(l + ${(0.14 * Math.sin(t * Math.PI)).toFixed(3)}) c h)` : mix;
+    });
+    play(last.el, { backgroundColor: [a, ...between, b] }, from, to);
+    play(next.el, { backgroundColor: ['transparent', 'transparent'] }, 0, 2);
+    for (const el of next.back) fade(el, 0, 1, from, to);
+    for (const el of last.back) fade(el, 1, 0, from, to);
+  }
+
   const EFFECTS = {
-    // the next section grows out of the middle as a glass ball
-    fisheye({ w, h, e, next, layer, last }) {
-      ball(next, layer, w, h, e);
-      last.transform = `scale(${1 + e * 0.25})`;
+    // The camera goes up: near things pass faster than far ones, and the next ones stand up from lying flat.
+    rise(next, last) {
+      colour(next, last, 0.26, 0.5);
+      each(last.lines, (el, i, at) => leave(el, 'translateY(-105vh)', at * 0.08, 0.38 + at * 0.1));
+      each(last.things, (el, i) => leave(el, `perspective(1600px) translateY(${i % 2 ? -150 : -115}vh) rotateX(24deg)`, i % 2 ? 0 : 0.05, i % 2 ? 0.46 : 0.54));
+      each(next.things, (el, i) => arrive(el, `perspective(1600px) translateY(${i % 2 ? 130 : 95}vh) rotateX(-62deg)`, 0.36 + i * 0.06, 0.94 + Math.min(0.06, i * 0.03)));
+      each(next.lines, (el, i, at) => arrive(el, 'translateY(100vh)', 0.4 + at * 0.08, 0.86 + at * 0.12));
     },
-    // the other way round: the last section shrinks into a glass ball and is gone
-    swallow({ w, h, e, next, last, lastLayer }) {
-      last.zIndex = 1;
-      ball(last, lastLayer, w, h, 1 - e);
-      next.transform = `scale(${1.25 - e * 0.25})`;
+    // The window turns around and has the next app on its back. The text changes in its place.
+    turn(next, last) {
+      colour(next, last, 0.34, 0.64);
+      each(last.things, (el) => { leave(el, 'perspective(1800px) rotateY(94deg)', 0, 0.48); fade(el, 1, 0, 0.45, 0.47); });
+      each(next.things, (el) => { arrive(el, 'perspective(1800px) rotateY(-90deg)', 0.47, 1); fade(el, 0, 1, 0.47, 0.49); });
+      each(last.lines, (el, i, at) => rollOut(el, at * 0.16, 0.3 + at * 0.16));
+      each(next.lines, (el, i, at) => rollIn(el, 0.42 + at * 0.16, 0.84 + at * 0.16));
     },
-    // pulled up by the middle like a cloth, the sides follow later
-    pull({ w, h, e, next, layer, last }) {
-      const bend = h * e * (1 - e);
-      const edge = Array.from({ length: 49 }, (_, i) => `${f((w * i) / 48)} ${f(bend * (i / 24 - 1) ** 2)}`).join('L');
-      next.transform = `translateY(${f((1 - e) * h)}px)`;
-      next.clipPath = `path('M${edge}L${w} ${h}L0 ${h}z')`;
-      const screen = { x: 0, y: 0, width: w, height: h };
-      layer.filter = arch(screen, screen, bend);
-      last.transform = `translateY(${f(e * e * h * -0.3)}px)`; // never above the hanging sides
+    // The light goes out, everything sinks back, and the next things land from the front one by one.
+    land(next, last) {
+      colour(next, last, 0.15, 0.5);
+      each(last.things, (el, i) => { leave(el, 'translateY(12vh) scale(.55)', i * 0.05, 0.5 + i * 0.05); fade(el, 1, 0, 0.2 + i * 0.05, 0.45 + i * 0.05); });
+      each(last.lines, (el, i, at) => rollOut(el, at * 0.1, 0.24 + at * 0.1));
+      each(next.lines, (el, i, at) => rollIn(el, 0.36 + at * 0.1, 0.8 + at * 0.1));
+      each(next.things, (el, i, at) => { arrive(el, 'translateY(26vh) scale(1.3)', 0.36 + at * 0.24, 0.76 + at * 0.24); fade(el, 0, 1, 0.36 + at * 0.24, 0.46 + at * 0.24); });
     },
-    // the last section is stirred until it has become the next one
-    whirl({ w, h, e, next, layer, last, lastLayer }) {
-      const r = Math.hypot(w, h) / 2;
-      const box = { x: w / 2 - r, y: h / 2 - r, width: r * 2, height: r * 2 };
-      const screen = { x: 0, y: 0, width: w, height: h };
-      lastLayer.filter = whirl[0](box, screen, r * e);
-      layer.filter = whirl[1](box, screen, r * (e - 1));
-      next.opacity = ease(Math.min(1, Math.max(0, (e - 0.42) / 0.16)));
-      last.transform = `scale(${1 + e * 0.2})`;
-      next.transform = `scale(${1.2 - e * 0.2})`;
+    // The rows shrink to one column of squares, and the squares of the next section go on from there (year.js).
+    squares(next, last) {
+      colour(next, last, 0.36, 0.52);
+      each(last.lines, (el, i, at) => rollOut(el, at * 0.12, 0.28 + at * 0.12));
+      each(last.things, (el, i, at) => {
+        play(el, { clipPath: ['inset(0% 0% 0% 0% round 28px)', 'inset(calc(50% - 22px) calc(100% - 76px) calc(50% - 22px) 32px round 14px)'] }, at * 0.1, 0.38 + at * 0.1, 'cubic-bezier(.7, 0, .2, 1)');
+        for (const inside of el.children) fade(inside, 1, 0, at * 0.14, 0.14 + at * 0.14);
+        fade(el, 1, 0, 0.47 + at * 0.03, 0.52 + at * 0.03);
+      });
+      each(next.lines, (el, i, at) => rollIn(el, 0.46 + at * 0.16, 0.84 + at * 0.16));
+      each(next.things, (el, i, at) => { arrive(el, 'translateY(30vh)', 0.4 + at * 0.2, 0.8 + at * 0.2); });
     },
   };
+  const parts = (el) => ({
+    el,
+    lines: [...el.querySelectorAll('.copy > *, .vibrance, .layer > h2, .legend, .comb-text, .languages, .core > *')],
+    things: [...el.querySelectorAll('.phone, .window, .ring, .release, .shelf')],
+    back: [...el.querySelectorAll('.bands, .scene canvas')],
+  });
 
   return {
-    names: Object.keys(EFFECTS),
+    names: ['fisheye', ...Object.keys(EFFECTS)],
     ease,
-    // w and h are the size of the screen, p is the progress from 0 to 1. The first screen has no layer.
+    // Called once before a section starts to open; last is the section below it.
+    begin(name, { section }, last) { EFFECTS[name]?.(parts(section), parts(last)); },
+    // w and h are the size of the screen, p is the progress from 0 to 1.
     apply(name, { section, layer }, last, w, h, p) {
-      EFFECTS[name]({ w, h, e: ease(p), next: section.style, layer: layer.style, last: last.section.style, lastLayer: (last.layer ?? last.section).style });
+      if (name === 'fisheye') fisheye(section, layer, last, w, h, ease(p));
+      else for (const animation of running) animation.currentTime = p * 1000;
     },
     clear(...elements) {
-      for (const { style } of elements) for (const name of ['clipPath', 'filter', 'transform', 'opacity', 'zIndex']) if (style[name]) style[name] = '';
+      for (const animation of running) animation.cancel();
+      running = [];
+      for (const { style } of elements) for (const name of ['clipPath', 'filter', 'transform']) if (style[name]) style[name] = '';
     },
   };
 })();

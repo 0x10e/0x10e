@@ -11,7 +11,7 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
   const deck = $('deck');
   const stage = $('stage');
   const hero = stage.querySelector('.hero');
-  const EFFECT = { rustproof: 'fisheye', 'android-lab': 'pull', onyxcolor: 'whirl', onyxdpi: 'fisheye', releases: 'pull', year: 'swallow', contact: 'fisheye' };
+  const EFFECT = { rustproof: 'fisheye', 'android-lab': 'rise', onyxcolor: 'turn', onyxdpi: 'fisheye', releases: 'land', year: 'squares', contact: 'fisheye' };
   const items = [...stage.querySelectorAll(':scope > .panel, :scope > .sheet:not([hidden])')].map((section, k) => {
     const id = section.dataset.project ?? section.id;
     return { id, section, layer: section.querySelector('.layer'), effect: EFFECT[id] ?? site.effects.names[k % site.effects.names.length] };
@@ -32,7 +32,7 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
   let following = 0;
   let before = 0;
   let opening = null; // the section that is on its way
-  let moved = -1; // and its index
+  let moved = null; // and its index
   const scrolled = () => -deck.getBoundingClientRect().top / stage.clientHeight;
   function follow(now) {
     const target = scrolled();
@@ -48,8 +48,9 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
     document.documentElement.classList.toggle('is-deck', open);
     deck.style.height = open ? `${(items.length * STEP + 1) * stage.offsetHeight}px` : '';
     shown = scrolled();
-    site.effects.clear(hero);
-    for (const { section, layer } of items) { site.effects.clear(section, layer); delete section.dataset.off; }
+    moved = null; // the sizes are new, so the effect starts again
+    site.effects.clear(hero, ...items.flatMap(({ section, layer }) => [section, layer]));
+    for (const { section } of items) delete section.dataset.off;
     update();
   }
 
@@ -74,17 +75,20 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
     const moving = progress.findIndex((p) => p > 0 && p < 1);
     const top = progress.lastIndexOf(1); // the section that is open, -1 for the first screen
 
+    const below = items[moving - 1]?.section ?? hero;
     if (moving !== moved) {
       moved = moving;
       site.effects.clear(hero, ...items.flatMap(({ section, layer }) => [section, layer]));
+      if (moving >= 0) site.effects.begin(items[moving].effect, items[moving], below);
     }
+    site.yearOpen = progress[items.findIndex(({ id }) => id === 'year')]; // year.js grows its squares with it
     items.forEach(({ section }, k) => {
       if (at > start(k) - 1.2) site.loadScene(section);
       const seen = k === top || k === moving;
       if (seen !== (section.dataset.off === undefined)) { if (seen) delete section.dataset.off; else section.dataset.off = ''; }
     });
     opening = items[moving]?.section ?? null;
-    if (moving >= 0) site.effects.apply(items[moving].effect, items[moving], items[moving - 1] ?? { section: hero }, w, h, progress[moving]);
+    if (moving >= 0) site.effects.apply(items[moving].effect, items[moving], below, w, h, progress[moving]);
     mark(progress.findLastIndex((p) => p > 0.5));
   }
 
@@ -102,7 +106,7 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
     };
     gliding = requestAnimationFrame(step);
   }
-  const goTo = (k, ms = 1100) => {
+  const goTo = (k, ms = 1400) => {
     const target = Math.max(-1, Math.min(items.length - 1, k));
     if (open) glide(place(target), ms);
     else (items[target]?.section ?? hero).scrollIntoView({ behavior: site.reduced ? 'auto' : 'smooth' });
@@ -120,7 +124,7 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
     const p = (at - start(k)) / GROW;
     if (k < 0 || k >= items.length || p <= 0 || p >= 1) return;
     const forward = direction > 0 ? p > 0.12 : p > 0.88;
-    glide(forward ? place(k) : k ? place(k - 1) : 0, 350 + 650 * (forward ? 1 - p : p));
+    glide(forward ? place(k) : k ? place(k - 1) : 0, 400 + 900 * (forward ? 1 - p : p));
   }
   const later = () => { clearTimeout(settling); settling = setTimeout(settle, 160); };
   addEventListener('scroll', () => {
