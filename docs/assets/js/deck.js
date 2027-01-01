@@ -11,7 +11,7 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
   const deck = $('deck');
   const stage = $('stage');
   const hero = stage.querySelector('.hero');
-  const EFFECT = { rustproof: 'squircle', moves: 'plate', 'android-lab': 'tiles', onyxcolor: 'bands', onyxdpi: 'packets', releases: 'slats', year: 'cells', contact: 'swirl' };
+  const EFFECT = { rustproof: 'fisheye', 'android-lab': 'pull', onyxcolor: 'whirl', onyxdpi: 'fisheye', releases: 'pull', year: 'swallow', contact: 'fisheye' };
   const items = [...stage.querySelectorAll(':scope > .panel, :scope > .sheet:not([hidden])')].map((section, k) => {
     const id = section.dataset.project ?? section.id;
     return { id, section, layer: section.querySelector('.layer'), effect: EFFECT[id] ?? site.effects.names[k % site.effects.names.length] };
@@ -27,14 +27,29 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
   // Where section k is completely open and the next one has not started; k = -1 is the top.
   const place = (k) => (k < 0 ? 0 : deck.offsetTop + (start(k) + GROW + 0.04) * stage.offsetHeight);
 
+  // The picture follows the scrolling a little softer than the mouse wheel moves it.
+  let shown = 0;
+  let following = 0;
+  let before = 0;
+  let opening = null; // the section that is on its way
+  let moved = -1; // and its index
+  const scrolled = () => -deck.getBoundingClientRect().top / stage.clientHeight;
+  function follow(now) {
+    const target = scrolled();
+    shown += (target - shown) * (1 - Math.exp(-Math.max(0, now - before) / 70));
+    before = now;
+    if (Math.abs(target - shown) < 0.0006) shown = target;
+    update();
+    following = shown === target ? 0 : requestAnimationFrame(follow);
+  }
+
   function layout() {
     open = !site.reduced && fits.matches;
     document.documentElement.classList.toggle('is-deck', open);
     deck.style.height = open ? `${(items.length * STEP + 1) * stage.offsetHeight}px` : '';
-    if (!open) {
-      hero.style.transform = '';
-      for (const { section, layer } of items) { site.effects.clear(section, layer); delete section.dataset.off; }
-    }
+    shown = scrolled();
+    site.effects.clear(hero);
+    for (const { section, layer } of items) { site.effects.clear(section, layer); delete section.dataset.off; }
     update();
   }
 
@@ -53,22 +68,23 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
     }
     const w = stage.clientWidth;
     const h = stage.clientHeight;
-    const at = -deck.getBoundingClientRect().top / h;
+    const at = shown;
     const progress = items.map((_, k) => Math.min(1, Math.max(0, (at - start(k)) / GROW)));
     site.heroCovered = progress[0] === 1;
-    hero.style.transform = progress[0] && progress[0] < 1 ? `scale(${1 + ease(progress[0]) * 0.5})` : '';
+    const moving = progress.findIndex((p) => p > 0 && p < 1);
+    const top = progress.lastIndexOf(1); // the section that is open, -1 for the first screen
 
-    items.forEach((item, k) => {
-      const p = progress[k];
-      const { section, layer } = item;
+    if (moving !== moved) {
+      moved = moving;
+      site.effects.clear(hero, ...items.flatMap(({ section, layer }) => [section, layer]));
+    }
+    items.forEach(({ section }, k) => {
       if (at > start(k) - 1.2) site.loadScene(section);
-      if (p === 0 || progress[k + 1] === 1) { section.dataset.off = ''; site.effects.clear(section, layer); return; }
-      delete section.dataset.off;
-      if (p < 1) { site.effects.apply(item.effect, section, layer, w, h, p); return; }
-      site.effects.clear(section, layer);
-      const next = progress[k + 1] || 0;
-      if (next) layer.style.transform = `scale(${1 + ease(next) * 0.25})`;
+      const seen = k === top || k === moving;
+      if (seen !== (section.dataset.off === undefined)) { if (seen) delete section.dataset.off; else section.dataset.off = ''; }
     });
+    opening = items[moving]?.section ?? null;
+    if (moving >= 0) site.effects.apply(items[moving].effect, items[moving], items[moving - 1] ?? { section: hero }, w, h, progress[moving]);
     mark(progress.findLastIndex((p) => p > 0.5));
   }
 
@@ -110,7 +126,8 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
   addEventListener('scroll', () => {
     if (scrollY !== last) direction = scrollY - last;
     last = scrollY;
-    update();
+    if (!open) update();
+    else if (!following) { before = performance.now(); following = requestAnimationFrame(follow); }
     later();
   }, { passive: true });
   const stop = () => { cancelAnimationFrame(gliding); gliding = 0; later(); };
@@ -121,7 +138,7 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
   // ── the list of sections at the edge, and the keyboard ──
   const rail = $('rail');
   const nameOf = (item) => (item ? projects.find((p) => p.section === item.section)?.section.querySelector('h2').textContent ?? {
-    moves: 'Exercises', releases: 'Latest releases', year: 'Commits', contact: 'Find me',
+    releases: 'Latest releases', year: 'Commits', contact: 'Find me',
   }[item.id] ?? item.id : 'Start');
   rail.append(...[null, ...items].map((item, i) => {
     const button = document.createElement('button');
@@ -152,7 +169,7 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
     requestAnimationFrame(tick);
     if (document.hidden) return;
     for (const { section, animate } of projects) {
-      if (!animate || section.dataset.off !== undefined) continue;
+      if (!animate || section.dataset.off !== undefined || section === opening) continue; // still while it opens
       const box = section.getBoundingClientRect();
       if (box.bottom > 0 && box.top < innerHeight) animate(now / 1000);
     }

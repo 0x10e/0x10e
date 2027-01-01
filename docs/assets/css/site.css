@@ -114,9 +114,9 @@ html:not(.is-ready) .stage > :not(.hero) { display: none; }
 
 /* Deck: the stage stays, the sections open on top of each other */
 .sheet { position: relative; z-index: 2; }
-.is-deck .stage { isolation: isolate; position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
-.is-deck .hero, .is-deck .panel, .is-deck .sheet { z-index: auto; position: absolute; inset: 0; min-height: 0; height: auto; will-change: clip-path; }
-.is-deck .layer { height: 100%; will-change: transform, filter; }
+.is-deck .stage { isolation: isolate; position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: var(--ink); }
+.is-deck .hero, .is-deck .panel, .is-deck .sheet { z-index: auto; position: absolute; inset: 0; min-height: 0; height: auto; overflow: hidden; backface-visibility: hidden; will-change: transform, opacity; }
+.is-deck .layer { height: 100%; will-change: transform; }
 .is-deck .sheet .layer { position: relative; height: 100vh; height: 100svh; min-height: 0; overflow: hidden auto; scrollbar-width: none; }
 /* Closed panels stay reachable with the Tab key; deck.js opens the one that gets the focus. */
 .is-deck [data-off] { opacity: 0; pointer-events: none; }
@@ -148,14 +148,6 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bord
 .links svg { flex: none; width: .72em; }
 .links span { font-size: clamp(16px, 1.5vw, 22px); }
 footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 40px; font-size: 16px; color: #b3b8c2; }
-
-/* ── Rustproof's exercises ── */
-.moves { overflow: hidden; background: var(--ink); }
-.moves .layer { display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; min-height: 100svh; padding: clamp(84px, 13vh, 150px) 0 clamp(20px, 6vh, 80px); }
-.moves h2, .moves p { padding-inline: clamp(24px, 6vw, 112px); }
-.moves h2 { font-size: clamp(48px, 9.4vw, 176px); line-height: .88; font-weight: 800; letter-spacing: -.015em; font-variation-settings: 'opsz' 96; text-wrap: balance; }
-.moves p { margin-top: 20px; font-size: clamp(18px, 1.5vw, 24px); }
-.stripe { margin-top: auto; } .stripe img { display: block; width: 100%; height: auto; }
 
 /* ── Latest releases ── */
 .releases { background: var(--ink); color: var(--paper); }
@@ -209,7 +201,6 @@ footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 40px; fon
   .links span { display: none; } .links { align-self: start; } .links a { padding-block: 4px 8px; } .links b { font-size: min(13vw, 7svh); }
   .year .layer { grid-template: auto auto minmax(150px, 1fr) auto auto / 1fr; padding-top: 80px; gap: 12px; } .languages li { padding: 6px 14px; font-size: 14px; } .legend { display: flex; flex-wrap: wrap; gap: 0 18px; }
   .top .cut { padding-inline: 18px; font-size: 15px; } .top { inset-inline: 12px; } .rail { display: none; } .auto-note { left: 12px; right: 12px; font-size: 14px; }
-  .stripe img { width: 250%; max-width: none; animation: pan 16s ease-in-out infinite alternate; }
   .release-list { padding-inline: 12px; }
   .release button { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 6px 20px; font-size: 15px; } .notes > div { padding-inline: 20px; } .release button span:last-child { display: none; } .notes ul { font-size: 14px; line-height: 1.35; }
 }

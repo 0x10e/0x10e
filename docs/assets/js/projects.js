@@ -194,12 +194,6 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
   site.panels = site.projects.then((list) => {
     const panels = list.map(panel);
     document.querySelector('.hero').after(...panels.map((p) => p.section));
-    // The exercise strip follows its app.
-    const rustproof = panels.find((p) => p.section.dataset.project === 'rustproof');
-    const moves = document.getElementById('moves');
-    moves.hidden = !rustproof;
-    rustproof?.section.after(moves);
-    document.getElementById('movesImage').dataset.src = `assets/scenes/moves${site.reduced ? '-still' : ''}.webp`;
     if (!panels.length) document.getElementById('toProjects').hidden = true;
 
     addEventListener('pointermove', (e) => {
