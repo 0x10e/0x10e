@@ -105,6 +105,7 @@ html:not(.is-ready) .stage > :not(.hero) { display: none; }
 .bands i:first-child::before, .bands i:last-child::before { content: ''; position: absolute; inset: 0 100% 0 auto; width: 60vw; background: inherit; }
 .bands i:last-child::before { inset: 0 auto 0 100%; }
 .scene-onyxcolor .window { left: 52%; top: 40%; width: 60%; }
+.scene-edgewise .window { left: 46%; top: 50%; width: 62%; transform: translateY(-50%) perspective(1600px) rotateY(calc(-7deg + var(--px) * 7deg)) rotateX(calc(var(--py) * -5deg)); }
 .vibrance { position: absolute; left: 52%; right: clamp(24px, 6vw, 96px); top: 40%; translate: 0 calc(-100% - 32px); }
 .vibrance label { display: flex; justify-content: space-between; align-items: baseline; font-size: 20px; font-weight: 600; }
 .vibrance output { font-size: clamp(40px, 5vw, 88px); line-height: 1; font-weight: 800; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
@@ -195,6 +196,7 @@ footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 40px; fon
   .scene-onyxdpi .phone { width: 44vw; border-radius: 24px; } .scene-onyxdpi .phone:nth-of-type(1) { left: 6vw; top: 60%; } .scene-onyxdpi .phone:nth-of-type(2) { left: 58vw; top: 66%; }
   .scene-android-lab .window { left: 24px; top: 80%; width: 150%; }
   .scene-onyxcolor .window { left: 24px; top: 78%; width: 140%; }
+  .scene-edgewise .window { left: 24px; top: 80%; width: 140%; }
   .vibrance { left: 24px; right: 24px; top: 78%; translate: 0 calc(-100% - 12px); }
   .ring { left: 50%; top: 82%; }
   .contact .layer { grid-template-columns: 1fr; gap: 20px; padding-top: 76px; } .avatar { width: min(140px, 17svh); } .contact h2 { margin-top: 12px; } .presence { margin-top: 8px; }

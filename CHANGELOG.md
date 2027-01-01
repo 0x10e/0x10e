@@ -2,6 +2,7 @@
 
 ## 2027-01-01
 
+- Edgewise, a taskbar and file window for Windows, joins the README and the site, with its own cover, section and icon among the gliding ones. Only own commits count, as Edgewise is built on Smooth by others.
 - New look for the README and the site: no more hexagons. The README header and the first screen of the site show the name next to the gliding icons of the apps, drawn as vectors (`docs/assets/img/projects/*.svg`). Buttons, slider thumbs and commits are squircles.
 - The site, its documentation and the workflow names are in English only; release notes show their English part.
 - Removed the music player with its songs and the terminal from the site.

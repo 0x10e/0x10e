@@ -50,8 +50,9 @@ function perWeekOfYear(dates, y) {
 const owner = process.env.PROFILE_OWNER || "0x10e";
 const repos = [];
 let repoCursor = null;
+let me = null; // only own commits count: a project can be built on the work of others
 do {
-  const { user } = await gql(`query($owner:String!,$cursor:String){ user(login:$owner) {
+  const { user } = await gql(`query($owner:String!,$cursor:String){ user(login:$owner) { id
     repositories(first:100, after:$cursor, ownerAffiliations:OWNER, isFork:false, privacy:PUBLIC) {
       pageInfo { hasNextPage endCursor }
       nodes {
@@ -61,6 +62,7 @@ do {
         languages(first:20, orderBy:{field:SIZE,direction:DESC}) { edges { size node { name } } }
         defaultBranchRef { name } } } } }`, { owner, cursor: repoCursor });
   if (!user) throw new Error(`GitHub user not found: ${owner}`);
+  me = user.id;
   repos.push(...user.repositories.nodes);
   repoCursor = user.repositories.pageInfo.hasNextPage ? user.repositories.pageInfo.endCursor : null;
 } while (repoCursor);
@@ -76,10 +78,10 @@ async function readRepo(r) {
   let cursor = null;
   do {
     const h = (await gql(
-      `query($owner:String!,$name:String!,$cursor:String){ repository(owner:$owner,name:$name){
-        defaultBranchRef{ target{ ... on Commit{ history(first:100, after:$cursor){
+      `query($owner:String!,$name:String!,$me:ID!,$cursor:String){ repository(owner:$owner,name:$name){
+        defaultBranchRef{ target{ ... on Commit{ history(first:100, after:$cursor, author:{id:$me}){
           pageInfo{ hasNextPage endCursor } nodes{ committedDate messageHeadline } } } } } } }`,
-      { owner: r.owner.login, name: r.name, cursor }
+      { owner: r.owner.login, name: r.name, me, cursor }
     )).repository.defaultBranchRef.target.history;
     for (const n of h.nodes) if (n.messageHeadline !== OWN_COMMIT) dates.push(Date.parse(n.committedDate));
     cursor = h.pageInfo.hasNextPage ? h.pageInfo.endCursor : null;

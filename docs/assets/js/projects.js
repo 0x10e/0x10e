@@ -106,6 +106,10 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
       if (site.reduced) addEventListener('load', () => drawPackets(3));
       return drawPackets;
     },
+
+    edgewise(scene) {
+      scene.append(image('window', 'edgewise.webp', 'edgewise-still.webp', 1120, 683));
+    },
   };
 
   // GitHub answers 60 questions per hour and address. An answer counts as new for one minute; after that

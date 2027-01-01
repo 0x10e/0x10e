@@ -64,5 +64,22 @@
       "background": "#0a6b4b",
       "text": "#ffffff"
     }
+  },
+  "edgewise": {
+    "name": "Edgewise",
+    "color": "#2b83dc",
+    "cover": "cover-edgewise",
+    "alt": "Edgewise: the bar at the edge of the screen and a window with files and folder sizes",
+    "icon": "edgewise.svg",
+    "title": {
+      "en": "A new taskbar and file window for Windows."
+    },
+    "text": {
+      "en": "Islands at any edge of the screen, files with folder sizes and a quick preview, search in milliseconds. Built on Smooth by fursonek."
+    },
+    "panel": {
+      "background": "#9fd6ff",
+      "text": "#08182e"
+    }
   }
 }

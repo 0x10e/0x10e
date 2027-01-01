@@ -24,7 +24,7 @@ site.projects.then((projects) => {
   shelf.append(...[0, 1, 2].map((side) => {
     const column = document.createElement('div');
     // Every column starts with another icon. Two equal halves, so moving by one half loops.
-    const own = icons.map((_, i) => icons[(i + side * 2 + (side > 1 ? 1 : 0)) % icons.length]);
+    const own = icons.map((_, i) => icons[(i + Math.round(side * icons.length / 3)) % icons.length]);
     const half = Array.from({ length: Math.ceil(8 / own.length) }, () => own).flat();
     column.append(...[...half, ...half].map((src) => Object.assign(new Image(200, 200), { src, alt: '' })));
     if (!site.reduced) {
