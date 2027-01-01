@@ -64,7 +64,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-edgewise-dark.svg">
-  <img src="assets/stats-edgewise-light.svg" width="100%" alt="edgewise v0.10.0: 15 downloads, 20 commits, last release 2 Jan">
+  <img src="assets/stats-edgewise-light.svg" width="100%" alt="edgewise v0.10.0: 23 downloads, 20 commits, last release 2 Jan">
 </picture>
 
 <a href="https://github.com/0x10e/edgewise/releases/latest"><img src="assets/button-edgewise.svg" height="44" align="middle" alt="Download v0.10.0"></a> &nbsp;&nbsp; <a href="https://github.com/0x10e/edgewise"><img src="assets/button-github.svg" height="44" align="middle" alt="Source code"></a>
