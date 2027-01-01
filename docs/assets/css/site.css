@@ -97,7 +97,7 @@ html:not(.is-ready) .stage > :not(.hero) { display: none; }
 .scene-onyxdpi .phone:nth-of-type(1) { left: 52%; top: 14%; translate: calc(var(--px) * -26px) calc(var(--py) * -18px); }
 .scene-onyxdpi .phone:nth-of-type(2) { left: 81%; top: 34%; translate: calc(var(--px) * -12px) calc(var(--py) * -8px); }
 .window { position: absolute; display: block; height: auto; border-radius: 14px; box-shadow: 0 50px 110px rgb(0 0 0 / .4); }
-.scene-android-lab .window { left: 47%; top: 50%; width: 66%; transform: translateY(-50%) perspective(1600px) rotateY(calc(-9deg + var(--px) * 7deg)) rotateX(calc(var(--py) * -5deg)); }
+.scene-android-lab .window, .scene-umbrify .window { left: 47%; top: 50%; width: 66%; transform: translateY(-50%) perspective(1600px) rotateY(calc(-9deg + var(--px) * 7deg)) rotateX(calc(var(--py) * -5deg)); }
 
 /* The bands go on outside the screen, because the lens looks past the edge */
 .bands { position: absolute; inset: -60% 0; display: flex; }
@@ -194,7 +194,7 @@ footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 40px; fon
   .scene-rustproof .phone { width: 42vw; border-radius: 16px; }
   .scene-rustproof .phone:nth-of-type(1) { left: 5vw; top: 66%; } .scene-rustproof .phone:nth-of-type(2) { left: 30vw; top: 60%; } .scene-rustproof .phone:nth-of-type(3) { left: 55vw; top: 66%; }
   .scene-onyxdpi .phone { width: 44vw; border-radius: 24px; } .scene-onyxdpi .phone:nth-of-type(1) { left: 6vw; top: 60%; } .scene-onyxdpi .phone:nth-of-type(2) { left: 58vw; top: 66%; }
-  .scene-android-lab .window { left: 24px; top: 80%; width: 150%; }
+  .scene-android-lab .window, .scene-umbrify .window { left: 24px; top: 80%; width: 150%; }
   .scene-onyxcolor .window { left: 24px; top: 78%; width: 140%; }
   .scene-edgewise .window { left: 24px; top: 80%; width: 140%; }
   .vibrance { left: 24px; right: 24px; top: 78%; translate: 0 calc(-100% - 12px); }

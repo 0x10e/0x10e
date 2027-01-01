@@ -11,7 +11,7 @@ Promise.all([site.panels, site.year]).then(([projects]) => {
   const deck = $('deck');
   const stage = $('stage');
   const hero = stage.querySelector('.hero');
-  const EFFECT = { rustproof: 'fisheye', 'android-lab': 'rise', onyxcolor: 'turn', onyxdpi: 'fisheye', edgewise: 'rise', releases: 'land', year: 'squares', contact: 'fisheye' };
+  const EFFECT = { rustproof: 'fisheye', 'android-lab': 'rise', onyxcolor: 'turn', onyxdpi: 'fisheye', edgewise: 'rise', umbrify: 'turn', releases: 'land', year: 'squares', contact: 'fisheye' };
   const items = [...stage.querySelectorAll(':scope > .panel, :scope > .sheet:not([hidden])')].map((section, k) => {
     const id = section.dataset.project ?? section.id;
     return { id, section, layer: section.querySelector('.layer'), effect: EFFECT[id] ?? site.effects.names[k % site.effects.names.length] };

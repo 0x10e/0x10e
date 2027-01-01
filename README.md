@@ -71,9 +71,9 @@
 
 <br>
 
-### [Umbrify](https://github.com/0x10e/Umbrify)
+<a href="https://github.com/0x10e/Umbrify"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cover-umbrify.webp"><img src="assets/cover-umbrify-anim.webp" width="100%" alt="Umbrify: an album opens out of its cover and the window changes its theme"></picture></a>
 
-An unofficial, native Spotify client in Rust for Windows, Linux and macOS, with themes, interface modes and extensions
+**Unofficial Spotify client for the desktop.** Written in Rust, without a browser inside. 28 themes, a liquid glass mode, its own lyrics styles and 31 extensions. Not affiliated with Spotify.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-umbrify-dark.svg">

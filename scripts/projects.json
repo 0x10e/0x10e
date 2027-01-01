@@ -81,5 +81,21 @@
       "background": "#9fd6ff",
       "text": "#08182e"
     }
+  },
+  "Umbrify": {
+    "color": "#8a63f2",
+    "cover": "cover-umbrify",
+    "alt": "Umbrify: an album opens out of its cover and the window changes its theme",
+    "icon": "umbrify.svg",
+    "title": {
+      "en": "Unofficial Spotify client for the desktop."
+    },
+    "text": {
+      "en": "Written in Rust, without a browser inside. 28 themes, a liquid glass mode, its own lyrics styles and 31 extensions. Not affiliated with Spotify."
+    },
+    "panel": {
+      "background": "#6d45d8",
+      "text": "#ffffff"
+    }
   }
 }

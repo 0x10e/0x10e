@@ -110,6 +110,10 @@ site.projects = fetch('assets/projects.json', { cache: 'no-cache' }).then((r) =>
     edgewise(scene) {
       scene.append(image('window', 'edgewise.webp', 'edgewise-still.webp', 1120, 683));
     },
+
+    umbrify(scene) {
+      scene.append(image('window', 'umbrify.webp', 'umbrify-still.webp', 960, 624));
+    },
   };
 
   // GitHub answers 60 questions per hour and address. An answer counts as new for one minute; after that
