@@ -153,11 +153,11 @@
     "version": "v0.8.0",
     "downloads": 0,
     "commits": 10,
-    "released": "2027-01-01T13:37:56Z",
+    "released": "2027-01-01T13:40:41Z",
     "releases": [
       {
         "tag_name": "v0.8.0",
-        "published_at": "2027-01-01T13:37:56Z",
+        "published_at": "2027-01-01T13:40:41Z",
         "html_url": "https://github.com/0x10e/edgewise/releases/tag/v0.8.0",
         "body": "\n### New\n\n- Smooth is now Edgewise, with a new logo. It keeps its settings in `%LOCALAPPDATA%\\Edgewise`, and looks for new versions in its own place and no longer\n  in that of Smooth.\n- There is a setup, `edgewise-setup.exe`. It asks what Edgewise should do, and can remove an earlier Smooth and keep its settings.\n- Files: a window like that of the File Explorer, with tabs, that also shows the sizes of folders. *Settings → General → Replace File Explorer* opens\n  folders and Win+E there, and can be switched off again at any time. It has the icon of the File Explorer, and its place on the bar. Tabs and\n  buttons move softly. The list on the left stays where you click, unless Windows is set to open it at the current folder.\n- An index of file names on this PC, made once a day in the background, answers searches within milliseconds, in the window with files and in Start.\n  The one of the day before is deleted.\n- *Quick preview* in the window with files: select a file and press Alt+Space to see it at once, large and without opening a program. Pictures, moving\n  GIFs, films, music, PDF, PowerPoint, Word, Excel, text, code and archives; for the rest what it is and how large. The arrow keys go on to the next one, the\n  space bar stops a film, and Alt+Space or Esc closes it. It grows out of the file and goes back into it. It can be switched off under *Settings → General* or *View → Show*.\n- The column with sizes says `4.3 MB` and `4.2 KB` instead of a long number of KB.\n- *Stream mode"
       }
