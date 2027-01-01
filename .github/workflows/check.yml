@@ -1,0 +1,26 @@
+name: Check the scripts and the site
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the syntax of every script
+        run: find scripts docs/assets/js -name '*.js' -o -name '*.mjs' | xargs -n 1 node --check
+      - name: Draw the images and the README from the saved data
+        run: node scripts/build-card.mjs
+      - name: Check that the files the page loads exist
+        run: |
+          grep -oE '(src|href)="assets/[^"?]+' docs/index.html | sed -E 's/^(src|href)="//' | sort -u | while read -r file; do
+            test -f "docs/$file" || { echo "::error::docs/$file is missing"; exit 1; }
+          done

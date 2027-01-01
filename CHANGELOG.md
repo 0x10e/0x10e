@@ -11,6 +11,7 @@
 - Link, download and source code buttons have icons and more space between them.
 - The site uses ink, paper and one blue; other colours belong to the projects. The shapes on click and the bouncing bars are gone.
 - The activity chart shows the current calendar year in front of the previous one and moves to a new year by itself. Dates from another year show that year.
+- Every push is checked on GitHub: script syntax, drawing the images, and the files the page loads (.github/workflows/check.yml).
 - Private repositories no longer count anywhere: commits, repositories and languages come from public repositories only.
 
 ## 2026-12-30
