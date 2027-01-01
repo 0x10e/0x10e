@@ -210,7 +210,7 @@
           "body": "umbrify 0.10.0. There are files for Windows, Linux and macOS.\n\n## Changes\n\nThis is the first version of umbrify.\n\n### New\n\n- Four interface modes for every theme: Compact, Liquid Glass, Deck and Efficient. In Liquid Glass the player, menus and buttons are glass that bends what passes below it and splits the light at its edges. Deck turns the whole layout around: the player on top, the song on the left, the library on the right. Efficient saves power: no backdrop, no movement and no moving covers.\n- Three new shapes for the player: Island, Slim and Large. Every button but play can be hidden.\n- Three styles for lyrics, and lyrics from LRCLIB for songs that have none on Spotify.\n- While a song plays and the mouse rests, the buttons above its lyrics leave, and in full screen the player too.\n- The cover of the song turns after the mouse like a card in the hand.\n- 28 themes, and one by day and another by night if you like.\n- The theme editor makes a whole palette from one color or from the cover that plays. It has ready layouts, \"Surprise me\", and Undo and Redo.\n- 31 extensions, each with an icon. New are \"Volume limit\", \"List overview\", \"Look up on the web\", \"Volume with the wheel\", \"Quieter at night\", \"Jump back and forward\", \"What you played last\", \"Clock in the player\", \"Clean titles\", \"Hide promotions\" and \"Game mode\". Those that do what one of Spicetify does can be shown alone.\n- Videos stand still while the window cannot be seen.\n- On Windows installing and removing have a w"
         }
       ],
-      "downloads": 10,
+      "downloads": 14,
       "commits": 10,
       "weeks": [
         0,
