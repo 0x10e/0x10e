@@ -77,10 +77,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-umbrify-dark.svg">
-  <img src="assets/stats-umbrify-light.svg" width="100%" alt="Umbrify v0.10.0: 10 downloads, 10 commits, last release 1 Jan">
+  <img src="assets/stats-umbrify-light.svg" width="100%" alt="Umbrify v0.11.0: 10 downloads, 10 commits, last release 1 Jan">
 </picture>
 
-<a href="https://github.com/0x10e/Umbrify/releases/latest"><img src="assets/button-umbrify.svg" height="44" align="middle" alt="Download v0.10.0"></a> &nbsp;&nbsp; <a href="https://github.com/0x10e/Umbrify"><img src="assets/button-github.svg" height="44" align="middle" alt="Source code"></a>
+<a href="https://github.com/0x10e/Umbrify/releases/latest"><img src="assets/button-umbrify.svg" height="44" align="middle" alt="Download v0.11.0"></a> &nbsp;&nbsp; <a href="https://github.com/0x10e/Umbrify"><img src="assets/button-github.svg" height="44" align="middle" alt="Source code"></a>
 
 <!-- /projects -->
 

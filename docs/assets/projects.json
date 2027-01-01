@@ -184,11 +184,17 @@
       "text": "#ffffff"
     },
     "icon": "umbrify.svg",
-    "version": "v0.10.0",
+    "version": "v0.11.0",
     "downloads": 10,
     "commits": 10,
-    "released": "2027-01-01T13:38:34Z",
+    "released": "2027-01-01T20:23:52Z",
     "releases": [
+      {
+        "tag_name": "v0.11.0",
+        "published_at": "2027-01-01T20:23:52Z",
+        "html_url": "https://github.com/0x10e/Umbrify/releases/tag/v0.11.0",
+        "body": "umbrify 0.11.0. There are files for Windows and Linux; those for macOS are coming.\r\n\r\n## Changes\r\n\r\n### New\r\n\r\n- Songs that have no lyrics on Spotify or LRCLIB get their words from Genius. \"Find missing lyrics\" in the settings switches this off.\r\n- \"Time the lines\": when lyrics have no times, tap or press Space as each line begins. From then on they follow the song. The times stay on your computer.\r\n- The short clips of an album, an artist or a playlist have a button for their sound, and the key M. Your music pauses for it.\r\n- \"Blend\" in the Create menu copies a link. A friend who opens it starts a Blend with you.\r\n- \"Leave playlist\" in the menu of a playlist that somebody else shared with you.\r\n- The page of an album shows similar albums.\r\n\r\n### Fixed\r\n\r\n- Audiobooks that have to be bought show a lock and say so. Before, their play button did nothing.\r\n- Jams of people nearby are found again.\r\n- \"More by\" on the page of an album stays in one row.\r\n\r\n### Good to know\r\n\r\n- \"Leave playlist\" sends the same request as Spotify's web player, but has not been tried on a real shared playlist yet. Please open an issue if it does not work.\r\n- umbrify is not made by or connected to Spotify. Using an unofficial client can break Spotify's terms. Please read [Rules and risks](https://github.com/0x10e/Umbrify#rules-and-risks).\r\n- On Linux and macOS umbrify has been tried much less than on Windows.\r\n\r\n## Download\r\n\r\n- **Windows:** `umbrify-setup.exe` installs umbrify for your user. `umbrify-"
+      },
       {
         "tag_name": "v0.10.0",
         "published_at": "2027-01-01T13:38:34Z",
