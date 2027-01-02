@@ -409,7 +409,7 @@
     },
     {
       "name": "OnyxDPI",
-      "description": "Android için minimalist saf siyah OLED, sunucusuz yerel DPI aşım uygulaması",
+      "description": "Local DPI bypass app for Android, no server needed. Minimal pure black OLED design.",
       "version": "v1.0.14",
       "released": "2026-12-30T16:28:02Z",
       "releases": [
@@ -625,7 +625,7 @@
     },
     {
       "name": "Rustproof",
-      "description": "Yaptığın her set plakanı doldurur, kaçırdığın gün paslanır. Android için açık kaynak antrenman takibi. 644 canlandırmalı hareket.",
+      "description": "Open-source workout tracker for Android with 679 animated exercises. Miss a day and your plate rusts.",
       "version": "v1.6",
       "released": "2026-12-30T07:30:48Z",
       "releases": [
