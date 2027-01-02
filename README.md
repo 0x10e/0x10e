@@ -25,7 +25,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-android-lab-dark.svg">
-  <img src="assets/stats-android-lab-light.svg" width="100%" alt="android-lab v3.5.0: 8 downloads, 34 commits, last release 30 Dec 2026">
+  <img src="assets/stats-android-lab-light.svg" width="100%" alt="android-lab v3.5.0: 9 downloads, 34 commits, last release 30 Dec 2026">
 </picture>
 
 <a href="https://github.com/0x10e/android-lab/releases/latest"><img src="assets/button-android-lab.svg" height="44" align="middle" alt="Download v3.5.0"></a> &nbsp;&nbsp; <a href="https://github.com/0x10e/android-lab"><img src="assets/button-github.svg" height="44" align="middle" alt="Source code"></a>
