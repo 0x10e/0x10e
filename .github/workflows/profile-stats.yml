@@ -13,6 +13,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   update:
@@ -33,7 +34,9 @@ jobs:
           fi
           git pull --ff-only origin main
           node scripts/generate.mjs
-      - name: Save the new images
+      - name: Save the new images and publish the site with them
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "Efes"
           git config user.email "202378287+0x10e@users.noreply.github.com"
@@ -43,3 +46,5 @@ jobs:
           fi
           git commit -m "chore: update profile statistics"
           git push origin HEAD:main
+          # A push with this token does not start pages.yml by itself.
+          gh workflow run pages.yml --ref main

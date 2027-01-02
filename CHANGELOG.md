@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-02
+
+- Only `pages.yml` publishes the site now, so a statistics commit no longer puts an older Discord profile back. `profile-stats.yml` starts it after each commit with new numbers.
+
 ## 2027-01-01
 
 - The numbers in the README refresh every 15 minutes on GitHub itself, for every project, without the delays of scheduled runs (`.github/workflows/profile-timer.yml`).

@@ -12,7 +12,9 @@ Order, colours, covers, icons and texts are in `scripts/projects.json`. A projec
 
 `.github/workflows/profile-stats.yml` runs on every push to `main` and when another repository starts it, and commits the new images to `main`. It is also scheduled every 15 minutes, though GitHub often delays scheduled runs. Without changed numbers there is no commit. To start it by hand, use **Update profile statistics → Run workflow** on the Actions page.
 
-It needs the secret `PROFILE_STATS_TOKEN` (**Secrets and variables → Actions → New repository secret**). Only public repositories are read, so the token needs no access to private ones. Never write it into a file or commit. The images are committed with the workflow's own `GITHUB_TOKEN`, which does not start the workflow again.
+It needs the secret `PROFILE_STATS_TOKEN` (**Secrets and variables → Actions → New repository secret**). Only public repositories are read, so the token needs no access to private ones. Never write it into a file or commit. The images are committed with the workflow's own `GITHUB_TOKEN`, which does not start the workflow again. After such a commit it starts `.github/workflows/pages.yml`, so the site gets the new numbers.
+
+`pages.yml` is the only thing that publishes the site, together with the current Discord profile. This needs **Settings → Pages → Source: GitHub Actions**; with "Deploy from a branch", every push would publish the older Discord profile from the repository.
 
 `.github/workflows/profile-timer.yml` starts it every 15 minutes without that delay: it waits with the wait timer of the environment `profile-timer` (**Settings → Environments**, 15 minutes), then starts the update and itself again. To stop it, disable the workflow on the Actions page.
 
