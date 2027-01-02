@@ -51,7 +51,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-onyxdpi-dark.svg">
-  <img src="assets/stats-onyxdpi-light.svg" width="100%" alt="OnyxDPI v1.0.14: 35 downloads, 22 commits, last release 30 Dec 2026">
+  <img src="assets/stats-onyxdpi-light.svg" width="100%" alt="OnyxDPI v1.0.14: 35 downloads, 23 commits, last release 30 Dec 2026">
 </picture>
 
 <a href="https://github.com/0x10e/OnyxDPI/releases/latest"><img src="assets/button-onyxdpi.svg" height="44" align="middle" alt="Download v1.0.14"></a> &nbsp;&nbsp; <a href="https://github.com/0x10e/OnyxDPI"><img src="assets/button-github.svg" height="44" align="middle" alt="Source code"></a>
