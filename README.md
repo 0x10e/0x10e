@@ -38,7 +38,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-onyxcolor-dark.svg">
-  <img src="assets/stats-onyxcolor-light.svg" width="100%" alt="OnyxColor v1.5.5: 31 downloads, 15 commits, last release 11 Dec 2026">
+  <img src="assets/stats-onyxcolor-light.svg" width="100%" alt="OnyxColor v1.5.5: 33 downloads, 15 commits, last release 11 Dec 2026">
 </picture>
 
 <a href="https://github.com/0x10e/OnyxColor/releases/latest"><img src="assets/button-onyxcolor.svg" height="44" align="middle" alt="Download v1.5.5"></a> &nbsp;&nbsp; <a href="https://github.com/0x10e/OnyxColor"><img src="assets/button-github.svg" height="44" align="middle" alt="Source code"></a>
