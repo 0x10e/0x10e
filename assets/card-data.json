@@ -426,7 +426,7 @@
           "body": "Android Özel DNS bağlantıları artık tünele girdiklerinde paket işleme profili uygulanmadan seçilen sunucuya iletiliyor.\r\n\r\nİmzalı APK önceki sürümle aynı sertifikayı kullanıyor. Birim testleri ve sürüm derlemesi başarılı. Gerçek mobil veri hattında cihaz testi henüz yapılmadı.\r\n"
         }
       ],
-      "downloads": 36,
+      "downloads": 37,
       "commits": 23,
       "weeks": [
         0,
