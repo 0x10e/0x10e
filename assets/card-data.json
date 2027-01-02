@@ -750,7 +750,7 @@
           "body": "## OnyxColor v1.5.4 — Stability & Hardening Release\n\n- **Unified Engine State Sync**: All profile edits, game-profile editing, vibrance hotkeys, and resets route cleanly through ApplyEngineState() + SyncAdaptiveDarkEngine(), preserving window-only game scoping and desktop color filters consistently.\n- **Safe Exit While In-Game**: Exiting OnyxColor while a game profile is active now restores your saved desktop profile before saving settings so desktop defaults are never overwritten.\n- **UI-Thread Marshaling for Per-Monitor / Per-Window Overlay**: WindowMagnifierOverlay safely marshals Win32 window calls onto the WPF UI thread.\n- **Instant Hotkey Activation**: Binding a hotkey in the Hotkeys tab automatically enables global hotkeys so newly bound shortcuts work immediately.\n- **Header Drag Safety, Startup Guard & Updater Reliability**: Guarded DragMove() near the header monitor picker, prevented registering dotnet.exe in Windows Startup, switched single-instance mutex to per-user Local\\ with auto-update restart retry, and increased binary download timeout to 90s."
         }
       ],
-      "downloads": 30,
+      "downloads": 31,
       "commits": 15,
       "weeks": [
         0,
